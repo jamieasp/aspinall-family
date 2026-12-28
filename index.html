@@ -95,12 +95,12 @@
         </a>
       </div>
       <nav class="grid grid-cols-4 border-t border-[var(--border)]" aria-label="Main views">
-        <button id="tab-tree" onclick="switchView('tree')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
-          <span>Tree</span>
+        <button id="tab-people" onclick="switchView('people')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>People</span>
           <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
         </button>
-        <button id="tab-directory" onclick="switchView('directory')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
-          <span>People</span>
+        <button id="tab-tree" onclick="switchView('tree')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>Tree</span>
           <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
         </button>
         <button id="tab-map" onclick="switchView('map')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
@@ -118,26 +118,37 @@
   <!-- Main Content -->
   <main class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
-    <!-- VIEW 1: TREE -->
-    <section id="view-tree" class="space-y-3.5">
-      <!-- Branch Filter Chips + Explorer/List Toggle -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0" id="tree-branch-filters">
-          <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
-          <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
-          <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
-          <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
-          <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
-        </div>
-        <div class="inline-flex shrink-0 rounded-full border border-[var(--border)] overflow-hidden text-xs bg-[var(--card)]">
-          <button id="tree-mode-explorer" onclick="setTreeMode('explorer')" class="h-8 px-3 font-medium cursor-pointer transition">Explorer</button>
-          <button id="tree-mode-list" onclick="setTreeMode('list')" class="h-8 px-3 font-medium cursor-pointer transition">List</button>
-        </div>
+    <!-- VIEW 1: PEOPLE (DEFAULT GENERATION LIST) -->
+    <section id="view-people" class="space-y-4">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
+        <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
+        <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
+        <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
+        <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
+      </div>
+
+      <div id="pedigree-container" class="space-y-4"></div>
+
+      <div class="flex items-center justify-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>Certain</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Very likely</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>Lead</span>
+      </div>
+    </section>
+
+    <!-- VIEW 2: TREE (INTERACTIVE TREE VISUALIZATION) -->
+    <section id="view-tree" class="hidden space-y-3.5">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
+        <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
+        <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
+        <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
+        <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
       </div>
 
       <!-- Interactive Tree Visualization Explorer -->
-      <div id="tree-explorer-card" class="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1 h-[480px] sm:h-[580px] select-none">
-        <!-- Pan & Zoom Viewport -->
+      <div id="tree-explorer-card" class="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1 h-[500px] sm:h-[600px] select-none">
         <div id="tree-viewport" class="w-full h-full overflow-hidden relative tree-dot-grid cursor-grab active:cursor-grabbing" style="touch-action:none;">
           <div id="tree-stage" class="absolute top-0 left-0 origin-top-left will-change-transform">
             <svg id="tree-svg" class="absolute top-0 left-0 pointer-events-none overflow-visible"></svg>
@@ -145,7 +156,6 @@
           </div>
         </div>
 
-        <!-- Subtle Top-Left Controls (Expand All when collapsed + Hint) -->
         <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
           <span class="hidden sm:inline-flex items-center px-2.5 h-7 rounded-full text-[11px] bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] backdrop-blur-sm">
             Drag to pan · Scroll to zoom · Tap any card
@@ -155,7 +165,6 @@
           </button>
         </div>
 
-        <!-- Floating Material Zoom / Fit / Fullscreen Controls -->
         <div class="absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-full bg-[var(--card)]/95 border border-[var(--border)] md-elev-2 backdrop-blur-sm">
           <button onclick="zoomTree(0.8)" title="Zoom out" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-base font-medium">−</button>
           <button onclick="fitTree(true)" title="Fit entire tree" aria-label="Fit entire tree" class="h-8 px-2.5 rounded-full flex items-center justify-center text-xs font-medium text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">Fit</button>
@@ -167,43 +176,11 @@
         </div>
       </div>
 
-      <!-- Generation Material Lists (List Mode) -->
-      <div id="pedigree-container" class="hidden space-y-4"></div>
-
-      <!-- Minimal Certainty Legend -->
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-0.5 text-xs text-[var(--muted-foreground)]">
         <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>Certain</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Very likely</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>Lead (dashed)</span>
       </div>
-    </section>
-
-    <!-- VIEW 2: PEOPLE -->
-    <section id="view-directory" class="hidden space-y-3">
-      <!-- Material 3 Pill Search Bar -->
-      <div class="relative flex items-center">
-        <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
-        <input id="dir-search" type="search" oninput="renderDirectory()" placeholder="Search people, places, trades..." class="w-full h-11 pl-10 pr-4 rounded-full text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] md-elev-1" />
-      </div>
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <select id="dir-branch" onchange="renderDirectory()" aria-label="Branch" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
-          <option value="all">All branches</option>
-          <option value="grandparents">Colin &amp; Joyce</option>
-          <option value="aspinall">Aspinall &amp; Jackson</option>
-          <option value="park">Park &amp; Marlow</option>
-          <option value="stables">Stables &amp; Higgin</option>
-          <option value="north">North</option>
-        </select>
-        <select id="dir-certainty" onchange="renderDirectory()" aria-label="Certainty" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
-          <option value="all">Any certainty</option>
-          <option value="Certain">Certain</option>
-          <option value="Very likely">Very likely</option>
-          <option value="Strong lead">Strong lead</option>
-        </select>
-        <span id="dir-count" class="text-xs text-[var(--muted-foreground)] ml-auto shrink-0"></span>
-      </div>
-
-      <div id="directory-grid" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden divide-y divide-[var(--border)] md-elev-1"></div>
     </section>
 
     <!-- VIEW 3: PLACES -->
@@ -1620,10 +1597,10 @@ const ORAL_STORIES = [
 // STATE & NAVIGATION (WITH OS-BACK / HISTORY API SUPPORT)
 // =========================================================================
 const AUDIO_BASE = '';
-const VIEW_HASH = { tree: 'tree', directory: 'people', map: 'places', oral: 'stories' };
-const HASH_VIEW = { tree: 'tree', people: 'directory', places: 'map', stories: 'oral' };
+const VIEW_HASH = { people: 'people', tree: 'tree', map: 'places', oral: 'stories' };
+const HASH_VIEW = { people: 'people', tree: 'tree', places: 'map', stories: 'oral' };
 
-let currentView = 'tree';
+let currentView = 'people';
 let treeBranch = 'all';
 let mapBranch = 'all';
 let selectedPlaceId = 'rialto';
@@ -1637,14 +1614,14 @@ function parseLocationHash() {
   const h = (location.hash || '').replace(/^#/, '');
   if (h.startsWith('person/')) {
     const pid = h.slice(7);
-    if (peopleMap[pid]) return { view: currentView || 'tree', personId: pid };
+    if (peopleMap[pid]) return { view: currentView || 'people', personId: pid };
   }
   if (HASH_VIEW[h]) return { view: HASH_VIEW[h], personId: null };
-  return { view: 'tree', personId: null };
+  return { view: 'people', personId: null };
 }
 
 function pushNavState(view, personId) {
-  const hash = personId ? `#person/${personId}` : `#${VIEW_HASH[view] || 'tree'}`;
+  const hash = personId ? `#person/${personId}` : `#${VIEW_HASH[view] || 'people'}`;
   try {
     history.pushState({ view, personId: personId || null }, '', hash);
     historyDepth++;
@@ -1652,7 +1629,7 @@ function pushNavState(view, personId) {
 }
 
 function applyNavState(state) {
-  const view = (state && state.view && VIEW_HASH[state.view]) ? state.view : 'tree';
+  const view = (state && state.view && VIEW_HASH[state.view]) ? state.view : 'people';
   const personId = (state && state.personId && peopleMap[state.personId]) ? state.personId : null;
   switchView(view, { skipHistory: true });
   if (personId) {
@@ -1670,13 +1647,11 @@ window.addEventListener('popstate', e => {
 
 function init() {
   setTreeBranch('all');
-  setTreeMode('explorer');
-  renderDirectory();
   setMapBranch('all');
   renderOralHistory();
 
   const initial = parseLocationHash();
-  const hash = initial.personId ? `#person/${initial.personId}` : `#${VIEW_HASH[initial.view] || 'tree'}`;
+  const hash = initial.personId ? `#person/${initial.personId}` : `#${VIEW_HASH[initial.view] || 'people'}`;
   try {
     history.replaceState({ view: initial.view, personId: initial.personId }, '', hash);
   } catch (e) {}
@@ -1684,7 +1659,7 @@ function init() {
 }
 
 window.addEventListener('resize', () => {
-  if (currentView === 'tree' && treeMode === 'explorer') {
+  if (currentView === 'tree') {
     fitTree(treeFullscreen || treeBranch !== 'all');
   }
 });
@@ -1701,7 +1676,7 @@ function switchView(view, opts) {
   const changed = view !== currentView || Boolean(activePersonId);
   if (view !== 'tree' && treeFullscreen) toggleTreeFullscreen();
   currentView = view;
-  ['tree', 'directory', 'map', 'oral'].forEach(v => {
+  ['people', 'tree', 'map', 'oral'].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
     const tab = document.getElementById(`tab-${v}`);
     const ind = tab.querySelector('.tab-ind');
@@ -1715,8 +1690,9 @@ function switchView(view, opts) {
       if (ind) ind.classList.add('hidden');
     }
   });
-  if (view === 'tree' && treeMode === 'explorer' && !treeHasFitted) {
-    requestAnimationFrame(() => fitTree(false));
+  if (view === 'tree') {
+    renderTreeExplorer();
+    requestAnimationFrame(() => fitTree(treeBranch !== 'all'));
   }
   if (!skipHistory) {
     if (activePersonId) hideModal();
@@ -1737,7 +1713,7 @@ function certBadge(cert) {
 }
 
 // =========================================================================
-// VIEW 1: TREE (INTERACTIVE EXPLORER + GENERATION LIST)
+// VIEWS 1 & 2: PEOPLE (GENERATION LIST) & TREE (INTERACTIVE EXPLORER)
 // =========================================================================
 const GEN_TITLES = {
   1: { title: 'Grandparents', short: 'Gen 1 · Grandparents', sub: '1932–2019' },
@@ -1748,30 +1724,12 @@ const GEN_TITLES = {
   6: { title: '5× Great-grandparents', short: 'Gen 6 · 5× Great', sub: '1770s–1830s' }
 };
 
-let treeMode = 'explorer';
 let treeFullscreen = false;
 let treeCollapsed = new Set();
 let treeBounds = { width: 1200, height: 800 };
 let treeTransform = { x: 24, y: 24, scale: 1 };
 let treeDragMoved = false;
 let treeEventsBound = false;
-let treeHasFitted = false;
-
-function setTreeMode(m) {
-  treeMode = m;
-  ['explorer', 'list'].forEach(k => {
-    const el = document.getElementById(`tree-mode-${k}`);
-    if (!el) return;
-    el.style.backgroundColor = (k === m) ? 'var(--secondary)' : 'transparent';
-    el.style.color = (k === m) ? 'var(--secondary-foreground)' : 'var(--muted-foreground)';
-  });
-  document.getElementById('tree-explorer-card').classList.toggle('hidden', m !== 'explorer');
-  document.getElementById('pedigree-container').classList.toggle('hidden', m !== 'list');
-  if (m === 'explorer') {
-    renderTreeExplorer();
-    requestAnimationFrame(() => fitTree(false));
-  }
-}
 
 function setTreeBranch(b) {
   treeBranch = b;
@@ -1783,7 +1741,7 @@ function setTreeBranch(b) {
   });
   renderPedigree();
   renderTreeExplorer();
-  if (treeMode === 'explorer') {
+  if (currentView === 'tree') {
     requestAnimationFrame(() => fitTree(b !== 'all'));
   }
 }
@@ -1844,7 +1802,6 @@ function fitTree(forceEntire) {
   const vw = vp.clientWidth;
   const vh = vp.clientHeight;
   if (!vw || !vh) return;
-  treeHasFitted = true;
 
   const pad = 28;
   const fitScale = Math.min((vw - pad * 2) / treeBounds.width, (vh - pad * 2) / treeBounds.height, 1);
@@ -2171,30 +2128,6 @@ function renderPedigree() {
     `;
   }
   container.innerHTML = html;
-}
-
-// =========================================================================
-// VIEW 2: PEOPLE
-// =========================================================================
-function renderDirectory() {
-  const q = (document.getElementById('dir-search').value || '').toLowerCase().trim();
-  const br = document.getElementById('dir-branch').value;
-  const ce = document.getElementById('dir-certainty').value;
-
-  const filtered = PEOPLE.filter(p => {
-    if (br !== 'all' && p.branch !== br) return false;
-    if (ce !== 'all' && p.certainty !== ce) return false;
-    if (q) {
-      const hay = [p.name, p.knownAs, p.dates, p.occupation, p.summary, p.relation, ...p.story, JSON.stringify(p.vitals)].join(' ').toLowerCase();
-      return hay.includes(q);
-    }
-    return true;
-  });
-
-  document.getElementById('dir-count').textContent = `${filtered.length} of ${PEOPLE.length}`;
-  document.getElementById('directory-grid').innerHTML = filtered.length
-    ? filtered.map(p => personRowHTML(p)).join('')
-    : `<div class="p-8 text-center text-sm text-[var(--muted-foreground)]">No matching people found.</div>`;
 }
 
 // =========================================================================
