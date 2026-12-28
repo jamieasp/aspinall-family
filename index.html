@@ -281,7 +281,7 @@
 // =========================================================================
 
 const BRANCH_META = {
-  grandparents: { label: 'Colin & Joyce', colorVar: '--chart-3', hex: '#d97706' },
+  grandparents: { label: 'Immediate Family & Grandparents', colorVar: '--chart-3', hex: '#d97706' },
   aspinall:     { label: 'Aspinall · Simpson · Jackson', colorVar: '--chart-1', hex: '#2563eb' },
   park:         { label: 'Park · Marlow', colorVar: '--chart-2', hex: '#16a34a' },
   stables:      { label: 'Stables · Higgin · Whelpton', colorVar: '--chart-4', hex: '#dc2626' },
@@ -289,14 +289,110 @@ const BRANCH_META = {
 };
 
 const PEOPLE = [
-  // ================= GENERATION 1 (Grandparents of Jamie) =================
+  // ================= GENERATION 1 (You) =================
+  {
+    id: 'jamie',
+    name: 'Jamie Aspinall',
+    knownAs: 'Jamie',
+    gen: 1,
+    relation: 'You',
+    branch: 'grandparents',
+    certainty: 'Certain',
+    dates: 'b. 22 Dec 1986',
+    occupation: 'Aspinall & Stables family archive root',
+    summary: 'Born 22 December 1986, son of Joseph Colin Aspinall and Jennie Thomas; brother of William and Heather Aspinall. Recorded the December 2018 interview with Nan and Grandad.',
+    parents: ['colin_jr', 'jennie_thomas'],
+    spouses: [],
+    siblingsText: ['William Aspinall', 'Heather Aspinall'],
+    childrenText: [],
+    vitals: {
+      born: '22 December 1986',
+      parents: 'Joseph Colin Aspinall (b. 3 Sep 1960) & Jennie Thomas',
+      siblings: 'William Aspinall & Heather Aspinall'
+    },
+    story: [
+      'Jamie Aspinall was born on 22 December 1986 to <a href="#person:colin_jr" onclick="openPerson(\'colin_jr\');return false;">Joseph Colin Aspinall</a> and <a href="#person:jennie_thomas" onclick="openPerson(\'jennie_thomas\');return false;">Jennie Thomas</a>, alongside siblings William and Heather Aspinall.',
+      'In December 2018, Jamie sat down and recorded a thirty-minute conversation with his paternal grandparents <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Colin</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce Aspinall</a> — preserving the stories, voices, and family clues that launched this nine-generation archive.'
+    ],
+    certaintyNotes: [
+      '<strong>Direct family details:</strong> Confirmed directly by Jamie Aspinall.'
+    ],
+    records: [
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad (30m 02s)', text: 'Recorded by Jamie Aspinall with grandparents Colin and Joyce Aspinall.' }
+    ]
+  },
+
+  // ================= GENERATION 2 (Parents) =================
+  {
+    id: 'colin_jr',
+    name: 'Joseph Colin Aspinall',
+    knownAs: 'Colin Jr.',
+    gen: 2,
+    relation: 'Father',
+    branch: 'grandparents',
+    certainty: 'Certain',
+    dates: 'b. 3 Sep 1960',
+    occupation: 'Son of Colin & Joyce Aspinall',
+    summary: 'Born 3 September 1960, sharing his father’s full name Joseph Colin Aspinall; married Jennie Thomas and father of Jamie, William, and Heather Aspinall.',
+    parents: ['colin', 'joyce'],
+    spouses: ['jennie_thomas'],
+    siblingsText: ['Christine Aspinall', 'Hazel Aspinall', 'Steven Aspinall', 'Duncan Aspinall'],
+    childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall', 'Heather Aspinall'],
+    vitals: {
+      born: '3 September 1960',
+      married: 'Jennie Thomas',
+      parents: 'Joseph Colin Aspinall (1932–2019) & Marion Joyce Stables (1934–2019)'
+    },
+    story: [
+      'Born on 3 September 1960, <strong>Joseph Colin Aspinall</strong> was the elder son of <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Joseph Colin Aspinall</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Marion Joyce Stables</a> — carrying his father’s full name alongside his four siblings Christine, Hazel, Steven, and Duncan.',
+      'During his university years in the early 1980s, he visited his southern great-grandmother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May Stables (née North)</a> in Preston. He married <a href="#person:jennie_thomas" onclick="openPerson(\'jennie_thomas\');return false;">Jennie Thomas</a>, and together they raised Jamie, William, and Heather Aspinall.'
+    ],
+    certaintyNotes: [
+      '<strong>Confirmed by family details &amp; 2019 obituaries:</strong> Named in both Colin and Joyce Aspinall’s 2019 obituaries; exact birth date and marriage to Jennie Thomas provided directly by Jamie Aspinall.'
+    ],
+    records: [
+      { type: 'Family Record', date: '3 Sep 1960', source: 'Family Information', ref: 'Direct family details', text: 'Joseph Colin Aspinall, born 3 September 1960; married Jennie Thomas; children Jamie (b. 22 Dec 1986), William, and Heather Aspinall.' },
+      { type: 'Parents’ Obituaries', date: 'Jun & Sep 2019', source: 'Family Notice / Lancashire Post', ref: 'Colin & Joyce Aspinall Obituaries', text: 'Named among the five children of Colin and Joyce Aspinall: Christine, Colin, Hazel, Steven, and Duncan.' }
+    ]
+  },
+  {
+    id: 'jennie_thomas',
+    name: 'Jennie Thomas',
+    knownAs: 'Jennie',
+    gen: 2,
+    relation: 'Mother',
+    branch: 'grandparents',
+    certainty: 'Certain',
+    dates: '',
+    occupation: 'Married Joseph Colin Aspinall',
+    summary: 'Mother of Jamie, William, and Heather Aspinall; married Joseph Colin Aspinall (b. 1960). Maternal Thomas line not yet researched in this archive.',
+    parents: [],
+    spouses: ['colin_jr'],
+    siblingsText: [],
+    childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall', 'Heather Aspinall'],
+    vitals: {
+      married: 'Joseph Colin Aspinall (b. 3 Sep 1960)',
+      children: 'Jamie Aspinall (b. 22 Dec 1986), William Aspinall & Heather Aspinall'
+    },
+    story: [
+      '<strong>Jennie Thomas</strong> married <a href="#person:colin_jr" onclick="openPerson(\'colin_jr\');return false;">Joseph Colin Aspinall</a> and is the mother of <a href="#person:jamie" onclick="openPerson(\'jamie\');return false;">Jamie</a>, William, and Heather Aspinall.',
+      'This archive has so far focused on the paternal Aspinall and Stables branches; Jennie’s Thomas ancestry is ready to be explored whenever you’d like to dig into your maternal side.'
+    ],
+    certaintyNotes: [
+      '<strong>Direct family details:</strong> Provided directly by Jamie Aspinall.'
+    ],
+    records: [
+      { type: 'Family Record', date: 'Direct', source: 'Family Information', ref: 'Direct family details', text: 'Jennie Thomas, married Joseph Colin Aspinall (b. 3 Sep 1960); mother of Jamie, William, and Heather Aspinall.' }
+    ]
+  },
+
+  // ================= GENERATION 3 (Grandparents) =================
   {
     id: 'colin',
     name: 'Joseph Colin Aspinall',
     knownAs: 'Colin',
     avatar: 'images/colin.jpg',
-    gen: 1,
-    genFromJamie: 2,
+    gen: 3,
     relation: 'Paternal grandfather',
     branch: 'grandparents',
     certainty: 'Certain',
@@ -308,7 +404,7 @@ const PEOPLE = [
     siblingsText: ['Margaret Aspinall (b. Q2 1936, Preston; m. Hall 1959)'],
     childrenText: [
       'Christine Aspinall',
-      'Colin Aspinall Jr.',
+      'Joseph Colin Aspinall (b. 3 Sep 1960; m. Jennie Thomas)',
       'Hazel Aspinall',
       'Steven Aspinall',
       'Duncan Aspinall'
@@ -343,8 +439,7 @@ const PEOPLE = [
     name: 'Marion Joyce Stables',
     knownAs: 'Joyce',
     avatar: 'images/joyce.jpg',
-    gen: 1,
-    genFromJamie: 2,
+    gen: 3,
     relation: 'Paternal grandmother',
     branch: 'grandparents',
     certainty: 'Certain',
@@ -365,7 +460,7 @@ const PEOPLE = [
     ],
     childrenText: [
       'Christine Aspinall',
-      'Colin Aspinall Jr.',
+      'Joseph Colin Aspinall (b. 3 Sep 1960; m. Jennie Thomas)',
       'Hazel Aspinall',
       'Steven Aspinall',
       'Duncan Aspinall'
@@ -393,13 +488,12 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 2 (Great-Grandparents of Jamie) =================
+  // ================= GENERATION 4 (Great-Grandparents of Jamie) =================
   {
     id: 'gerard',
     name: 'Gerard Aspinall',
     knownAs: 'Gerard',
-    gen: 2,
-    genFromJamie: 3,
+    gen: 4,
     relation: 'Great-grandfather (Colin’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -439,8 +533,7 @@ const PEOPLE = [
     id: 'agnes',
     name: 'Agnes Park',
     knownAs: 'Agnes',
-    gen: 2,
-    genFromJamie: 3,
+    gen: 4,
     relation: 'Great-grandmother (Colin’s mother)',
     branch: 'park',
     certainty: 'Certain',
@@ -479,8 +572,7 @@ const PEOPLE = [
     id: 'george_stables',
     name: 'George Edward Stables',
     knownAs: 'George',
-    gen: 2,
-    genFromJamie: 3,
+    gen: 4,
     relation: 'Great-grandfather (Joyce’s father)',
     branch: 'stables',
     certainty: 'Certain',
@@ -516,8 +608,7 @@ const PEOPLE = [
     id: 'lily_north',
     name: 'Lily May North',
     knownAs: 'Lily',
-    gen: 2,
-    genFromJamie: 3,
+    gen: 4,
     relation: 'Great-grandmother (Joyce’s mother)',
     branch: 'north',
     certainty: 'Very likely',
@@ -551,13 +642,12 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 3 (2x Great-Grandparents of Jamie) =================
+  // ================= GENERATION 5 (2x Great-Grandparents of Jamie) =================
   {
     id: 'thomas_aspinall',
     name: 'Thomas Aspinall',
     knownAs: 'Thomas',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandfather (Gerard’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -595,8 +685,7 @@ const PEOPLE = [
     id: 'elizabeth_jackson',
     name: 'Elizabeth Agnes Jackson',
     knownAs: 'Elizabeth Agnes',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandmother (Gerard’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -632,8 +721,7 @@ const PEOPLE = [
     id: 'john_park',
     name: 'John Park',
     knownAs: 'The Bird Cage Maker',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandfather (Agnes’s father)',
     branch: 'park',
     certainty: 'Certain',
@@ -668,8 +756,7 @@ const PEOPLE = [
     id: 'margaret_marlow',
     name: 'Margaret Marlow',
     knownAs: 'Margaret',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandmother (Agnes’s mother)',
     branch: 'park',
     certainty: 'Certain',
@@ -704,8 +791,7 @@ const PEOPLE = [
     id: 'john_henry_stables',
     name: 'John Henry Stables',
     knownAs: 'John Henry',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandfather (George Edward’s father)',
     branch: 'stables',
     certainty: 'Certain',
@@ -740,8 +826,7 @@ const PEOPLE = [
     id: 'sarah_whelpton',
     name: 'Sarah Mary Whelpton',
     knownAs: 'Sarah Mary',
-    gen: 3,
-    genFromJamie: 4,
+    gen: 5,
     relation: '2× Great-grandmother (George Edward’s mother)',
     branch: 'stables',
     certainty: 'Certain',
@@ -773,13 +858,12 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 4 (3x Great-Grandparents of Jamie) =================
+  // ================= GENERATION 6 (3x Great-Grandparents of Jamie) =================
   {
     id: 'john_aspinall',
     name: 'John Aspinall',
     knownAs: 'John (of Longton)',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandfather (Thomas’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -815,8 +899,7 @@ const PEOPLE = [
     id: 'jane_simpson',
     name: 'Jane Simpson',
     knownAs: 'Jane',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandmother (Thomas’s mother)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -851,8 +934,7 @@ const PEOPLE = [
     id: 'richard_jackson',
     name: 'Richard Jackson',
     knownAs: 'Richard',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandfather (Elizabeth Agnes’s father)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -889,8 +971,7 @@ const PEOPLE = [
     id: 'margaret_croasdale',
     name: 'Margaret Croasdale',
     knownAs: 'Margaret',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandmother (Elizabeth Agnes’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -924,8 +1005,7 @@ const PEOPLE = [
     id: 'john_porter',
     name: 'John Porter',
     knownAs: 'John Porter (Joiner)',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandfather (John Park’s recorded father)',
     branch: 'park',
     certainty: 'Certain',
@@ -959,8 +1039,7 @@ const PEOPLE = [
     id: 'john_stables_1834',
     name: 'John Stables',
     knownAs: 'John (Railway Porter)',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandfather (John Henry’s father)',
     branch: 'stables',
     certainty: 'Certain',
@@ -995,8 +1074,7 @@ const PEOPLE = [
     id: 'eleanor_higgin',
     name: 'Eleanor "Ellen" Higgin',
     knownAs: 'Ellen',
-    gen: 4,
-    genFromJamie: 5,
+    gen: 6,
     relation: '3× Great-grandmother (John Henry’s mother)',
     branch: 'stables',
     certainty: 'Certain',
@@ -1027,13 +1105,12 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 5 (4x Great-Grandparents of Jamie) =================
+  // ================= GENERATION 7 (4x Great-Grandparents of Jamie) =================
   {
     id: 'margaret_aspinall_lead',
     name: 'Margaret Aspinall',
     knownAs: 'Margaret (Strong Lead)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother candidate (John’s likely mother)',
     branch: 'aspinall',
     certainty: 'Strong lead',
@@ -1066,8 +1143,7 @@ const PEOPLE = [
     id: 'joseph_simpson',
     name: 'Joseph Simpson',
     knownAs: 'Joseph (Gardener)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandfather (Jane Simpson’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -1101,8 +1177,7 @@ const PEOPLE = [
     id: 'elizabeth_cooper_heaps',
     name: 'Elizabeth Cooper (formerly Heaps)',
     knownAs: 'Elizabeth',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother (Jane Simpson’s mother)',
     branch: 'aspinall',
     certainty: 'Certain',
@@ -1135,8 +1210,7 @@ const PEOPLE = [
     id: 'robert_jackson',
     name: 'Robert Jackson',
     knownAs: 'Robert (Cotton Loomer)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandfather (Richard Jackson’s father)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -1170,8 +1244,7 @@ const PEOPLE = [
     id: 'swarbrick_mother',
     name: 'Fanny Swarbrick',
     knownAs: 'Fanny',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother (Richard Jackson’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -1205,8 +1278,7 @@ const PEOPLE = [
     id: 'william_croasdale',
     name: 'William Croasdale',
     knownAs: 'William (Shoemaker)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandfather (Margaret Croasdale’s father)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -1240,8 +1312,7 @@ const PEOPLE = [
     id: 'bradley_mother',
     name: 'Mary Bradley',
     knownAs: 'Mary',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother (Margaret Croasdale’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
@@ -1274,8 +1345,7 @@ const PEOPLE = [
     id: 'john_stables_1806',
     name: 'John Stables',
     knownAs: 'John (b. 1806, Ulverston)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandfather (John Stables’s father)',
     branch: 'stables',
     certainty: 'Very likely',
@@ -1310,8 +1380,7 @@ const PEOPLE = [
     id: 'mary_inman',
     name: 'Mary Inman',
     knownAs: 'Mary',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother (John Stables’s mother)',
     branch: 'stables',
     certainty: 'Certain',
@@ -1342,8 +1411,7 @@ const PEOPLE = [
     id: 'matthew_higgin',
     name: 'Matthew Higgin',
     knownAs: 'Matthew (Weaver)',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandfather (Eleanor Higgin’s father)',
     branch: 'stables',
     certainty: 'Certain',
@@ -1377,8 +1445,7 @@ const PEOPLE = [
     id: 'mary_higgin',
     name: 'Mary [Higgin]',
     knownAs: 'Mary',
-    gen: 5,
-    genFromJamie: 6,
+    gen: 7,
     relation: '4× Great-grandmother (Eleanor Higgin’s mother)',
     branch: 'stables',
     certainty: 'Certain',
@@ -1406,13 +1473,12 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 6 (5x Great-Grandparents of Jamie) =================
+  // ================= GENERATION 8 (5x Great-Grandparents of Jamie) =================
   {
     id: 'james_aspinall_lead',
     name: 'James Aspinall',
     knownAs: 'Dealer in Earthenware (Lead)',
-    gen: 6,
-    genFromJamie: 7,
+    gen: 8,
     relation: '5× Great-grandfather candidate (Margaret’s father)',
     branch: 'aspinall',
     certainty: 'Strong lead',
@@ -1445,8 +1511,7 @@ const PEOPLE = [
     id: 'alice_wignall_lead',
     name: 'Alice Wignall',
     knownAs: 'Alice (Strong Lead)',
-    gen: 6,
-    genFromJamie: 7,
+    gen: 8,
     relation: '5× Great-grandmother candidate (Margaret’s mother)',
     branch: 'aspinall',
     certainty: 'Strong lead',
@@ -1477,9 +1542,8 @@ const PEOPLE = [
     id: 'james_stable_1770s',
     name: 'James Stable (Stables)',
     knownAs: 'James of Lunn',
-    gen: 6,
-    genFromJamie: 7,
-    relation: '5× Great-grandfather of Colin/Joyce · 6× Great-grandfather of Jamie',
+    gen: 8,
+    relation: '5× Great-grandfather (John Stables’s father)',
     branch: 'stables',
     certainty: 'Very likely',
     dates: 'b. c. 1770s – aft. 1809',
@@ -1496,7 +1560,7 @@ const PEOPLE = [
       died: 'After 1809'
     },
     story: [
-      '<strong>Seven generations back from Jamie</strong> — during the reign of King George III — stands <strong>James Stable</strong> (the singular spelling was interchangeable with Stables in 18th-century Furness registers). Living as a labourer at <strong>Lunn</strong> in the parish of Ulverston, James brought five children — Mary (1798), James (1802), Robert (1804), <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John</a> (born 12 July 1806), and Margaret (1809) — to the font of <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a>.',
+      '<strong>Generation 8 from Jamie (5× great-grandfather)</strong> — during the reign of King George III — stands <strong>James Stable</strong> (the singular spelling was interchangeable with Stables in 18th-century Furness registers). Living as a labourer at <strong>Lunn</strong> in the parish of Ulverston, James brought five children — Mary (1798), James (1802), Robert (1804), <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John</a> (born 12 July 1806), and Margaret (1809) — to the font of <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a>.',
       'A complete check of Ulverston St Mary’s baptism index (1635–1897) and marriage index (1545–1871) shows <strong>zero Stable/Stables baptisms before 22 July 1798</strong> and no James Stable marriage there — proving James arrived in Lunn from a neighbouring Furness parish right before 1798. Just three miles away, FreeREG parish registers turn up a strong matching trail: on 12 July 1791, <strong>James Stable, Husbandman of Urswick</strong> married <a href="#person:mary_lewthwaite_lead" onclick="openPerson(\'mary_lewthwaite_lead\');return false;">Mary Lewthwaite</a> of Hill, Millom at Holy Trinity, Millom, and baptised sons John (1792) and Richard (1794) at <strong>Great Urswick</strong> before vanishing from Urswick registers right before James of Lunn appears in Ulverston.'
     ],
     certaintyNotes: [
@@ -1513,8 +1577,7 @@ const PEOPLE = [
     id: 'mary_lewthwaite_lead',
     name: 'Mary Lewthwaite',
     knownAs: 'Mary (Strong Lead)',
-    gen: 6,
-    genFromJamie: 7,
+    gen: 8,
     relation: '5× Great-grandmother candidate (James Stable’s likely wife)',
     branch: 'stables',
     certainty: 'Strong lead',
@@ -1546,19 +1609,18 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 7 (6x Great-Grandparents of Jamie) =================
+  // ================= GENERATION 9 (6x Great-Grandparents of Jamie) =================
   {
     id: 'richard_lewthwaite_lead',
     name: 'Richard Lewthwaite',
     knownAs: 'Richard of Hill, Millom (Lead)',
-    gen: 7,
-    genFromJamie: 8,
+    gen: 9,
     relation: '6× Great-grandfather candidate (Mary Lewthwaite’s father)',
     branch: 'stables',
     certainty: 'Strong lead',
     dates: 'b. c. 1740s – ?',
     occupation: 'Resident of Hill, Millom, Cumberland',
-    summary: 'Earliest ancestor lead in the archive (8 generations back from Jamie): recorded at The Hill, Millom, Cumberland in January 1770 at the baptism of his daughter Mary Lewthwaite.',
+    summary: 'Earliest ancestor lead in the archive (Gen 9 · 6× great-grandfather): recorded at The Hill, Millom, Cumberland in January 1770 at the baptism of his daughter Mary Lewthwaite.',
     parents: [],
     spouses: [],
     siblingsText: [],
@@ -1570,7 +1632,7 @@ const PEOPLE = [
       died: 'Unknown'
     },
     story: [
-      'If the Great Urswick–to–Ulverston Stables link holds, <strong>Richard Lewthwaite</strong> carries the family tree an eighth generation back from Jamie — all the way to the <strong>1740s</strong>, during the reign of King George II.',
+      'If the Great Urswick–to–Ulverston Stables link holds, <strong>Richard Lewthwaite</strong> carries the family tree to a ninth generation (6× great-grandfather) — all the way to the <strong>1740s</strong>, during the reign of King George II.',
       'Lewthwaite is one of the oldest local surnames of southwest Cumberland, rooted in the Duddon Valley and the parishes around Millom and Bootle for centuries. On <strong>26 January 1770</strong>, Richard Lewthwaite of <strong>The Hill</strong> — a small village overlooking the Duddon Estuary just northwest of Millom Castle — brought his infant daughter <a href="#person:mary_lewthwaite_lead" onclick="openPerson(\'mary_lewthwaite_lead\');return false;">Mary</a> to be baptised at 12th-century <a href="https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Millom" target="_blank" rel="noopener">Holy Trinity Church, Millom</a>.'
     ],
     certaintyNotes: [
@@ -1822,15 +1884,86 @@ function certBadge(cert) {
 // =========================================================================
 // VIEWS 1 & 2: PEOPLE (GENERATION LIST) & TREE (INTERACTIVE EXPLORER)
 // =========================================================================
+const MAX_GEN = 9;
 const GEN_TITLES = {
-  1: { title: 'Grandparents', short: 'Gen 1 · Grandparents', sub: '1932–2019' },
-  2: { title: 'Great-grandparents', short: 'Gen 2 · Great-grandparents', sub: '1896–1980s' },
-  3: { title: '2× Great-grandparents', short: 'Gen 3 · 2× Great', sub: '1869–1951' },
-  4: { title: '3× Great-grandparents', short: 'Gen 4 · 3× Great', sub: '1834–1920s' },
-  5: { title: '4× Great-grandparents', short: 'Gen 5 · 4× Great', sub: '1800–1880s' },
-  6: { title: '5× Great-grandparents', short: 'Gen 6 · 5× Great', sub: '1770–1830s' },
-  7: { title: '6× Great-grandparents', short: 'Gen 7 · 6× Great', sub: '1740s–1770s' }
+  1: { title: 'You', short: 'Gen 1 · You', seg: 'You', sub: '1986' },
+  2: { title: 'Parents', short: 'Gen 2 · Parents', seg: 'Parents', sub: '1960' },
+  3: { title: 'Grandparents', short: 'Gen 3 · Grandparents', seg: 'Grand', sub: '1932–2019' },
+  4: { title: 'Great-grandparents', short: 'Gen 4 · Great-grandparents', seg: 'Great', sub: '1896–1980s' },
+  5: { title: '2× Great-grandparents', short: 'Gen 5 · 2× Great', seg: '2× Great', sub: '1869–1951' },
+  6: { title: '3× Great-grandparents', short: 'Gen 6 · 3× Great', seg: '3× Great', sub: '1834–1920s' },
+  7: { title: '4× Great-grandparents', short: 'Gen 7 · 4× Great', seg: '4× Great', sub: '1800–1880s' },
+  8: { title: '5× Great-grandparents', short: 'Gen 8 · 5× Great', seg: '5× Great', sub: '1770–1830s' },
+  9: { title: '6× Great-grandparents', short: 'Gen 9 · 6× Great', seg: '6× Great', sub: '1740s–1770s' }
 };
+
+const SEG_NAMES = {
+  jamie: 'Jamie',
+  colin_jr: 'Colin Jr.',
+  jennie_thomas: 'Jennie',
+  colin: 'Colin',
+  joyce: 'Joyce',
+  gerard: 'Gerard',
+  agnes: 'Agnes',
+  george_stables: 'George',
+  lily_north: 'Lily',
+  thomas_aspinall: 'Thomas',
+  elizabeth_jackson: 'Elizabeth',
+  john_park: 'John Park',
+  margaret_marlow: 'Margaret',
+  john_henry_stables: 'John Henry',
+  sarah_whelpton: 'Sarah Mary',
+  john_aspinall: 'John (1849)',
+  jane_simpson: 'Jane',
+  richard_jackson: 'Richard',
+  margaret_croasdale: 'Margaret',
+  john_porter: 'John Porter',
+  john_stables_1834: 'John (1834)',
+  eleanor_higgin: 'Ellen',
+  margaret_aspinall_lead: 'Margaret',
+  joseph_simpson: 'Joseph',
+  elizabeth_cooper_heaps: 'Elizabeth',
+  robert_jackson: 'Robert',
+  swarbrick_mother: 'Fanny',
+  william_croasdale: 'William',
+  bradley_mother: 'Mary',
+  john_stables_1806: 'John (1806)',
+  mary_inman: 'Mary Inman',
+  matthew_higgin: 'Matthew',
+  mary_higgin: 'Mary',
+  james_aspinall_lead: 'James',
+  alice_wignall_lead: 'Alice',
+  james_stable_1770s: 'James',
+  mary_lewthwaite_lead: 'Mary',
+  richard_lewthwaite_lead: 'Richard'
+};
+
+function getLineagePath(targetId) {
+  const queue = [['jamie']];
+  const visited = new Set(['jamie']);
+  while (queue.length) {
+    const path = queue.shift();
+    const last = path[path.length - 1];
+    if (last === targetId) return path;
+    const node = peopleMap[last];
+    if (!node) continue;
+    for (const pid of (node.parents || [])) {
+      if (!visited.has(pid) && peopleMap[pid]) {
+        visited.add(pid);
+        queue.push([...path, pid]);
+      }
+    }
+  }
+  return [targetId];
+}
+
+function subtreeMatchesBranch(id, branch) {
+  if (branch === 'all') return true;
+  const p = peopleMap[id];
+  if (!p) return false;
+  if (p.branch === branch) return true;
+  return (p.parents || []).some(pid => subtreeMatchesBranch(pid, branch));
+}
 
 let treeFullscreen = false;
 let treeCollapsed = new Set();
@@ -1855,17 +1988,14 @@ function setTreeBranch(b) {
 }
 
 function getTreeRoots() {
-  if (treeBranch === 'aspinall' || treeBranch === 'park') return ['colin'];
-  if (treeBranch === 'stables' || treeBranch === 'north') return ['joyce'];
-  return ['colin', 'joyce'];
+  return ['jamie'];
 }
 
 function getVisibleParents(p) {
   return (p.parents || []).filter(pid => {
     const par = peopleMap[pid];
     if (!par) return false;
-    if (treeBranch === 'all') return true;
-    return par.branch === treeBranch;
+    return subtreeMatchesBranch(pid, treeBranch);
   });
 }
 
@@ -1914,7 +2044,7 @@ function fitTree(forceEntire) {
   const pad = 28;
   const fitScale = Math.min((vw - pad * 2) / treeBounds.width, (vh - pad * 2) / treeBounds.height, 1);
 
-  // On narrow mobile screens in full-tree mode, start zoomed at a readable level focused on Colin & Joyce
+  // On narrow mobile screens in full-tree mode, start zoomed at a readable level focused on Jamie & parents
   if (!forceEntire && vw < 640 && treeBranch === 'all' && fitScale < 0.62) {
     const s = 0.72;
     treeTransform.scale = s;
@@ -1924,7 +2054,7 @@ function fitTree(forceEntire) {
     return;
   }
 
-  const s = Math.max(0.24, fitScale);
+  const s = Math.max(0.22, fitScale);
   treeTransform.scale = s;
   treeTransform.x = Math.round((vw - treeBounds.width * s) / 2);
   treeTransform.y = Math.round((vh - treeBounds.height * s) / 2);
@@ -1938,7 +2068,7 @@ function zoomTree(factor, cx, cy) {
   const vh = vp.clientHeight;
   const px = cx !== undefined ? cx : vw / 2;
   const py = cy !== undefined ? cy : vh / 2;
-  const nextScale = Math.max(0.24, Math.min(2.0, treeTransform.scale * factor));
+  const nextScale = Math.max(0.22, Math.min(2.0, treeTransform.scale * factor));
   const ratio = nextScale / treeTransform.scale;
   treeTransform.x = px - (px - treeTransform.x) * ratio;
   treeTransform.y = py - (py - treeTransform.y) * ratio;
@@ -2098,7 +2228,7 @@ function renderTreeExplorer() {
   }
 
   roots.forEach((rid, idx) => {
-    if (idx > 0) leafRow += 0.45; // clean visual gap between Colin's and Joyce's subtrees
+    if (idx > 0) leafRow += 0.45;
     layout(rid, 0);
   });
 
@@ -2111,17 +2241,8 @@ function renderTreeExplorer() {
   });
   treeBounds = { width: maxX + 44, height: maxY + 32 };
 
-  // SVG connectors + marriage bracket between Colin & Joyce
+  // SVG connectors
   let pathsHtml = '';
-  if (placed.has('colin') && placed.has('joyce')) {
-    const c = placed.get('colin');
-    const j = placed.get('joyce');
-    const bx = c.x - 12;
-    const cy = c.y + NODE_H / 2;
-    const jy = j.y + NODE_H / 2;
-    pathsHtml += `<path d="M ${c.x} ${cy} L ${bx} ${cy} L ${bx} ${jy} L ${j.x} ${jy}" fill="none" stroke="var(--chart-3)" stroke-width="2" opacity="0.65" />`;
-  }
-
   edges.forEach(ed => {
     const mx = (ed.x1 + ed.x2) / 2;
     const colorVar = BRANCH_META[ed.branch] ? BRANCH_META[ed.branch].colorVar : '--border';
@@ -2171,7 +2292,7 @@ function renderTreeExplorer() {
               <span class="text-[13px] font-medium text-[var(--foreground)] truncate">${p.name}</span>
               ${certDot(p.certainty)}
             </div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${p.dates}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${p.dates || p.relation}</div>
           </div>
         </div>
         ${collapseBtn}
@@ -2192,12 +2313,13 @@ function avatarHTML(p, sizeClass = 'w-10 h-10') {
 
 function personRowHTML(p) {
   const shortJob = p.occupation.split(';')[0];
+  const subline = [p.dates, shortJob].filter(Boolean).join(' · ');
   return `
     <button onclick="openPerson('${p.id}')" class="md-row w-full text-left px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
       ${avatarHTML(p, 'w-10 h-10')}
       <div class="min-w-0 flex-1">
         <div class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${p.dates} · ${shortJob}</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${subline}</div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
         ${certDot(p.certainty)}
@@ -2211,16 +2333,8 @@ function renderPedigree() {
   const container = document.getElementById('pedigree-container');
   let html = '';
 
-  for (let g = 1; g <= 7; g++) {
-    const members = PEOPLE.filter(p => {
-      if (p.gen !== g) return false;
-      if (treeBranch === 'all') return true;
-      if (g === 1) {
-        if (treeBranch === 'aspinall' || treeBranch === 'park') return p.id === 'colin';
-        return p.id === 'joyce';
-      }
-      return p.branch === treeBranch;
-    });
+  for (let g = 1; g <= MAX_GEN; g++) {
+    const members = PEOPLE.filter(p => p.gen === g && subtreeMatchesBranch(p.id, treeBranch));
     if (!members.length) continue;
 
     html += `
@@ -2421,14 +2535,43 @@ function openPerson(id, opts) {
   activePersonId = id;
   activeModalTab = 'story';
 
+  const pathIds = getLineagePath(p.id);
   let segs = '';
-  for (let i = 1; i <= 8; i++) {
-    const filled = i <= p.genFromJamie;
-    segs += `<span class="h-1 flex-1 rounded-full ${filled ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}"></span>`;
+  for (let g = 1; g <= MAX_GEN; g++) {
+    const pid = pathIds[g - 1] || null;
+    const node = pid ? peopleMap[pid] : null;
+    const isCurrent = pid === p.id;
+    const isLead = node && node.certainty === 'Strong lead';
+    const genLbl = GEN_TITLES[g].seg;
+    const barCls = node
+      ? (isLead ? 'bg-[var(--error)]/75' : 'bg-[var(--primary)]')
+      : 'bg-[var(--border)]';
+
+    if (node) {
+      const label = SEG_NAMES[node.id] || node.knownAs;
+      segs += `
+        <button onclick="openPerson('${node.id}')" data-seg-active="${isCurrent ? '1' : '0'}" title="${node.name} · ${GEN_TITLES[g].title}"
+          class="shrink-0 min-w-[58px] max-w-[84px] flex flex-col gap-1 text-left group cursor-pointer focus:outline-none">
+          <span class="h-1.5 w-full rounded-full ${barCls} ${isCurrent ? 'opacity-100' : 'opacity-70 group-hover:opacity-100'} transition"></span>
+          <span class="text-[10px] leading-tight truncate ${isCurrent ? 'font-semibold text-[var(--primary)]' : 'font-medium text-[var(--foreground)] group-hover:text-[var(--primary)]'}">${label}</span>
+          <span class="text-[9px] leading-none truncate text-[var(--muted-foreground)]">${genLbl}</span>
+        </button>
+      `;
+    } else {
+      segs += `
+        <div class="shrink-0 min-w-[44px] flex flex-col gap-1 text-left select-none opacity-60">
+          <span class="h-1.5 w-full rounded-full ${barCls}"></span>
+          <span class="text-[10px] leading-tight text-[var(--muted-foreground)]">—</span>
+          <span class="text-[9px] leading-none truncate text-[var(--muted-foreground)]">${genLbl}</span>
+        </div>
+      `;
+    }
   }
 
+  const headerSub = [p.dates, p.relation].filter(Boolean).join(' · ');
+
   document.getElementById('modal-header').innerHTML = `
-    <div class="px-2 sm:px-3 pt-2 pb-3 space-y-2">
+    <div class="px-2 sm:px-3 pt-2 pb-3 space-y-2.5">
       <div class="flex items-center gap-2.5">
         <button onclick="closeModal()" aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -2436,13 +2579,13 @@ function openPerson(id, opts) {
         ${p.avatar ? avatarHTML(p, 'w-10 h-10') : ''}
         <div class="min-w-0 flex-1">
           <h2 class="text-lg font-medium text-[var(--foreground)] truncate">${p.name}</h2>
-          <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates} · ${p.relation}</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${headerSub}</div>
         </div>
         ${certBadge(p.certainty)}
       </div>
-      <div class="px-3 flex items-center gap-2">
-        <div class="flex gap-1 flex-1">${segs}</div>
-        <span class="text-xs text-[var(--muted-foreground)] shrink-0">Gen ${p.genFromJamie}/8</span>
+      <div class="px-2 flex items-start gap-2.5">
+        <div id="lineage-bar" class="flex items-start gap-1.5 flex-1 overflow-x-auto no-scrollbar pb-0.5">${segs}</div>
+        <span class="text-[11px] font-medium text-[var(--muted-foreground)] shrink-0 pt-0.5 tabular-nums">Gen ${p.gen}/${MAX_GEN}</span>
       </div>
     </div>
   `;
@@ -2450,6 +2593,11 @@ function openPerson(id, opts) {
   document.getElementById('person-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   switchModalTab('story');
+
+  requestAnimationFrame(() => {
+    const activeSeg = document.querySelector('#lineage-bar [data-seg-active="1"]');
+    if (activeSeg) activeSeg.scrollIntoView({ behavior: 'instant', inline: 'center', block: 'nearest' });
+  });
 
   if (!skipHistory && id !== prevId) {
     pushNavState(currentView, id);
@@ -2469,7 +2617,7 @@ function closeModal() {
   } else {
     hideModal();
     try {
-      history.replaceState({ view: currentView, personId: null }, '', `#${VIEW_HASH[currentView] || 'tree'}`);
+      history.replaceState({ view: currentView, personId: null }, '', `#${VIEW_HASH[currentView] || 'people'}`);
     } catch (e) {}
   }
 }
@@ -2639,7 +2787,7 @@ function downloadKML() {
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
     <name>The Aspinall Family — Ancestral Places (1740s–2019)</name>
-    <description>${PLACES.length} verified ancestral locations traced across 8 generations from Colin &amp; Joyce Aspinall.</description>
+    <description>${PLACES.length} verified ancestral locations traced across 9 generations from Jamie Aspinall.</description>
     <Style id="style-grandparents"><IconStyle><color>ff24a8f5</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon></IconStyle></Style>
     <Style id="style-aspinall"><IconStyle><color>ffd86c1d</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle></Style>
     <Style id="style-park"><IconStyle><color>ff559e2e</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle></Style>
