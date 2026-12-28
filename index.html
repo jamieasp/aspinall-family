@@ -67,6 +67,19 @@
     .branch-bg-north { background-color: var(--chart-5); }
     .prose-story p { margin-bottom: 1rem; line-height: 1.7; font-size: 15px; }
     .prose-story a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+    .tree-dot-grid {
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .tree-fs {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 40 !important;
+      border-radius: 0 !important;
+      border: 0 !important;
+      height: 100dvh !important;
+      max-width: none !important;
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
@@ -106,24 +119,62 @@
   <main class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4">
 
     <!-- VIEW 1: TREE -->
-    <section id="view-tree" class="space-y-4">
-      <!-- Material Filter Chips -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="tree-branch-filters">
-        <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
-        <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
-        <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
-        <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
-        <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
+    <section id="view-tree" class="space-y-3.5">
+      <!-- Branch Filter Chips + Explorer/List Toggle -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0" id="tree-branch-filters">
+          <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
+          <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
+          <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
+          <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
+          <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
+        </div>
+        <div class="inline-flex shrink-0 rounded-full border border-[var(--border)] overflow-hidden text-xs bg-[var(--card)]">
+          <button id="tree-mode-explorer" onclick="setTreeMode('explorer')" class="h-8 px-3 font-medium cursor-pointer transition">Explorer</button>
+          <button id="tree-mode-list" onclick="setTreeMode('list')" class="h-8 px-3 font-medium cursor-pointer transition">List</button>
+        </div>
       </div>
 
-      <!-- Generation Material Lists -->
-      <div id="pedigree-container" class="space-y-4"></div>
+      <!-- Interactive Tree Visualization Explorer -->
+      <div id="tree-explorer-card" class="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1 h-[480px] sm:h-[580px] select-none">
+        <!-- Pan & Zoom Viewport -->
+        <div id="tree-viewport" class="w-full h-full overflow-hidden relative tree-dot-grid cursor-grab active:cursor-grabbing" style="touch-action:none;">
+          <div id="tree-stage" class="absolute top-0 left-0 origin-top-left will-change-transform">
+            <svg id="tree-svg" class="absolute top-0 left-0 pointer-events-none overflow-visible"></svg>
+            <div id="tree-nodes" class="absolute top-0 left-0"></div>
+          </div>
+        </div>
+
+        <!-- Subtle Top-Left Controls (Expand All when collapsed + Hint) -->
+        <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
+          <span class="hidden sm:inline-flex items-center px-2.5 h-7 rounded-full text-[11px] bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] backdrop-blur-sm">
+            Drag to pan · Scroll to zoom · Tap any card
+          </span>
+          <button id="tree-expand-all" onclick="expandAllTree()" class="hidden pointer-events-auto h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] md-elev-1 cursor-pointer">
+            Expand all
+          </button>
+        </div>
+
+        <!-- Floating Material Zoom / Fit / Fullscreen Controls -->
+        <div class="absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-full bg-[var(--card)]/95 border border-[var(--border)] md-elev-2 backdrop-blur-sm">
+          <button onclick="zoomTree(0.8)" title="Zoom out" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-base font-medium">−</button>
+          <button onclick="fitTree(true)" title="Fit entire tree" aria-label="Fit entire tree" class="h-8 px-2.5 rounded-full flex items-center justify-center text-xs font-medium text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">Fit</button>
+          <button onclick="zoomTree(1.25)" title="Zoom in" aria-label="Zoom in" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-base font-medium">+</button>
+          <span class="w-px h-4 bg-[var(--border)] mx-0.5"></span>
+          <button id="tree-fs-btn" onclick="toggleTreeFullscreen()" title="Toggle fullscreen" aria-label="Toggle fullscreen" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Generation Material Lists (List Mode) -->
+      <div id="pedigree-container" class="hidden space-y-4"></div>
 
       <!-- Minimal Certainty Legend -->
-      <div class="flex items-center justify-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-0.5 text-xs text-[var(--muted-foreground)]">
         <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>Certain</span>
         <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Very likely</span>
-        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>Lead</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>Lead (dashed)</span>
       </div>
     </section>
 
@@ -1619,6 +1670,7 @@ window.addEventListener('popstate', e => {
 
 function init() {
   setTreeBranch('all');
+  setTreeMode('explorer');
   renderDirectory();
   setMapBranch('all');
   renderOralHistory();
@@ -1631,6 +1683,12 @@ function init() {
   applyNavState(initial);
 }
 
+window.addEventListener('resize', () => {
+  if (currentView === 'tree' && treeMode === 'explorer') {
+    fitTree(treeFullscreen || treeBranch !== 'all');
+  }
+});
+
 function initials(name) {
   const parts = name.replace(/[\[\]"?()]/g, '').trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return '?';
@@ -1641,6 +1699,7 @@ function initials(name) {
 function switchView(view, opts) {
   const skipHistory = opts && opts.skipHistory;
   const changed = view !== currentView || Boolean(activePersonId);
+  if (view !== 'tree' && treeFullscreen) toggleTreeFullscreen();
   currentView = view;
   ['tree', 'directory', 'map', 'oral'].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
@@ -1656,6 +1715,9 @@ function switchView(view, opts) {
       if (ind) ind.classList.add('hidden');
     }
   });
+  if (view === 'tree' && treeMode === 'explorer' && !treeHasFitted) {
+    requestAnimationFrame(() => fitTree(false));
+  }
   if (!skipHistory) {
     if (activePersonId) hideModal();
     if (changed) pushNavState(view, null);
@@ -1675,16 +1737,41 @@ function certBadge(cert) {
 }
 
 // =========================================================================
-// VIEW 1: TREE (MATERIAL LIST SECTIONS BY GENERATION)
+// VIEW 1: TREE (INTERACTIVE EXPLORER + GENERATION LIST)
 // =========================================================================
 const GEN_TITLES = {
-  1: { title: 'Grandparents', sub: '1932–2019' },
-  2: { title: 'Great-grandparents', sub: '1896–1980s' },
-  3: { title: '2× Great-grandparents', sub: '1869–1951' },
-  4: { title: '3× Great-grandparents', sub: '1834–1920s' },
-  5: { title: '4× Great-grandparents', sub: '1806–1870s' },
-  6: { title: '5× Great-grandparents', sub: '1770s–1830s' }
+  1: { title: 'Grandparents', short: 'Gen 1 · Grandparents', sub: '1932–2019' },
+  2: { title: 'Great-grandparents', short: 'Gen 2 · Great-grandparents', sub: '1896–1980s' },
+  3: { title: '2× Great-grandparents', short: 'Gen 3 · 2× Great', sub: '1869–1951' },
+  4: { title: '3× Great-grandparents', short: 'Gen 4 · 3× Great', sub: '1834–1920s' },
+  5: { title: '4× Great-grandparents', short: 'Gen 5 · 4× Great', sub: '1806–1870s' },
+  6: { title: '5× Great-grandparents', short: 'Gen 6 · 5× Great', sub: '1770s–1830s' }
 };
+
+let treeMode = 'explorer';
+let treeFullscreen = false;
+let treeCollapsed = new Set();
+let treeBounds = { width: 1200, height: 800 };
+let treeTransform = { x: 24, y: 24, scale: 1 };
+let treeDragMoved = false;
+let treeEventsBound = false;
+let treeHasFitted = false;
+
+function setTreeMode(m) {
+  treeMode = m;
+  ['explorer', 'list'].forEach(k => {
+    const el = document.getElementById(`tree-mode-${k}`);
+    if (!el) return;
+    el.style.backgroundColor = (k === m) ? 'var(--secondary)' : 'transparent';
+    el.style.color = (k === m) ? 'var(--secondary-foreground)' : 'var(--muted-foreground)';
+  });
+  document.getElementById('tree-explorer-card').classList.toggle('hidden', m !== 'explorer');
+  document.getElementById('pedigree-container').classList.toggle('hidden', m !== 'list');
+  if (m === 'explorer') {
+    renderTreeExplorer();
+    requestAnimationFrame(() => fitTree(false));
+  }
+}
 
 function setTreeBranch(b) {
   treeBranch = b;
@@ -1695,6 +1782,340 @@ function setTreeBranch(b) {
     btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
   });
   renderPedigree();
+  renderTreeExplorer();
+  if (treeMode === 'explorer') {
+    requestAnimationFrame(() => fitTree(b !== 'all'));
+  }
+}
+
+function getTreeRoots() {
+  if (treeBranch === 'aspinall' || treeBranch === 'park') return ['colin'];
+  if (treeBranch === 'stables' || treeBranch === 'north') return ['joyce'];
+  return ['colin', 'joyce'];
+}
+
+function getVisibleParents(p) {
+  return (p.parents || []).filter(pid => {
+    const par = peopleMap[pid];
+    if (!par) return false;
+    if (treeBranch === 'all') return true;
+    return par.branch === treeBranch;
+  });
+}
+
+function countHiddenAncestors(id) {
+  const seen = new Set();
+  const walk = pid => {
+    const p = peopleMap[pid];
+    if (!p) return;
+    getVisibleParents(p).forEach(parId => {
+      if (!seen.has(parId)) {
+        seen.add(parId);
+        walk(parId);
+      }
+    });
+  };
+  walk(id);
+  return seen.size;
+}
+
+function toggleTreeCollapse(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (treeCollapsed.has(id)) treeCollapsed.delete(id);
+  else treeCollapsed.add(id);
+  renderTreeExplorer();
+}
+
+function expandAllTree() {
+  treeCollapsed.clear();
+  renderTreeExplorer();
+  requestAnimationFrame(() => fitTree(true));
+}
+
+function applyTreeTransform() {
+  const stage = document.getElementById('tree-stage');
+  if (!stage) return;
+  stage.style.transform = `translate3d(${treeTransform.x}px, ${treeTransform.y}px, 0) scale(${treeTransform.scale})`;
+}
+
+function fitTree(forceEntire) {
+  const vp = document.getElementById('tree-viewport');
+  if (!vp) return;
+  const vw = vp.clientWidth;
+  const vh = vp.clientHeight;
+  if (!vw || !vh) return;
+  treeHasFitted = true;
+
+  const pad = 28;
+  const fitScale = Math.min((vw - pad * 2) / treeBounds.width, (vh - pad * 2) / treeBounds.height, 1);
+
+  // On narrow mobile screens in full-tree mode, start zoomed at a readable level focused on Colin & Joyce
+  if (!forceEntire && vw < 640 && treeBranch === 'all' && fitScale < 0.62) {
+    const s = 0.72;
+    treeTransform.scale = s;
+    treeTransform.x = 18;
+    treeTransform.y = Math.round((vh - treeBounds.height * s) / 2);
+    applyTreeTransform();
+    return;
+  }
+
+  const s = Math.max(0.24, fitScale);
+  treeTransform.scale = s;
+  treeTransform.x = Math.round((vw - treeBounds.width * s) / 2);
+  treeTransform.y = Math.round((vh - treeBounds.height * s) / 2);
+  applyTreeTransform();
+}
+
+function zoomTree(factor, cx, cy) {
+  const vp = document.getElementById('tree-viewport');
+  if (!vp) return;
+  const vw = vp.clientWidth;
+  const vh = vp.clientHeight;
+  const px = cx !== undefined ? cx : vw / 2;
+  const py = cy !== undefined ? cy : vh / 2;
+  const nextScale = Math.max(0.24, Math.min(2.0, treeTransform.scale * factor));
+  const ratio = nextScale / treeTransform.scale;
+  treeTransform.x = px - (px - treeTransform.x) * ratio;
+  treeTransform.y = py - (py - treeTransform.y) * ratio;
+  treeTransform.scale = nextScale;
+  applyTreeTransform();
+}
+
+function toggleTreeFullscreen() {
+  const card = document.getElementById('tree-explorer-card');
+  const btn = document.getElementById('tree-fs-btn');
+  if (!card) return;
+  treeFullscreen = !treeFullscreen;
+  card.classList.toggle('tree-fs', treeFullscreen);
+  document.body.style.overflow = treeFullscreen ? 'hidden' : '';
+  if (btn) {
+    btn.innerHTML = treeFullscreen
+      ? '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>'
+      : '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  }
+  requestAnimationFrame(() => fitTree(true));
+}
+
+function bindTreeViewportEvents() {
+  if (treeEventsBound) return;
+  const vp = document.getElementById('tree-viewport');
+  if (!vp) return;
+  treeEventsBound = true;
+
+  const pointers = new Map();
+  let lastPinchDist = null;
+  let downPos = null;
+
+  vp.addEventListener('pointerdown', e => {
+    if (e.target.closest('button[data-collapse]')) return;
+    vp.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      treeDragMoved = false;
+      downPos = { x: e.clientX, y: e.clientY };
+      lastPinchDist = null;
+    } else if (pointers.size === 2) {
+      treeDragMoved = true;
+      const pts = [...pointers.values()];
+      lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+    }
+  });
+
+  vp.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    const prev = pointers.get(e.pointerId);
+    const curr = { x: e.clientX, y: e.clientY };
+    pointers.set(e.pointerId, curr);
+
+    if (pointers.size === 1) {
+      const dx = curr.x - prev.x;
+      const dy = curr.y - prev.y;
+      if (downPos && Math.hypot(curr.x - downPos.x, curr.y - downPos.y) > 6) {
+        treeDragMoved = true;
+      }
+      treeTransform.x += dx;
+      treeTransform.y += dy;
+      applyTreeTransform();
+    } else if (pointers.size === 2) {
+      const pts = [...pointers.values()];
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      if (lastPinchDist && dist > 10) {
+        const rect = vp.getBoundingClientRect();
+        const cx = (pts[0].x + pts[1].x) / 2 - rect.left;
+        const cy = (pts[0].y + pts[1].y) / 2 - rect.top;
+        zoomTree(dist / lastPinchDist, cx, cy);
+      }
+      lastPinchDist = dist;
+    }
+  });
+
+  const endPtr = e => {
+    pointers.delete(e.pointerId);
+    if (pointers.size < 2) lastPinchDist = null;
+  };
+  vp.addEventListener('pointerup', endPtr);
+  vp.addEventListener('pointercancel', endPtr);
+
+  vp.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = vp.getBoundingClientRect();
+    const factor = e.deltaY < 0 ? 1.12 : 0.89;
+    zoomTree(factor, e.clientX - rect.left, e.clientY - rect.top);
+  }, { passive: false });
+}
+
+function handleTreeNodeTap(id) {
+  if (treeDragMoved) return;
+  openPerson(id);
+}
+
+function renderTreeExplorer() {
+  const svgEl = document.getElementById('tree-svg');
+  const nodesEl = document.getElementById('tree-nodes');
+  const expBtn = document.getElementById('tree-expand-all');
+  if (!svgEl || !nodesEl) return;
+
+  if (expBtn) expBtn.classList.toggle('hidden', treeCollapsed.size === 0);
+
+  const NODE_W = 204;
+  const NODE_H = 58;
+  const COL_STEP = 264;
+  const ROW_STEP = 74;
+  const TOP_PAD = 54;
+  const LEFT_PAD = 24;
+
+  const roots = getTreeRoots();
+  const placed = new Map();
+  const edges = [];
+  let leafRow = 0;
+
+  function layout(id, depth) {
+    const p = peopleMap[id];
+    if (!p) return null;
+    const visParents = getVisibleParents(p);
+    const isCollapsed = treeCollapsed.has(id);
+    const x = LEFT_PAD + depth * COL_STEP;
+    let y;
+
+    if (!visParents.length || isCollapsed) {
+      y = TOP_PAD + leafRow * ROW_STEP;
+      leafRow++;
+    } else {
+      const childYs = visParents.map(pid => layout(pid, depth + 1)).filter(v => v !== null);
+      y = childYs.length ? (childYs[0] + childYs[childYs.length - 1]) / 2 : (TOP_PAD + leafRow * ROW_STEP);
+      visParents.forEach(pid => {
+        const target = placed.get(pid);
+        if (target) {
+          edges.push({
+            fromId: id,
+            toId: pid,
+            x1: x + NODE_W,
+            y1: y + NODE_H / 2,
+            x2: target.x,
+            y2: target.y + NODE_H / 2,
+            branch: target.person.branch,
+            dashed: target.person.certainty === 'Strong lead'
+          });
+        }
+      });
+    }
+
+    placed.set(id, {
+      person: p,
+      x,
+      y,
+      depth,
+      hasParents: visParents.length > 0,
+      isCollapsed,
+      hiddenCount: isCollapsed ? countHiddenAncestors(id) : 0
+    });
+    return y;
+  }
+
+  roots.forEach((rid, idx) => {
+    if (idx > 0) leafRow += 0.45; // clean visual gap between Colin's and Joyce's subtrees
+    layout(rid, 0);
+  });
+
+  // Compute stage bounds & column headers
+  let maxX = 0, maxY = 0;
+  const maxDepth = Math.max(0, ...[...placed.values()].map(n => n.depth));
+  placed.forEach(n => {
+    if (n.x + NODE_W > maxX) maxX = n.x + NODE_W;
+    if (n.y + NODE_H > maxY) maxY = n.y + NODE_H;
+  });
+  treeBounds = { width: maxX + 44, height: maxY + 32 };
+
+  // SVG connectors + marriage bracket between Colin & Joyce
+  let pathsHtml = '';
+  if (placed.has('colin') && placed.has('joyce')) {
+    const c = placed.get('colin');
+    const j = placed.get('joyce');
+    const bx = c.x - 12;
+    const cy = c.y + NODE_H / 2;
+    const jy = j.y + NODE_H / 2;
+    pathsHtml += `<path d="M ${c.x} ${cy} L ${bx} ${cy} L ${bx} ${jy} L ${j.x} ${jy}" fill="none" stroke="var(--chart-3)" stroke-width="2" opacity="0.65" />`;
+  }
+
+  edges.forEach(ed => {
+    const mx = (ed.x1 + ed.x2) / 2;
+    const colorVar = BRANCH_META[ed.branch] ? BRANCH_META[ed.branch].colorVar : '--border';
+    const dashAttr = ed.dashed ? 'stroke-dasharray="5 4"' : '';
+    pathsHtml += `<path d="M ${ed.x1} ${ed.y1} C ${mx} ${ed.y1}, ${mx} ${ed.y2}, ${ed.x2} ${ed.y2}" fill="none" stroke="var(${colorVar})" stroke-width="2" opacity="0.48" ${dashAttr} />`;
+  });
+
+  svgEl.setAttribute('width', treeBounds.width);
+  svgEl.setAttribute('height', treeBounds.height);
+  svgEl.innerHTML = pathsHtml;
+
+  // Generation column header labels
+  let headersHtml = '';
+  for (let d = 0; d <= maxDepth; d++) {
+    const g = d + 1;
+    const meta = GEN_TITLES[g];
+    if (!meta) continue;
+    const gx = LEFT_PAD + d * COL_STEP;
+    headersHtml += `
+      <div style="left:${gx}px; top:14px; width:${NODE_W}px;" class="absolute text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] truncate pointer-events-none">
+        ${meta.short}
+      </div>
+    `;
+  }
+
+  // Node cards
+  let cardsHtml = '';
+  placed.forEach(n => {
+    const p = n.person;
+    const isLead = p.certainty === 'Strong lead';
+    const borderCls = isLead ? 'border-dashed border-[var(--error)]/70' : 'border-[var(--border)]';
+    const collapseBtn = n.hasParents ? `
+      <button data-collapse="1" onclick="toggleTreeCollapse('${p.id}', event)" title="${n.isCollapsed ? 'Expand ancestors' : 'Collapse ancestors'}" aria-label="${n.isCollapsed ? 'Expand ancestors' : 'Collapse ancestors'}"
+        style="right:-12px; top:50%; transform:translateY(-50%);"
+        class="absolute w-6 h-6 rounded-full text-[10px] font-semibold flex items-center justify-center bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] md-elev-1 cursor-pointer z-10">
+        ${n.isCollapsed ? `+${n.hiddenCount}` : '−'}
+      </button>
+    ` : '';
+
+    cardsHtml += `
+      <div style="left:${n.x}px; top:${n.y}px; width:${NODE_W}px; height:${NODE_H}px;" class="absolute">
+        <div role="button" tabindex="0" onclick="handleTreeNodeTap('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPerson('${p.id}');}"
+          class="w-full h-full px-2.5 flex items-center gap-2.5 rounded-xl bg-[var(--card)] border ${borderCls} md-elev-1 hover:border-[var(--primary)] transition cursor-pointer">
+          ${avatarHTML(p, 'w-9 h-9')}
+          <div class="min-w-0 flex-1 pr-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[13px] font-medium text-[var(--foreground)] truncate">${p.name}</span>
+              ${certDot(p.certainty)}
+            </div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${p.dates}</div>
+          </div>
+        </div>
+        ${collapseBtn}
+      </div>
+    `;
+  });
+
+  nodesEl.innerHTML = headersHtml + cardsHtml;
+  bindTreeViewportEvents();
 }
 
 function avatarHTML(p, sizeClass = 'w-10 h-10') {
@@ -1997,7 +2418,7 @@ function openPerson(id, opts) {
 function hideModal() {
   activePersonId = null;
   document.getElementById('person-modal').classList.add('hidden');
-  document.body.style.overflow = '';
+  document.body.style.overflow = treeFullscreen ? 'hidden' : '';
 }
 
 function closeModal() {
@@ -2018,7 +2439,10 @@ function jumpToPlace(placeId) {
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Escape') {
+    if (activePersonId) closeModal();
+    else if (treeFullscreen) toggleTreeFullscreen();
+  }
 });
 
 function switchModalTab(tab) {
