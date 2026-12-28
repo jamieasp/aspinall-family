@@ -2097,7 +2097,7 @@ function downloadKML() {
       return `      <Placemark>
         <name>${escapeXml(pl.name)}</name>
         <styleUrl>${f.style}</styleUrl>
-        <description><![CDATA[<b>Address:</b> ${pl.address}<br/><b>Dates:</b> ${pl.dates}<br/><b>People:</b> ${names}<br/><br/>${pl.desc}]]></description>
+        <description><![CDATA[Address: ${pl.address}\nDates: ${pl.dates}\nPeople: ${names}\n\n${pl.desc}]]></description>
         <Point><coordinates>${pl.lon},${pl.lat},0</coordinates></Point>
       </Placemark>`;
     }).join('\n');
