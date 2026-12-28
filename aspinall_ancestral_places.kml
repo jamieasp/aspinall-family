@@ -1,481 +1,406 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>The Aspinall Family — Ancestral Places (1770s–2019)</name>
-    <description><![CDATA[28 verified ancestral locations traced from Colin & Joyce Aspinall across seven generations — from Preston, Penwortham, Longton, and Ulverston to York, Hartley Wintney, Farnham, and Esquelbecq/Wormhoudt. Organized by family branch for Google My Maps and Google Earth.]]></description>
-
-    <!-- Branch Styles -->
-    <Style id="style-grandparents">
-      <IconStyle>
-        <color>ff24a8f5</color>
-        <scale>1.2</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon>
-      </IconStyle>
-    </Style>
-    <Style id="style-aspinall">
-      <IconStyle>
-        <color>ffd86c1d</color>
-        <scale>1.1</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon>
-      </IconStyle>
-    </Style>
-    <Style id="style-park">
-      <IconStyle>
-        <color>ff559e2e</color>
-        <scale>1.1</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon>
-      </IconStyle>
-    </Style>
-    <Style id="style-stables">
-      <IconStyle>
-        <color>ff3b3bd9</color>
-        <scale>1.1</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon>
-      </IconStyle>
-    </Style>
-    <Style id="style-north">
-      <IconStyle>
-        <color>ffaa4499</color>
-        <scale>1.1</scale>
-        <Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href></Icon>
-      </IconStyle>
-    </Style>
-
-    <!-- LAYER 1: Colin & Joyce Aspinall (Grandparents) -->
+    <name>The Aspinall Family — Ancestral Places (1740s–2019)</name>
+    <description><![CDATA[38 verified ancestral locations traced from Colin & Joyce Aspinall across eight generations — from Preston, Penwortham, Longton, Kirkham, Ribchester, Chipping, Blackburn, Croston, Ulverston, Great Urswick, and Millom to York, Hartley Wintney, Farnham, and Esquelbecq/Wormhoudt.]]></description>
+    <Style id="style-grandparents"><IconStyle><color>ff24a8f5</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon></IconStyle></Style>
+    <Style id="style-aspinall"><IconStyle><color>ffd86c1d</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-park"><IconStyle><color>ff559e2e</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-stables"><IconStyle><color>ff3b3bd9</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-north"><IconStyle><color>ffaa4499</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href></Icon></IconStyle></Style>
     <Folder>
       <name>Colin &amp; Joyce Aspinall (1932–2019)</name>
-      <description>Key places from the lives of Joseph Colin Aspinall and Marion Joyce Stables.</description>
-
       <Placemark>
-        <name>Rialto Cinema (Where Colin &amp; Joyce Met)</name>
+        <name>Rialto Cinema (St Paul’s Rd)</name>
         <styleUrl>#style-grandparents</styleUrl>
-        <description><![CDATA[Address: Corner of St Paul's Road & St Barnabas' Place, Preston, PR1 1QJ
+        <description><![CDATA[Address: St Paul’s Rd & St Barnabas’ Pl, Preston, PR1 1QJ
+Dates: Early 1950s
+People: Joseph Colin Aspinall, Marion Joyce Stables
 
-Dates: Early 1950s (cinema operated as The Victory from 1920, renamed Rialto 1930, closed Dec 1958)
-
-People: Joseph Colin Aspinall & Marion Joyce Stables
-
-Oral History (12 Dec 2018): Colin and his friend Colin Andrews went on a double date with Joyce and her workmate Joyce ("Colin & Colin and Joyce & Joyce"). The girls sat behind them and kept tapping them asking "Have you got a match?" until Colin finally handed over the whole box.
-
-Note: Originally St Barnabas' Chapel (1872), the building was destroyed by fire in July 2008.]]></description>
-        <Point><coordinates>-2.69520,53.76596,0</coordinates></Point>
+Where Colin & Colin met Joyce & Joyce on a double date ("Have you got a match?"). Converted 1872 chapel; operated as Rialto 1930–1958.]]></description>
+        <Point><coordinates>-2.6952,53.76596,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>St Jude with St Paul, Preston (Colin &amp; Joyce's Wedding &amp; Childhood Street)</name>
+        <name>St Jude’s Church &amp; St Paul’s Rd</name>
         <styleUrl>#style-grandparents</styleUrl>
-        <description><![CDATA[Address: Junction of St Paul's Road & St George's Road, Preston, PR1 1PX
+        <description><![CDATA[Address: St Paul’s Rd / St George’s Rd, Preston, PR1 1PX
+Dates: 1930s–1956
+People: Joseph Colin Aspinall, Marion Joyce Stables, George Edward Stables, Lily May North
 
-Dates: 1930s–1956 (Wedding: Q1 1956)
-
-People: Joseph Colin Aspinall, Marion Joyce Stables, George Edward & Lily May Stables
-
-Joyce grew up on St Paul's Road as the youngest of nine children, while Colin played football just across the street. They married at St Jude's in Q1 1956.
-
-Record: LancashireBMD 230/5/37; FreeBMD Marriages Q1 1956 Preston 10f/653. Church built 1890, amalgamated with St Paul's 1973, closed 2001.]]></description>
-        <Point><coordinates>-2.69570,53.76470,0</coordinates></Point>
+Joyce’s childhood street (youngest of 9) and the church where Colin & Joyce married in Q1 1956 (LBMD 230/5/37).]]></description>
+        <Point><coordinates>-2.6957,53.7647,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Morecambe (Honeymoon &amp; Lily May's Sherry Day Trip)</name>
+        <name>Morecambe Promenade</name>
         <styleUrl>#style-grandparents</styleUrl>
-        <description><![CDATA[Location: Morecambe, Lancashire
+        <description><![CDATA[Address: Morecambe, Lancashire
+Dates: 1956 & 1970s–80s
+People: Joseph Colin Aspinall, Marion Joyce Stables, Lily May North
 
-Dates: 1956 (honeymoon) & late 1970s/1980s (day trips)
-
-People: Colin & Joyce Aspinall; Colin's Catholic auntie; Lily May Stables (née North)
-
-Oral History (12 Dec 2018): Colin and Joyce spent their one-week honeymoon staying at Colin's devout auntie's house in Morecambe ("religion for breakfast, dinner and tea"). Decades later, they drove Joyce's posh southern mother Lily May to Morecambe, where she gleefully tried her first-ever schooner of sherry and ate fish and chips straight from newspaper ("Where's your knife and fork?").]]></description>
-        <Point><coordinates>-2.86650,54.07150,0</coordinates></Point>
+Colin & Joyce’s 1956 honeymoon at his Catholic auntie’s house — and later Lily May’s gleeful first schooner of sherry & newspaper fish-and-chips day out.]]></description>
+        <Point><coordinates>-2.8665,54.0715,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Royal Preston Hospital (Fulwood)</name>
+        <name>Royal Preston Hospital</name>
         <styleUrl>#style-grandparents</styleUrl>
-        <description><![CDATA[Address: Sharoe Green Lane North, Fulwood, Preston, PR2 9HT
+        <description><![CDATA[Address: Sharoe Green Lane North, Fulwood, PR2 9HT
+Dates: Jun & Sep 2019
+People: Joseph Colin Aspinall, Marion Joyce Stables
 
-Dates: 9 June 2019 (Colin) & 19 September 2019 (Joyce)
-
-People: Joseph Colin Aspinall (aged 87) & Marion Joyce Aspinall (aged 84)
-
-Both Colin and Joyce passed away peacefully here surrounded by their family, just over three months apart. Donations in Joyce's memory went to Ward 23, Royal Preston Hospital.
-
-Source: Family Obituaries; Lancashire Post, 24 September 2019.]]></description>
+Where both Colin (9 Jun 2019, aged 87) and Joyce (19 Sep 2019, aged 84) passed away peacefully surrounded by family.]]></description>
         <Point><coordinates>-2.70521,53.79092,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Preston Crematorium (Celebrations of Life)</name>
+        <name>Preston Crematorium</name>
         <styleUrl>#style-grandparents</styleUrl>
-        <description><![CDATA[Address: Crematorium Avenue, off Longridge Road, Preston, PR2 5BY
+        <description><![CDATA[Address: Longridge Road, Preston, PR2 5BY
+Dates: Jun & Oct 2019
+People: Joseph Colin Aspinall, Marion Joyce Stables
 
-Dates: 27 June 2019 (Colin, 1:00pm) & 2 October 2019 (Joyce, 10:45am)
-
-People: Colin Aspinall ("Gone Fishin'...") & Joyce Aspinall ("Reunited with her beloved Colin")
-
-Source: Family Obituaries; Lancashire Post, 24 September 2019.]]></description>
+Celebrations of life for Colin (27 Jun 2019) and Joyce (2 Oct 2019).]]></description>
         <Point><coordinates>-2.63465,53.78553,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
         <name>N &amp; K Harvey Funerals (Leyland)</name>
         <styleUrl>#style-grandparents</styleUrl>
         <description><![CDATA[Address: 5–7 Balcarres Road, Leyland, PR25 2EL
+Dates: 2019
+People: Joseph Colin Aspinall, Marion Joyce Stables
 
-Dates: June & September 2019
-
-People: Funeral directors for both Colin and Joyce Aspinall.
-
-Source: Family Obituaries (2019).]]></description>
+Leyland funeral directors who cared for both Colin and Joyce in 2019.]]></description>
         <Point><coordinates>-2.69695,53.69275,0</coordinates></Point>
       </Placemark>
     </Folder>
-
-    <!-- LAYER 2: Aspinall, Simpson, Jackson & Croasdale Lines (Paternal) -->
     <Folder>
-      <name>Aspinall, Simpson &amp; Jackson Lines (1824–1979)</name>
-      <description>Paternal roots across Penwortham, Preston, Longton, Hutton, and WWII Northern France.</description>
-
+      <name>Aspinall, Simpson, Jackson &amp; Croasdale Lines (1800–1979)</name>
       <Placemark>
-        <name>11 Giller Fold, Penwortham (Gerard &amp; Agnes Aspinall's Home)</name>
+        <name>11 Giller Fold, Penwortham</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Address: 11 Giller Fold, Penwortham, Preston, PR1 9LS
+        <description><![CDATA[Address: 11 Giller Fold, Penwortham, PR1 9LS
+Dates: Post-war – 1973
+People: Gerard Aspinall, Agnes Park
 
-Dates: Post-war years through 1973
-
-People: Gerard Aspinall (1911–1973) & Agnes Park (1901–1979)
-
-Home of Colin's parents, recorded as Gerard's abode in the Penwortham Cemetery burial register. In its long garden Gerard grew prized sweet peas on trestles, potatoes, and cabbages. Agnes affectionately named her cottage "Janet Louise Cottage" after her granddaughter Janet Hall.
-
-Record: Penwortham Cemetery Burials 1966–2005 (lan-opc.org.uk).]]></description>
-        <Point><coordinates>-2.72590,53.74360,0</coordinates></Point>
+Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages.]]></description>
+        <Point><coordinates>-2.7259,53.7436,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Penwortham Cemetery — Section C, Space 55 (Gerard &amp; Agnes's Grave)</name>
+        <name>Penwortham Cemetery (Sec C, Sp 55)</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Location: Hill Road South / Poplar Drive, Penwortham, PR1 9AA (OS Grid Ref SD 524281)
+        <description><![CDATA[Address: Hill Road South, Penwortham, PR1 9AA (SD 524281)
+Dates: 1973 & 1979
+People: Gerard Aspinall, Agnes Park
 
-Plot: Section C, Space 55 (Grant C55)
-
-Burials:
-
-• Gerard Aspinall, age 61, abode 11 Giller Fold, Penwortham — buried 7 Sep 1973 by Fr. C. F. Brady
-
-• Agnes Aspinall, age 77, abode 12 Hazel Avenue, Bamber Bridge — buried 27 Feb 1979 by Fr. Brady
-
-Source: Lancashire Online Parish Clerks (Penwortham Cemetery Burials 1966–2005c).]]></description>
+Shared resting place of Gerard (bur. 7 Sep 1973, age 61) and Agnes (bur. 27 Feb 1979, age 77), Grant C55, officiated by Fr. Brady.]]></description>
         <Point><coordinates>-2.72326,53.74709,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>English Electric / BAC Works (Strand Road, Preston)</name>
+        <name>English Electric / BAC Works</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Location: Strand Road, Preston, Lancashire
+        <description><![CDATA[Address: Strand Road, Preston
+Dates: 1940s–1970s
+People: Gerard Aspinall
 
-Dates: Post-WWII (1940s–1970s)
-
-People: Gerard Aspinall (1911–1973)
-
-After being medically discharged from the British Army following 13 operations, Gerard worked at English Electric (later British Aircraft Corporation) in Preston, where prototypes of the iconic Canberra jet bomber and Lightning fighter were built.
-
-Source: Family oral history (12 Dec 2018 interview).]]></description>
-        <Point><coordinates>-2.71830,53.75950,0</coordinates></Point>
+Where Gerard Aspinall worked after his WWII medical discharge following 13 operations — birthplace of the Canberra & Lightning jets.]]></description>
+        <Point><coordinates>-2.7183,53.7595,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Esquelbecq / Wormhoudt Massacre Memorial (WWII Context)</name>
+        <name>Wormhoudt / Esquelbecq (WWII)</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Location: La Plaine-au-Bois / Esquelbecq Military Cemetery, Nord, France
+        <description><![CDATA[Address: Esquelbecq, Nord, France
+Dates: 28 May 1940
+People: Gerard Aspinall
 
-Date: 28 May 1940
-
-People: Gerard Aspinall's Regiment (2nd Battalion, Royal Warwickshire Regiment)
-
-Oral History (12 Dec 2018): Colin recalled that Gerard volunteered at the outbreak of WWII without telling Agnes and served in the Royal Warwickshire Regiment. When his regiment's comrades were captured during the Dunkirk retreat and murdered by the Waffen-SS at Wormhoudt (28 May 1940), Gerard survived only because he had already been hospitalised back in England. He endured 13 operations and came home on crutches in hospital blues.]]></description>
+Site of the 28 May 1940 Waffen-SS massacre of Gerard’s 2nd Bn Royal Warwickshire Regiment comrades — which he escaped by already being hospitalised in England.]]></description>
         <Point><coordinates>2.41609,50.88713,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>20 Larkhill Street, Preston (1891 Aspinall Household)</name>
+        <name>20 Larkhill Street, Preston</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Address: 20 Larkhill Street, Preston, PR1 4NY (near HM Prison Preston)
+        <description><![CDATA[Address: 20 Larkhill Street, Preston, PR1 4NY
+Dates: 1891 Census
+People: John Aspinall, Jane Simpson, Thomas Aspinall
 
-Date: 5 April 1891 Census
-
-People: John Aspinall (40, Gas Works Labourer, b. Longton), Jane Aspinall née Simpson (36), Mary A. (17, Cotton Weaver), William H. (16, Foundry Labourer), Thomas (15, Cotton Spinner — Gerard's father)
-
-Record: 1891 Census RG12/3431, Folio 12, Page 19 (FreeCEN).]]></description>
-        <Point><coordinates>-2.68810,53.75860,0</coordinates></Point>
+1891 home of Gas Works Labourer John Aspinall (b. Longton), Jane, and 15-year-old Cotton Spinner Thomas Aspinall (RG12/3431/12/19).]]></description>
+        <Point><coordinates>-2.6881,53.7586,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>St John's Minster (Preston Parish Church)</name>
+        <name>St John’s Minster, Preston</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Address: Church Street, Preston, PR1 3BU (OS Grid Ref SD 541293)
+        <description><![CDATA[Address: Church Street, Preston, PR1 3BU (SD 541293)
+Dates: 1859, 1868 & 1872
+People: John Aspinall, Jane Simpson, Richard Jackson, Margaret Croasdale
 
-Ancestral Weddings:
-
-• 12 Sep 1868: Richard Jackson (29, Loomer, widower, Ribbleton Ln) & Margaret Croasdale (26, Weaver, Deepdale Mill) — Page 45, Entry 90
-
-• 16 Dec 1872: John Aspinall (22, Labourer, Hutton) & Jane Simpson (19, Weaver, Richmond St) — Page 43, Entry 85
-
-Source: Lancashire Online Parish Clerks (Preston St John Marriages, LDS Films 93999 & 94000).]]></description>
+Preston’s parish church: hosted Richard Jackson’s 1859 & 1868 weddings (the second to Margaret Croasdale) and John Aspinall & Jane Simpson’s 1872 wedding.]]></description>
         <Point><coordinates>-2.69767,53.75802,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>41 Gillett Street, Preston (1891 Jackson Household)</name>
+        <name>41 Gillett Street, Preston</name>
         <styleUrl>#style-aspinall</styleUrl>
         <description><![CDATA[Address: 41 Gillett Street, Preston, PR1 5HX
+Dates: 1891 Census
+People: Richard Jackson, Margaret Croasdale, Elizabeth Agnes Jackson
 
-Date: 5 April 1891 Census
-
-People: Richard Jackson (52, Cotton Loomer), Margaret Jackson née Croasdale (48), and 8 children including Elizabeth Agnes Jackson (13, Scholar — future wife of Thomas Aspinall & mother of Gerard)
-
-Record: 1891 Census RG12/3433, Folio 26, Page 14 (FreeCEN).]]></description>
-        <Point><coordinates>-2.68280,53.76060,0</coordinates></Point>
+1891 home of Cotton Loomer Richard Jackson, Margaret, and 13-year-old Elizabeth Agnes Jackson (RG12/3433/26/14).]]></description>
+        <Point><coordinates>-2.6828,53.7606,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Ribbleton Lane &amp; Deepdale Mill (1868 Jackson–Croasdale Homes)</name>
+        <name>221 Ribbleton Lane &amp; Deepdale Mill</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Location: Ribbleton Lane / Deepdale Mill area, Preston, PR1
+        <description><![CDATA[Address: 221 Ribbleton Lane, Preston, PR1 5EB
+Dates: 1861 & 1868
+People: Robert Jackson, Fanny Swarbrick, Richard Jackson, Margaret Croasdale
 
-Date: 12 September 1868
-
-People: Richard Jackson (abode: Ribbleton Lane) & Margaret Croasdale (abode: Deepdale Mill)
-
-Record: St John, Preston Marriage Register, 12 Sep 1868 (Page 45, Entry 90).]]></description>
-        <Point><coordinates>-2.68520,53.76320,0</coordinates></Point>
+1861 three-generation home of cotton loomer Robert Jackson, wife Fanny Swarbrick, son Richard, and first wife Mary Ann (RG9/3126/137/88); also Richard’s address at his 1868 wedding to Deepdale Mill weaver Margaret Croasdale.]]></description>
+        <Point><coordinates>-2.67943,53.7664,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Hutton, Lancashire (John Aspinall's 1872 Residence)</name>
+        <name>15 Sargent Street (St Mary’s, Preston)</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Location: Hutton, South Ribble, Lancashire (3 miles SW of Preston)
+        <description><![CDATA[Address: St Mary’s district (nr St Mary’s St), Preston, PR1 5LL
+Dates: 1861 Census
+People: Joseph Simpson, Elizabeth Cooper (formerly Heaps), Jane Simpson
 
-Dates: 1820s–1872
+1861 Census home of Blackburn-born gardener Joseph Simpson, Croston-born washerwoman Elizabeth Cooper (formerly Heaps), stepson Robert Heaps, 7-year-old Jane, and 6-year-old William H. (RG9/3126/64/21).]]></description>
+        <Point><coordinates>-2.6866,53.7625,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Emmett Street (St Thomas, Preston)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Emmett Street, Preston, PR1 1RD
+Dates: 1861 Census
+People: Mary Bradley, Margaret Croasdale
 
-People: John Aspinall (abode at 1872 marriage); earlier James Aspinall (Dealer in Earthenware / Labourer, candidate grandfather)
+1861 Census home of widowed housekeeper Mary Croasdale (née Bradley, b. Ribchester) and her weaver daughters Betty (23, b. Chipping) and 17-year-old Margaret Croasdale (RG9/3136/95/18).]]></description>
+        <Point><coordinates>-2.70005,53.76628,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Back Lane, Longton (1861 John Aspinall)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Back Lane, Longton, South Ribble, PR4 5BE
+Dates: 1861 Census
+People: John Aspinall
 
-Record: St John, Preston Marriage Register (16 Dec 1872); St Mary, Penwortham Marriage Register (26 Jul 1824).]]></description>
+1861 Census residence of 12-year-old John Aspinall ("John Aspenwall"), lodging and working as a house servant in the household of 70-year-old widow Mary Cooke (RG9/3124/49/17).]]></description>
+        <Point><coordinates>-2.7915,53.72843,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Hutton, Lancashire</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Hutton, South Ribble, PR4
+Dates: 1824–1872
+People: John Aspinall, James Aspinall
+
+John Aspinall’s residence at his 1872 wedding, and earlier home of candidate ancestor James Aspinall (Dealer in Earthenware, 1824).]]></description>
         <Point><coordinates>-2.78892,53.73967,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>St Andrew's Church, Longton (Birthplace of John Aspinall, 1849)</name>
+        <name>St Andrew’s Church, Longton</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Address: Liverpool Road, Longton, South Ribble, PR4 5AA
-
+        <description><![CDATA[Address: Liverpool Road, Longton, PR4 5AA
 Dates: 1829–1855
+People: John Aspinall, Margaret Aspinall
 
-People: John Aspinall (b. 1849 Longton, mmn Aspinall, LBMD LONG/6/30); Candidate mother Margaret Aspinall (bapt. 9 Oct 1829, dau of James Aspindall & Alice; recorded baptising illegitimate dau Alice here 18 Feb 1855)
-
-Certainty: John's 1849 Longton birth is Certain; Margaret Aspinall (1829) as his mother is a Strong Lead awaiting GRO cert LONG/6/30.]]></description>
+Birthplace of John Aspinall (1849, LONG/6/30) and parish church of candidate mother Margaret Aspinall (bapt. 1829).]]></description>
         <Point><coordinates>-2.78242,53.72649,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>St Mary's Church, Penwortham (1824 Aspinall–Wignall Candidate Marriage)</name>
+        <name>St Mary’s Church, Penwortham</name>
         <styleUrl>#style-aspinall</styleUrl>
-        <description><![CDATA[Address: Church Avenue, Penwortham, PR1 (OS Grid Ref SD 524290)
+        <description><![CDATA[Address: Church Avenue, Penwortham (SD 524290)
+Dates: 26 Jul 1824
+People: James Aspinall, Alice Wignall
 
-Date: 26 July 1824
+14th-century parish church where candidate ancestors James Aspinall (Dealer in Earthenware) & Alice Wignall married on 26 July 1824.]]></description>
+        <Point><coordinates>-2.7234,53.75518,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Kirkham, Fylde (Birthplace of Fanny Swarbrick)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Kirkham, Fylde, Lancashire, PR4
+Dates: c. 1801
+People: Fanny Swarbrick
 
-People: James Aspinall (Dealer in Earthenware, Hutton) & Alice Wignall — parents of Margaret Aspinall (bapt. 1829 Longton), strong lead for John Aspinall's maternal grandparents.
+Fylde market town recorded in the 1861 Census as the birthplace of 4× great-grandmother Fanny Swarbrick (b. ~1801, wife of cotton loomer Robert Jackson).]]></description>
+        <Point><coordinates>-2.87,53.782,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Blackburn (Birthplace of Joseph Simpson)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Blackburn, Lancashire
+Dates: c. 1807
+People: Joseph Simpson
 
-Record: St Mary, Penwortham Marriage Register, Page 134, Entry 403 (LDS Film 1502346).]]></description>
-        <Point><coordinates>-2.72340,53.75518,0</coordinates></Point>
+Recorded in the 1861 Census as the birthplace of gardener Joseph Simpson (b. ~1807), father of Jane Simpson.]]></description>
+        <Point><coordinates>-2.482,53.7486,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Croston (Birthplace of Elizabeth Cooper)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Croston, Chorley, Lancashire, PR26
+Dates: c. 1808
+People: Elizabeth Cooper (formerly Heaps)
+
+Historic Lancashire village recorded in the 1861 Census as the birthplace of Elizabeth Cooper (formerly Heaps, b. ~1808), mother of Jane Simpson.]]></description>
+        <Point><coordinates>-2.77306,53.65944,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Ribchester (Birthplace of Mary Bradley)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Ribchester, Ribble Valley, Lancashire, PR3
+Dates: c. 1807
+People: Mary Bradley
+
+Ribble Valley village recorded in the 1861 Census as the birthplace of 4× great-grandmother Mary Bradley (b. ~1807, wife of shoemaker William Croasdale).]]></description>
+        <Point><coordinates>-2.532,53.813,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Chipping, Ribble Valley (Croasdale Family)</name>
+        <styleUrl>#style-aspinall</styleUrl>
+        <description><![CDATA[Address: Chipping, Ribble Valley, Lancashire, PR3
+Dates: c. 1838
+People: William Croasdale, Mary Bradley, Margaret Croasdale
+
+Birthplace of Margaret Croasdale’s older sister Betty (~1838), tracing shoemaker William Croasdale and Mary Bradley’s move from the Ribble Valley into Preston.]]></description>
+        <Point><coordinates>-2.573,53.885,0</coordinates></Point>
       </Placemark>
     </Folder>
-
-    <!-- LAYER 3: Park & Marlow Line ("The Bird Cage Maker") -->
     <Folder>
       <name>Park &amp; Marlow Line (1869–1979)</name>
-      <description>Agnes Park's family in North Preston and Bamber Bridge — including John Park, the Bird Cage Maker.</description>
-
       <Placemark>
-        <name>17, 18 &amp; 23 Sleddon Street, Preston (The Bird Cage Maker's Street)</name>
+        <name>17, 18 &amp; 23 Sleddon St, Preston</name>
         <styleUrl>#style-park</styleUrl>
-        <description><![CDATA[Location: Sleddon Street (off North Road), Preston, PR1
-
+        <description><![CDATA[Address: Sleddon Street (off North Rd), Preston, PR1
 Dates: 1888–1891+
+People: John Park, Margaret Marlow, Agnes Park
 
-People: John Park (b. ~1869, Joiner & Bird Cage Maker) & Margaret Marlow (b. ~1870, Cotton Rover)
-
-When they married in March 1888, John lived at 17 Sleddon Street and Margaret lived literally across the road at 18 Sleddon Street! By the 1891 Census they had set up home down the street at 23 Sleddon Street, where 22-year-old John worked for himself as a "Bird Cage Maker". Together they raised 14 children, including Colin's formidable mother Agnes Park (b. 1901).
-
-Records: St Thomas, Preston Marriage Register (31 Mar 1888); 1891 Census RG12/3437/12/52 (FreeCEN).]]></description>
-        <Point><coordinates>-2.70160,53.76620,0</coordinates></Point>
+John Park lived at No. 17, Margaret Marlow lived across the road at No. 18, and in 1891 they lived at No. 23 where John worked as a self-employed Bird Cage Maker!]]></description>
+        <Point><coordinates>-2.7016,53.7662,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>St Thomas' Church, Preston (1888 Park–Marlow Wedding)</name>
+        <name>St Thomas’ Church, Preston</name>
         <styleUrl>#style-park</styleUrl>
         <description><![CDATA[Address: Lancaster Road North, Preston, PR1 1JX
+Dates: 31 Mar 1888
+People: John Park, Margaret Marlow, John Porter
 
-Date: 31 March 1888
-
-People: John Park (19, Joiner, 17 Sleddon St; father recorded as John Porter, Joiner) & Margaret Marlow (18, Cotton Rover, 18 Sleddon St)
-
-Record: St Thomas, Preston Marriage Register, Page 197, Entry 393 (LDS Film 1526113, lan-opc.org.uk); FreeBMD Q1 1888 Preston 8e/803.]]></description>
+Wedding church of John Park (19, Joiner; father John Porter) & Margaret Marlow (18, Cotton Rover) on 31 March 1888.]]></description>
         <Point><coordinates>-2.70354,53.76658,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>12 Hazel Avenue, Bamber Bridge (Agnes Aspinall's Final Home)</name>
+        <name>12 Hazel Avenue, Bamber Bridge</name>
         <styleUrl>#style-park</styleUrl>
-        <description><![CDATA[Address: 12 Hazel Avenue, Bamber Bridge, Preston, PR5 6PJ
+        <description><![CDATA[Address: 12 Hazel Avenue, Bamber Bridge, PR5 6PJ
+Dates: Feb 1979
+People: Agnes Park
 
-Date: February 1979
-
-People: Agnes Aspinall née Park (1901–1979)
-
-Recorded as Agnes's final address in the Penwortham Cemetery burial register before she was laid to rest with Gerard on 27 February 1979 (Section C, Space 55).
-
-Record: Penwortham Cemetery Burials 1966–2005c (lan-opc.org.uk); FreeBMD Deaths Q1 1979 Preston & South Ribble 40/2356.]]></description>
-        <Point><coordinates>-2.65840,53.72670,0</coordinates></Point>
+Final address of Agnes Aspinall (née Park) prior to her burial with Gerard at Penwortham Cemetery on 27 February 1979.]]></description>
+        <Point><coordinates>-2.6584,53.7267,0</coordinates></Point>
       </Placemark>
     </Folder>
-
-    <!-- LAYER 4: Stables, Higgin & Whelpton Lines (Cumbria & Yorkshire) -->
     <Folder>
-      <name>Stables, Higgin &amp; Whelpton Lines (1770s–1975)</name>
-      <description>Joyce's paternal roots traced 7 generations back to 18th-century Ulverston, Furness, and York.</description>
-
+      <name>Stables, Higgin, Whelpton &amp; Lewthwaite Lines (1740s–1975)</name>
       <Placemark>
-        <name>St Mary's Parish Church, Ulverston (Four Generations of Stables, 1798–1875)</name>
+        <name>Holy Trinity Church &amp; The Hill, Millom (Strong Lead)</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Address: Church Walk, Ulverston, Cumbria, LA12 7EN (OS Grid Ref SD 290787)
+        <description><![CDATA[Address: Holy Trinity Church / The Hill, Millom, Cumbria, LA18 (SD 171 813)
+Dates: 1770 & 1791
+People: Richard Lewthwaite, Mary Lewthwaite, James Stable (Stables)
 
-Dates: 1798–1875 (nearly 80 years of family milestones!)
+12th-century church beside Millom Castle where Mary Lewthwaite (dau of Richard Lewthwaite of Hill) was baptised 26 Jan 1770 and married James Stable of Urswick on 12 Jul 1791 (Strong Lead, 8 generations from Jamie).]]></description>
+        <Point><coordinates>-3.2729,54.2207,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>Great Urswick, Furness (Strong Lead)</name>
+        <styleUrl>#style-stables</styleUrl>
+        <description><![CDATA[Address: Great Urswick, Ulverston, Cumbria, LA12 (SD 267 741)
+Dates: 1791–1794
+People: James Stable (Stables), Mary Lewthwaite
 
-Ancestral Events:
+Furness village 3 miles south of Ulverston where husbandman James Stable & Mary (née Lewthwaite) baptised sons John (1792) and Richard (1794) right before James Stable of Lunn appears at Ulverston St Mary in 1798.]]></description>
+        <Point><coordinates>-3.122,54.158,0</coordinates></Point>
+      </Placemark>
+      <Placemark>
+        <name>St Mary’s Parish Church, Ulverston</name>
+        <styleUrl>#style-stables</styleUrl>
+        <description><![CDATA[Address: Church Walk, Ulverston, LA12 7EN (SD 290787)
+Dates: 1798–1875
+People: James Stable (Stables), John Stables, Mary Inman, John Stables, Eleanor "Ellen" Higgin, Matthew Higgin, John Henry Stables
 
-• 1798–1809: Baptisms of children of James Stable of Lunn, including John Stables (b. 12 Jul 1806, bapt. 21 Sep 1806)
-
-• 18 Jul 1833: Marriage of John Stables & Mary Inman (Page 263, Entry 787)
-
-• 5 Jan 1834: Baptism of John Stables Jr. (Page 387, Entry 3072)
-
-• 6 Nov 1836: Baptism of Eleanor Higgin, dau of Matthew Higgin, Weaver (Page 441, Entry 3500)
-
-• 29 Jul 1855: Marriage of John Stables & Eleanor Higgin (Page 193, Entry 385)
-
-• Summer 1875: Baptism of John Henry Stables
-
-Source: Lancashire Online Parish Clerks (Ulverston St Mary Registers, LDS Films 1040491, 1471900, 1471901).]]></description>
+Spiritual anchor of four generations of Stables & Higgins: 1798–1809 Stable baptisms, 1833 & 1855 weddings, and 1834, 1836 & 1875 baptisms.]]></description>
         <Point><coordinates>-3.09145,54.19898,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>The Ellers, Ulverston (1855 Stables–Higgin Home)</name>
+        <name>The Ellers, Ulverston</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Location: The Ellers, Ulverston, Cumbria, LA12 0AA
+        <description><![CDATA[Address: The Ellers, Ulverston, LA12 0AA
+Dates: 1855
+People: John Stables, Eleanor "Ellen" Higgin
 
-Date: 29 July 1855
-
-People: John Stables (21, Labourer) & Eleanor "Ellen" Higgin (18, Minor)
-
-Historic cottages along Town Beck in Ulverston, listed as the residence of both bride and groom on their 1855 marriage entry.
-
-Record: St Mary, Ulverston Marriage Register, 29 Jul 1855 (Page 193, Entry 385).]]></description>
-        <Point><coordinates>-3.09380,54.19320,0</coordinates></Point>
+Historic Town Beck cottages where both John Stables and Eleanor Higgin lived when they married in July 1855.]]></description>
+        <Point><coordinates>-3.0938,54.1932,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>7 Brewery Street, Ulverston (1891 Stables Household)</name>
+        <name>7 Brewery Street, Ulverston</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Address: 7 Brewery Street, Ulverston, Cumbria, LA12 7HU
+        <description><![CDATA[Address: 7 Brewery Street, Ulverston, LA12 7HU
+Dates: 1891 Census
+People: John Stables, Eleanor "Ellen" Higgin, John Henry Stables
 
-Date: 5 April 1891 Census
-
-People: John Stables (56, Railway Porter), Ellen Stables née Higgin (53), William (22, Labourer), and John Henry Stables (16, General Labourer — Joyce's grandfather)
-
-Record: 1891 Census RG12/3477, Folio 6, Page 4 (FreeCEN).]]></description>
-        <Point><coordinates>-3.09500,54.19480,0</coordinates></Point>
+1891 Census home of Railway Porter John Stables, wife Ellen, and 16-year-old son John Henry Stables (RG12/3477/6/4).]]></description>
+        <Point><coordinates>-3.095,54.1948,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Trinkelt Farm, near Ulverston (Sarah Mary Whelpton in 1891)</name>
+        <name>Trinkelt Farm, near Ulverston</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Location: Trinkelt, near Swarthmoor / Ulverston, Cumbria, LA12
+        <description><![CDATA[Address: Trinkelt, Ulverston, LA12
+Dates: 1891 Census
+People: Sarah Mary Whelpton
 
-Date: 5 April 1891 Census
-
-People: Sarah Mary Whelpton (aged 16, General Domestic Servant, b. York), working in the household of widowed farmer John Teasdale.
-
-Four years later, Sarah Mary married Ulverston labourer John Henry Stables (Q2 1895), linking Yorkshire and Furness.
-
-Record: 1891 Census RG12/3477, Folio 9, Page 69 (FreeCEN).]]></description>
-        <Point><coordinates>-3.11200,54.18520,0</coordinates></Point>
+Rural Furness farm where 16-year-old York-born Sarah Mary Whelpton worked as a domestic servant in 1891 before marrying John Henry Stables.]]></description>
+        <Point><coordinates>-3.112,54.1852,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Dalton-in-Furness (Birthplace of George Edward Stables, 1896)</name>
+        <name>Dalton-in-Furness, Cumbria</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Location: Dalton-in-Furness, Furness Peninsula, Cumbria, LA15
+        <description><![CDATA[Address: Dalton-in-Furness, LA15
+Dates: 14 Feb 1896
+People: George Edward Stables, John Henry Stables, Sarah Mary Whelpton
 
-Date: 14 February 1896
-
-People: George Edward Stables (1896–1975), son of John Henry Stables & Sarah Mary Whelpton.
-
-Born on Valentine's Day 1896 in this historic iron-mining market town 4 miles west of Ulverston, George Edward joined the Cavalry in WWI, met Lily May North down south, and later moved the family to Preston.
-
-Record: CumbriaBMD D/75/423; FreeBMD Births Q1 1896 Ulverston 8e/777; FreeBMD Deaths Q3 1975 Preston & South Ribble 40/1882 (DOB 14FE1896).]]></description>
-        <Point><coordinates>-3.18620,54.15568,0</coordinates></Point>
+Birthplace of Joyce’s father, George Edward Stables, on Valentine’s Day 1896 (CumbriaBMD D/75/423).]]></description>
+        <Point><coordinates>-3.1862,54.15568,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>York, Yorkshire (Birthplace of Sarah Mary Whelpton, c. 1875)</name>
+        <name>York, North Yorkshire</name>
         <styleUrl>#style-stables</styleUrl>
-        <description><![CDATA[Location: York, North Yorkshire
+        <description><![CDATA[Address: York, Yorkshire
+Dates: c. 1875
+People: Sarah Mary Whelpton
 
-Date: c. 1875
-
-People: Sarah Mary Whelpton (c. 1875–1950), Joyce's paternal grandmother.
-
-Recorded as born in "York, Yorkshire" on the 1891 Ulverston Census while working as a 16-year-old domestic servant at Trinkelt Farm. She later moved to Preston, where she died aged 74 in Q1 1950.
-
-Record: 1891 Census RG12/3477/9/69 (FreeCEN); FreeBMD Deaths Q1 1950 Preston 10f/305.]]></description>
+Birthplace of Sarah Mary Whelpton (~1875), Joyce’s Yorkshire-born grandmother.]]></description>
         <Point><coordinates>-1.08271,53.95763,0</coordinates></Point>
       </Placemark>
     </Folder>
-
-    <!-- LAYER 5: Lily May North's Southern Roots (Hampshire & Surrey) -->
     <Folder>
       <name>Lily May North — Southern Roots (1896–1922)</name>
-      <description>Where Joyce's "posh southern" mother was born and married a northern WWI Cavalry soldier.</description>
-
       <Placemark>
-        <name>Hartley Wintney, Hampshire (Likely Birthplace of Lily May North, 1896)</name>
+        <name>Hartley Wintney, Hampshire</name>
         <styleUrl>#style-north</styleUrl>
-        <description><![CDATA[Location: Hartley Wintney, Hampshire, RG27
+        <description><![CDATA[Address: Hartley Wintney, Hampshire, RG27
+Dates: Q2 1896
+People: Lily May North
 
-Date: Q2 1896 (Apr–Jun)
-
-People: Lily May North (b. 1896 – d. c. 1980s), Joyce's mother.
-
-Oral History (12 Dec 2018): Joyce described her mother as "posh, from down South", disowned by her family for marrying George Edward Stables, a northern Cavalryman. Hartley Wintney sits immediately north of Aldershot/Farnham.
-
-Record: FreeBMD Births Q2 1896 Hartley Wintney 2c/185 (Very likely — GRO certificate needed to confirm parents' names).]]></description>
-        <Point><coordinates>-0.91131,51.29810,0</coordinates></Point>
+Very likely birthplace of Joyce’s "posh southern" mother, Lily May North (FreeBMD Q2 1896 2c/185), bordering Aldershot Garrison.]]></description>
+        <Point><coordinates>-0.91131,51.2981,0</coordinates></Point>
       </Placemark>
-
       <Placemark>
-        <name>Farnham &amp; Aldershot Garrison, Surrey (1917 Wartime Marriage &amp; First Children)</name>
+        <name>Farnham &amp; Aldershot Garrison</name>
         <styleUrl>#style-north</styleUrl>
-        <description><![CDATA[Location: Farnham Registration District (bordering Aldershot Military Garrison), Surrey/Hampshire
-
+        <description><![CDATA[Address: Farnham, Surrey / Aldershot, Hampshire
 Dates: 1917–1922
+People: George Edward Stables, Lily May North
 
-People: George Edward Stables (WWI Cavalry) & Lily May North; eldest three daughters Lily M. (1918), Edith I. (1920), and Dorothy J[oan] (1922).
-
-Aldershot was the main Cavalry barracks of the British Army — explaining exactly how a lad from Dalton-in-Furness met and married a Hampshire girl in the middle of the First World War! Between June 1922 and June 1923, the young family relocated north to Preston.
-
-Records: FreeBMD Marriages Q2 1917 Farnham 2a/310; Births Farnham 1918 (2a/222), 1920 (2a/209), 1922 (2a/200).]]></description>
-        <Point><coordinates>-0.79900,51.21432,0</coordinates></Point>
+Where WWI Cavalryman George Edward Stables married Lily May North in Q2 1917 (2a/310) and their first three daughters were born before moving to Preston.]]></description>
+        <Point><coordinates>-0.799,51.21432,0</coordinates></Point>
       </Placemark>
     </Folder>
   </Document>

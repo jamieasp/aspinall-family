@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Aspinall &amp; Stables Family Archive (1770s–2019)</title>
+  <title>The Aspinall &amp; Stables Family Archive (1740s–2019)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -209,7 +209,7 @@
 
       <!-- Branch Filter Chips for Place Directory -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="map-branch-filters">
-        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (28)</button>
+        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (38)</button>
         <button onclick="setMapBranch('grandparents')" data-mb="grandparents" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Colin &amp; Joyce</button>
         <button onclick="setMapBranch('aspinall')" data-mb="aspinall" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Aspinall</button>
         <button onclick="setMapBranch('park')" data-mb="park" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Park</button>
@@ -232,7 +232,7 @@
     <!-- Collapsible Next Certificates (tucked quietly at bottom) -->
     <details class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 md-elev-1">
       <summary class="text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
-        Open brick walls (3 GRO certificates)
+        Open brick walls (4 GRO certificates)
       </summary>
       <div class="mt-3 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
         <div class="pt-2 border-t border-[var(--border)]">
@@ -246,6 +246,10 @@
         <div class="pt-2 border-t border-[var(--border)]">
           <div class="font-medium text-[var(--foreground)]">George Stables &amp; Lily North — Marriage (Q2 1917, Farnham)</div>
           <div>Gives George’s Cavalry regiment &amp; Lily’s father. <span class="font-mono text-[var(--link)]">Vol 2a, p. 310</span></div>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="font-medium text-[var(--foreground)]">John Henry Stables &amp; Sarah Mary Whelpton — Marriage (Q2 1895, Ulverston)</div>
+          <div>Names Sarah Mary’s Yorkshire father. <span class="font-mono text-[var(--link)]">Vol 8e, p. 1323</span></div>
         </div>
       </div>
     </details>
@@ -655,7 +659,7 @@ const PEOPLE = [
       '<strong>Note on father’s surname:</strong> The marriage register explicitly reads Groom: John Park, Groom’s Father: John Porter (Joiner). Death in Q2 1937 (age 68) is a strong candidate.'
     ],
     records: [
-      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393 (LDS Film 1526113)', text: 'John Park, 19, Joiner, Bachelor, 17 Sleddon St (Father: John Porter, Joiner) & Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St [no father listed]. Married by Banns.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393 (LDS Film 1526113)', text: 'John Park, 19, Joiner, Bachelor, 17 Sleddon St (Father: John Porter, Joiner) & Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St [Bride’s Father: blank]. Married by Banns. Witnesses: John Thomas Bannister, Ann Elizabeth Walker (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, Folio 12, Page 52 · 23 Sleddon Street, Preston', text: 'John Park, Head, 22, Bird Cage Maker (Neither employer nor employed / own account), b. Preston; Margaret Park, Wife, 20, b. Preston; William (2), Hannah (1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
       { type: 'Death (Possible)', date: 'Q2 1937', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 558', text: 'John Park, age 68 (born ~1869).', url: 'https://www.freebmd.org.uk/' }
     ]
@@ -684,14 +688,14 @@ const PEOPLE = [
     },
     story: [
       'Margaret Marlow was born in Preston around 1870–71. By age eighteen she was working in the spinning rooms of Preston’s cotton mills as a <strong>rover</strong> — operating the roving frames that drew and twisted cotton slivers onto bobbins ready for fine spinning — while living at <strong>18 Sleddon Street</strong>.',
-      'She didn’t have to look far for a husband: <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> lived right across the road at No. 17. They married at St Thomas’ Church on 31 March 1888, leaving the father’s line blank on Margaret’s side of the register. Over the next twenty-six years (1888 to 1914) Margaret bore fourteen children — an astonishing feat of Victorian and Edwardian resilience that clearly passed straight down to her fiery daughter <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a>.'
+      'She didn’t have to look far for a husband: <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> lived right across the road at No. 17. They married at St Thomas’ Church on 31 March 1888, leaving the father’s line blank on Margaret’s side of the register (with John Thomas Bannister and Ann Elizabeth Walker standing as witnesses). Over the next twenty-six years (1888 to 1914) Margaret bore fourteen children — including Colin’s mother <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a>.'
     ],
     certaintyNotes: [
       '<strong>Certain marriage, census &amp; children:</strong> Confirmed verbatim in St Thomas, Preston marriage register (31 Mar 1888), 1891 Census at 23 Sleddon Street (`RG12/3437/12/52`), and 14 Preston birth entries with mother’s maiden name Marlow.',
-      '<strong>Brick wall above Margaret:</strong> No father is named on her 1888 marriage record, and her ~1870 birth isn’t cleanly matched under Marlow in Preston civil indexes — likely born under a mother’s maiden name or spelling variant (Marlow/Marlowe/Marlor).'
+      '<strong>Brick wall above Margaret:</strong> The verbatim 1888 St Thomas register confirms the Bride’s Father column was left blank, and her ~1870 birth isn’t cleanly matched under Marlow in Preston civil indexes — likely registered under a mother’s maiden name or spelling variant (Marlow/Marlowe/Marlor).'
     ],
     records: [
-      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St (no father recorded) & John Park, 19, Joiner, 17 Sleddon St.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St [Bride’s Father: blank] & John Park, 19, Joiner, 17 Sleddon St. Witnesses: John Thomas Bannister, Ann Elizabeth Walker (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, Folio 12, Page 52 · 23 Sleddon Street, Preston', text: 'Margaret Park, Wife, 20, born Preston (with husband John Park, Bird Cage Maker, & children William 2, Hannah 1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
       { type: 'Death (Possible)', date: 'Q2 1930', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 483', text: 'Margaret Park, age 61 (born ~1869).', url: 'https://www.freebmd.org.uk/' }
     ]
@@ -780,8 +784,8 @@ const PEOPLE = [
     branch: 'aspinall',
     certainty: 'Certain',
     dates: '1849 – ?1905 / 1924',
-    occupation: 'Labourer of Hutton (1872); Gas Works Labourer, Preston (1891)',
-    summary: 'Born in Longton in 1849 to an unmarried Aspinall mother; moved from Hutton into industrial Preston, married weaver Jane Simpson at St John’s Minster, and worked at Preston Gas Works.',
+    occupation: 'House Servant at age 12 (1861); Labourer of Hutton (1872); Gas Works Labourer, Preston (1891)',
+    summary: 'Born in Longton in 1849 to an unmarried Aspinall mother; working at age 12 as a house servant on Back Lane, Longton in 1861 before moving to Hutton and industrial Preston.',
     parents: ['margaret_aspinall_lead'],
     spouses: ['jane_simpson'],
     siblingsText: ['Illegitimate birth in Longton (1849, mmn Aspinall); candidate half-sister Alice Aspinall bapt. 18 Feb 1855 at St Andrew, Longton'],
@@ -789,19 +793,20 @@ const PEOPLE = [
     vitals: {
       born: '1849, Longton, Lancashire (LBMD LONG/6/30, mmn Aspinall)',
       married: '16 December 1872, St John, Preston (Page 43, Entry 85) to Jane Simpson',
-      residences: 'Longton (1849); Hutton (1872); 20 Larkhill Street, Preston (1891)',
+      residences: 'Back Lane, Longton (1861); Hutton (1872); 20 Larkhill Street, Preston (1891)',
       died: 'Possible matches: Q1 1905 Preston (8e/384, age 52) or Q2 1924 Preston (8e/664, age 70)'
     },
     story: [
-      'John Aspinall marks the moment the paternal Aspinall line crossed the River Ribble from rural South Ribble villages into industrial Preston. Born in the village of <strong>Longton</strong> in 1849 to an unmarried Aspinall mother (his civil birth index carries mother’s maiden name Aspinall, and no father is entered on his wedding record), John grew up just down the lane in neighbouring <strong>Hutton</strong>.',
-      'On 16 December 1872, twenty-two-year-old John — signing the register with his mark <code>(X)</code> — married nineteen-year-old Preston weaver <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane Simpson</a> at <a href="https://en.wikipedia.org/wiki/Preston_Minster" target="_blank" rel="noopener">St John’s Parish Church (Preston Minster)</a>. Moving into the town’s working-class streets, John took on heavy industrial work as a <strong>Gas Works Labourer</strong> while living at <strong>20 Larkhill Street</strong>, watching his three children step into Preston’s cotton mills and iron foundries.'
+      'John Aspinall marks the moment the paternal Aspinall line crossed the River Ribble from rural South Ribble villages into industrial Preston. Born in the village of <strong>Longton</strong> in 1849 to an unmarried Aspinall mother (his civil birth index carries mother’s maiden name Aspinall, and no father is entered on his wedding record), John had already left his mother’s home by childhood. In the <strong>1861 Census</strong> — recorded under the phonetic spelling <em>John Aspenwall</em> — twelve-year-old John was lodging and working as a <strong>house servant</strong> on <strong>Back Lane, Longton</strong> in the household of 70-year-old widowed housekeeper Mary Cooke (b. Leyland) and her family.',
+      'By twenty-two he was working as a labourer in neighbouring <strong>Hutton</strong>. On 16 December 1872 — signing the register with his mark <code>(X)</code> — John married nineteen-year-old Preston weaver <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane Simpson</a> at <a href="https://en.wikipedia.org/wiki/Preston_Minster" target="_blank" rel="noopener">St John’s Parish Church (Preston Minster)</a>. Moving into Preston’s working-class streets, John took on heavy industrial work as a <strong>Gas Works Labourer</strong> while living at <strong>20 Larkhill Street</strong>, watching his three children step into Preston’s cotton mills and iron foundries.'
     ],
     certaintyNotes: [
-      '<strong>Certain link to Thomas (1876) &amp; Longton (1849):</strong> Proven by the 1891 Census at 20 Larkhill Street (`RG12/3431/12/19`, John Aspinall age 40, Gas Works Labourer, b. Longton, wife Jane, son Thomas 15), the verbatim 16 Dec 1872 St John marriage (`Page 43, Entry 85`), and the unique 1849 Longton birth (`LONG/6/30`, mmn Aspinall).',
-      '<strong>Parentage above John is a Strong Lead (not yet 100% proved):</strong> Parish records at St Andrew, Longton identify unmarried spinster <strong>Margaret Aspinall</strong> (bapt. 1829) having an illegitimate child there in 1855. Ordering John’s 1849 birth cert (`LONG/6/30`) from GRO will prove or disprove Margaret instantly.'
+      '<strong>Certain link to Thomas (1876), 1861 Longton &amp; 1849 birth:</strong> Proven by the 1861 Census at Back Lane, Longton (`RG9/3124/49/17`, John Aspenwall, age 12, House Servant, b. Longton), the verbatim 16 Dec 1872 St John marriage (`Page 43, Entry 85`), the 1891 Census at 20 Larkhill Street (`RG12/3431/12/19`, Gas Works Labourer, b. Longton), and the unique 1849 Longton birth (`LONG/6/30`, mmn Aspinall).',
+      '<strong>Parentage above John is a Strong Lead (not yet 100% proved):</strong> Parish records at St Andrew, Longton identify unmarried spinster <strong>Margaret Aspinall</strong> (bapt. 1829) having an illegitimate child there in 1855. No James, Alice, or Margaret Aspinall remained in Longton/Hutton by the 1861 Census. Ordering John’s 1849 birth cert (`LONG/6/30`) from GRO will confirm or rule out Margaret directly.'
     ],
     records: [
       { type: 'Birth', date: '1849', source: 'LancashireBMD', ref: 'Longton LONG/6/30', text: 'John Aspinall, mother’s maiden surname: Aspinall (illegitimate birth).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3124, ED 3, Folio 49, Page 17, Sched 82 · Back Lane, Longton', text: 'John Aspenwall, Lodger, Male, age 12, House Servant, born Longton, Lancashire — in the household of Mary Cooke (Head, Widow, 70, Housekeeper, b. Leyland), Anne (45), Jinny (32), Ellen (22), William Worsley (16), Thomas Cooke (8), John Higham (4), Ellen Higham (1).', url: 'https://www.freecen.org.uk/' },
       { type: 'Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85 (LDS Film 94000)', text: 'John Aspinall (X), 22, Labourer, Bachelor, Hutton [no father listed] & Jane Simpson (X), 19, Weaver, Spinster, Richmond St (Father: Joseph Simpson, decd., Labourer). Witnesses: William Simpson (X), Mary Ann Richard (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3431, Folio 12, Page 19 · 20 Larkhill Street, Preston', text: 'John Aspinall, Head, 40, Gas Works Labourer, b. Longton; Jane, Wife, 36; Mary A., 17, Cotton Weaver; William H., 16, Foundry Labourer; Thomas, 15, Cotton Spinner.', url: 'https://www.freecen.org.uk/search_records/5efca690f4040b839378abdd/thomas-aspinall-1891-lancashire-preston-1876-' }
     ]
@@ -817,26 +822,27 @@ const PEOPLE = [
     certainty: 'Certain',
     dates: '1854 – Q1 1920',
     occupation: 'Cotton Weaver (1872)',
-    summary: 'Nineteen-year-old Preston weaver of Richmond Street, daughter of late labourer Joseph Simpson; married John Aspinall at St John’s Minster in 1872.',
+    summary: 'Born in Fishwick, Preston to a Blackburn-born gardener and Croston-born washerwoman; grew up at 15 Sargent Street and married John Aspinall at St John’s Minster in 1872.',
     parents: ['joseph_simpson', 'elizabeth_cooper_heaps'],
     spouses: ['john_aspinall'],
-    siblingsText: ['Brother/relative William Simpson witnessed her 1872 wedding'],
+    siblingsText: ['Half-brother Robert Heaps (b. ~1844, Penwortham, Assistant Gardener in 1861)', 'Brother William Henry Simpson (b. 1855, Fishwick, Preston, PRES/87/6 — likely the William Simpson who witnessed her 1872 wedding)'],
     childrenText: ['Mary Ann (1873)', 'William Henry (1874)', 'Thomas Aspinall (1876)'],
     vitals: {
-      born: '1854, Preston (LBMD PRES/78/9, mother indexed as Cooper & Heaps)',
+      born: '1854, Fishwick, Preston (LBMD PRES/78/9, mother indexed as Cooper & Heaps)',
       married: '16 December 1872, St John, Preston to John Aspinall',
-      residences: 'Richmond Street, Preston (1872); 20 Larkhill Street, Preston (1891)',
+      residences: '15 Sargent Street, St Mary’s, Preston (1861); Richmond Street (1872); 20 Larkhill Street, Preston (1891)',
       died: 'Very likely Q1 1920, Preston (FreeBMD 8e/776), aged 65'
     },
     story: [
-      'Jane Simpson was born in Preston in 1854 to labourer <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> and <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth (Cooper / Heaps)</a>, who had married at Preston Register Office in 1851. Her father died before Jane reached adulthood, and like thousands of young Victorian women in Preston, she went into the weaving sheds.',
-      'Living on Richmond Street at nineteen, Jane married <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> at St John’s Minster on 16 December 1872, with William Simpson standing witness. She raised three children at 20 Larkhill Street and appears to have lived until early 1920, dying in Preston aged 65.'
+      'Jane Simpson was born in Fishwick, Preston in 1854 to gardener <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> (originally from Blackburn) and washerwoman <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth Cooper (formerly Heaps)</a> of Croston. The <strong>1861 Census</strong> finds seven-year-old Jane attending school while living at <strong>15 Sargent Street</strong> in St Mary’s, Preston, alongside her younger brother William Henry (age 6) and her seventeen-year-old half-brother Robert Heaps, who worked alongside Joseph as an assistant gardener.',
+      'Her father died before Jane reached adulthood, and like thousands of young Victorian women in Preston, she went into the weaving sheds. Living on Richmond Street at nineteen, Jane married <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> at St John’s Minster on 16 December 1872, with William Simpson standing witness. She raised three children at 20 Larkhill Street (naming her elder son William Henry after her own brother) and appears to have lived until early 1920, dying in Preston aged 65.'
     ],
     certaintyNotes: [
-      '<strong>Certain marriage, 1891 Census &amp; parentage:</strong> 1872 St John marriage explicitly names her father as deceased labourer Joseph Simpson; matches LBMD 1854 Preston birth (`PRES/78/9`) and the 1851 Preston Register Office marriage (`PRESTON/17/7`).'
+      '<strong>Certain birth, 1861 &amp; 1891 Censuses, marriage &amp; parentage:</strong> 1861 Census at 15 Sargent Street (`RG9/3126/64/21`) shows Joseph, Elizabeth, stepson Robert Heaps, Jane (7, b. Fishwick), and William H. (6, b. Fishwick) — confirming LBMD births `PRES/78/9` (Jane, 1854) and `PRES/87/6` (William Henry, 1855, mmn Cooper), the 1851 marriage (`PRESTON/17/7`), and Jane’s 1872 marriage at St John’s.'
     ],
     records: [
-      { type: 'Birth', date: '1854', source: 'LancashireBMD', ref: 'Preston PRES/78/9', text: 'Jane Simpson, mother’s maiden surname cross-indexed under Cooper & Heaps (indicating Elizabeth was previously married or known by both surnames).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Birth', date: '1854', source: 'LancashireBMD', ref: 'Preston PRES/78/9', text: 'Jane Simpson, mother’s maiden surname cross-indexed under Cooper & Heaps (brother William Henry Simpson registered 1855, PRES/87/6, mmn Cooper).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 2, Folio 64, Page 21, Sched 132 · 15 Sargent Street, St Mary’s, Preston', text: 'Joseph Simpson (Head, 54, Gardener, b. Blackburn); Elizabeth (Wife, 53, Washerwoman, b. Croston); Robert Heaps (Stepson, 17, Assistant Gardener, b. Penwortham); Jane Simpson (Dau, 7, Scholar, b. Fishwick); William H. Simpson (Son, 6, Scholar, b. Fishwick).', url: 'https://www.freecen.org.uk/' },
       { type: 'Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85', text: 'Jane Simpson (X), 19, Weaver, Spinster, Richmond St (Father: Joseph Simpson, deceased, Labourer) & John Aspinall (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' },
       { type: 'Death (Very likely)', date: 'Q1 1920', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 776', text: 'Jane Aspinall, age 65 (born ~1854–55).', url: 'https://www.freebmd.org.uk/' }
     ]
@@ -851,28 +857,31 @@ const PEOPLE = [
     branch: 'aspinall',
     certainty: 'Very likely',
     dates: '1839 – aft. 1891',
-    occupation: 'Cotton Loomer (1868 & 1891)',
-    summary: 'Preston cotton loomer of Ribbleton Lane & 41 Gillett Street, son of fellow loomer Robert Jackson; married weaver Margaret Croasdale in 1868.',
+    occupation: 'Cotton Weaver (1861); Cotton Loomer (1868 & 1891)',
+    summary: 'Preston cotton loomer of 221 Ribbleton Lane & 41 Gillett Street, son of Robert Jackson & Fanny Swarbrick; widowed young from first wife Mary Ann Crossley before marrying Margaret Croasdale in 1868.',
     parents: ['robert_jackson', 'swarbrick_mother'],
     spouses: ['margaret_croasdale'],
-    siblingsText: ['Born Preston 1839 (mmn Swarbrick)'],
-    childrenText: ['8 children listed in 1891 Census at 41 Gillett Street, including Elizabeth Agnes Jackson (b. 1878)'],
+    siblingsText: ['Born Preston 1839 (mmn Swarbrick); 1861 household also included 11-year-old grandson Robert Jackson (b. Bolton)'],
+    childrenText: ['Sarah A. Jackson (b. ~1860, by first wife Mary Ann Crossley)', '8 children listed in 1891 Census at 41 Gillett Street with Margaret Croasdale, including Elizabeth Agnes Jackson (b. 1878)'],
     vitals: {
       born: '1839, Preston (LBMD PRES/6/37, mmn Swarbrick)',
-      married: '12 September 1868, St John, Preston (Page 45, Entry 90) to Margaret Croasdale (as widower)',
-      residences: 'Ribbleton Lane (1868); 41 Gillett Street, Preston (1891)',
+      married: '(1) 1859, St John, Preston (229/19/230) to Mary Ann Crossley (b. Chatham, Kent); (2) 12 September 1868, St John, Preston (Page 45, Entry 90) to Margaret Croasdale (as widower)',
+      residences: '221 Ribbleton Lane (1861 & 1868); 41 Gillett Street, Preston (1891)',
       died: 'After April 1891 (Preston)'
     },
     story: [
-      'Richard Jackson followed directly in his father <a href="#person:robert_jackson" onclick="openPerson(\'robert_jackson\');return false;">Robert Jackson’s</a> footsteps into Preston’s skilled textile trades. Born in Preston in 1839 (mother’s maiden name Swarbrick), Richard became a <strong>cotton loomer</strong> — the specialist worker who prepared and threaded thousands of warp ends onto the power looms before weaving could begin.',
-      'Already widowed by age twenty-nine and living on <strong>Ribbleton Lane</strong>, Richard married twenty-six-year-old weaver <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale</a> of Deepdale Mill at St John’s Minster on 12 September 1868. Unlike his bride and witnesses, Richard signed his own name cleanly in the marriage register. By 1891 he and Margaret headed a bustling ten-person household at <strong>41 Gillett Street</strong>.'
+      'Richard Jackson followed directly in his father <a href="#person:robert_jackson" onclick="openPerson(\'robert_jackson\');return false;">Robert Jackson’s</a> footsteps into Preston’s skilled textile trades. Born in Preston in 1839 to Robert and <a href="#person:swarbrick_mother" onclick="openPerson(\'swarbrick_mother\');return false;">Fanny Swarbrick</a> of Kirkham, Richard started out as a cotton weaver before advancing to <strong>cotton loomer</strong> — the specialist worker who prepared and threaded thousands of warp ends onto the power looms before weaving could begin.',
+      'The <strong>1861 Census</strong> reveals why Richard was already a widower when he married Margaret Croasdale in 1868: in 1859 he had married <strong>Mary Ann Crossley</strong> (born in Chatham, Kent) at St John’s Minster, and by April 1861 twenty-one-year-old Richard, Mary Ann, and their one-year-old daughter Sarah A. were all living together at his parents’ home at <strong>221 Ribbleton Lane</strong>.',
+      'Following Mary Ann’s death, Richard married twenty-six-year-old weaver <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale</a> of Deepdale Mill at St John’s Minster on 12 September 1868, signing his own name cleanly in the marriage register. By 1891 he and Margaret headed a ten-person household nearby at <strong>41 Gillett Street</strong>.'
     ],
     certaintyNotes: [
-      '<strong>Certain to Elizabeth Agnes Jackson (b. 1878):</strong> Verbatim 1868 St John marriage (`Page 45, Entry 90`), 1878 Trinity birth (`TR/1/4`), and 1891 Census at 41 Gillett Street (`RG12/3433/26/14`) lock Richard, Margaret, and Elizabeth Agnes together. Marked Very likely at tree level because Elizabeth Agnes’s 1901 marriage cert hasn’t been viewed to formally eliminate her 1881 namesake.'
+      '<strong>Certain across 1839 birth, 1859 &amp; 1868 marriages, and 1861 &amp; 1891 Censuses:</strong> 1861 Census at 221 Ribbleton Lane (`RG9/3126/137/88`) connects Richard (21) directly to parents Robert (60, Cotton Loomer) &amp; Fanny (60, b. Kirkham) and first wife Mary Ann (m. 1859, `229/19/230`), bridging cleanly to his 1868 remarriage as a widower of Ribbleton Lane (`Page 45, Entry 90`) and the 1891 Census at 41 Gillett Street (`RG12/3433/26/14`). Marked Very likely at tree level because Elizabeth Agnes’s 1901 marriage cert hasn’t been viewed to formally eliminate her 1881 namesake.'
     ],
     records: [
       { type: 'Birth', date: '1839', source: 'LancashireBMD', ref: 'Preston PRES/6/37', text: 'Richard Jackson, mother’s maiden surname: Swarbrick.', url: 'https://www.lancashirebmd.org.uk/' },
-      { type: 'Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90 (LDS Film 93999)', text: 'Richard Jackson, 29, Loomer, Widower, Ribbleton Lane (Father: Robert Jackson, Loomer) & Margaret Croasdale (X), 26, Weaver, Spinster, Deepdale Mill (Father: William Croasdale, deceased, Shoemaker). Witnesses: Thomas Bradley (X), Mary Croasdale (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' },
+      { type: 'First Marriage', date: '1859', source: 'LancashireBMD', ref: 'St John, Preston 229/19/230', text: 'Richard Jackson & Mary Ann Crossley (explaining his status as widower at his 1868 remarriage).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 3, Folio 137, Page 88, Sched 494 · 221 Ribbleton Lane, Preston', text: 'Robert Jackson (Head, 60, Cotton Loomer, b. Preston); Fanny (Wife, 60, b. Kirkham); Richard Jackson (Son, M, 21, Cotton Weaver, b. Preston); Mary A. (Dau-in-law, M, 21, Cotton Weaver, b. Chatham, Kent); Robert (Grandson, 11, Scholar, b. Bolton); Sarah A. (Granddau, 1, b. Preston).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Second Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90 (LDS Film 93999)', text: 'Richard Jackson, 29, Loomer, Widower, Ribbleton Lane (Father: Robert Jackson, Loomer) & Margaret Croasdale (X), 26, Weaver, Spinster, Deepdale Mill (Father: William Croasdale, deceased, Shoemaker). Witnesses: Thomas Bradley (X), Mary Croasdale (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3433, Folio 26, Page 14 · 41 Gillett Street, Preston', text: 'Richard Jackson, Head, 52, Cotton Loomer, b. Preston; Margaret, Wife, 48; and 8 children including Elizabeth (13, Scholar).', url: 'https://www.freecen.org.uk/search_records/5efca71bf4040b8393792116/elizabeth-jackson-1891-lancashire-preston-1878-' }
     ]
   },
@@ -886,27 +895,28 @@ const PEOPLE = [
     branch: 'aspinall',
     certainty: 'Very likely',
     dates: '1843 – aft. 1891',
-    occupation: 'Cotton Weaver at Deepdale Mill (1868)',
-    summary: 'Daughter of Preston shoemaker William Croasdale; worked as a weaver living at Deepdale Mill before marrying Richard Jackson at St John’s Minster in 1868.',
+    occupation: 'Cotton Power Loom Weaver (1861 & 1868)',
+    summary: 'Daughter of shoemaker William Croasdale and Ribchester-born Mary Bradley; worked as a power loom weaver on Emmett Street and at Deepdale Mill before marrying Richard Jackson in 1868.',
     parents: ['william_croasdale', 'bradley_mother'],
     spouses: ['richard_jackson'],
-    siblingsText: ['Mary Croasdale (witness at her 1868 wedding); maternal relative Thomas Bradley also stood witness'],
+    siblingsText: ['Betty Croasdale (b. ~1838, Chipping, Cotton Power Loom Weaver in 1861)', 'Mary Croasdale (witness at her 1868 wedding) & Henry Croasdale'],
     childrenText: ['8 children listed in 1891 Census at 41 Gillett Street, including Elizabeth Agnes Jackson (1878)'],
     vitals: {
       born: '1843, Preston (LBMD PRES/23/34, mmn Bradley)',
       married: '12 September 1868, St John, Preston to Richard Jackson',
-      residences: 'Deepdale Mill, Preston (1868); 41 Gillett Street, Preston (1891)',
+      residences: 'Emmett Street, St Thomas, Preston (1861); Deepdale Mill (1868); 41 Gillett Street, Preston (1891)',
       died: 'After April 1891 (Preston)'
     },
     story: [
-      'Margaret Croasdale was born in Preston in 1843, daughter of shoemaker <a href="#person:william_croasdale" onclick="openPerson(\'william_croasdale\');return false;">William Croasdale</a> and a mother born Bradley — a connection underscored twenty-five years later when Thomas Bradley stood alongside Mary Croasdale as witness at Margaret’s wedding.',
-      'By 1868 her father had died and twenty-six-year-old Margaret was working as a <strong>cotton weaver</strong> residing at <strong>Deepdale Mill</strong>. Her marriage to cotton loomer <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson</a> at St John’s Minster on 12 September 1868 united two classic Preston textile families and produced eight children raised at 41 Gillett Street.'
+      'Margaret Croasdale was born in Preston in 1843, daughter of shoemaker <a href="#person:william_croasdale" onclick="openPerson(\'william_croasdale\');return false;">William Croasdale</a> and <a href="#person:bradley_mother" onclick="openPerson(\'bradley_mother\');return false;">Mary Bradley</a> of Ribchester — part of a Ribble Valley family that moved from Ribchester and Chipping into industrial Preston between 1838 and 1843.',
+      'Her father died while Margaret was still a young girl. In the <strong>1861 Census</strong>, seventeen-year-old Margaret was working as a <strong>cotton power loom weaver</strong> and living on <strong>Emmett Street</strong> in St Thomas’s parish with her widowed mother Mary (54, housekeeper) and twenty-three-year-old sister Betty (born in Chipping, also a power loom weaver). By 1868 Margaret was residing at <strong>Deepdale Mill</strong> when she married cotton loomer <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson</a> at St John’s Minster (with Thomas Bradley and Mary Croasdale standing witness), going on to raise eight children at 41 Gillett Street.'
     ],
     certaintyNotes: [
-      '<strong>Proven across birth, marriage &amp; census:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) + wedding witness Thomas Bradley + 1868 St John marriage (`Page 45, Entry 90`) + 1891 Census (`RG12/3433/26/14`). Tree-level certainty inherits Very likely via Elizabeth Agnes’s 1901 marriage.'
+      '<strong>Proven across birth, 1861 &amp; 1891 Censuses &amp; 1868 marriage:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) + 1861 Census at Emmett Street (`RG9/3136/95/18`, age 17, with widowed mother Mary b. Ribchester &amp; sister Betty b. Chipping) + 1868 St John marriage (`Page 45, Entry 90`) + 1891 Census (`RG12/3433/26/14`). Tree-level certainty inherits Very likely via Elizabeth Agnes’s 1901 marriage.'
     ],
     records: [
       { type: 'Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3136, ED 46, Folio 95, Page 18, Sched 90 · Emmett Street, St Thomas, Preston', text: 'Mary Croasdale (Head, Widow, 54, Housekeeper, b. Ribchester); Betty Croasdale (Dau, U, 23, Cotton Power Loom Weaver, b. Chipping); Margaret Croasdale (Dau, U, 17, Cotton Power Loom Weaver, b. Preston).', url: 'https://www.freecen.org.uk/' },
       { type: 'Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Margaret Croasdale (X), 26, Weaver, Spinster, Deepdale Mill (Father: William Croasdale, deceased, Shoemaker) & Richard Jackson.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
     ]
   },
@@ -927,20 +937,22 @@ const PEOPLE = [
     siblingsText: [],
     childrenText: ['John Park (b. ~1869, Joiner & Bird Cage Maker)'],
     vitals: {
-      born: 'Unknown (Preston area, c. 1840s)',
+      born: 'Unknown (Preston / Fylde area; possible 1861 candidate b. ~1815 Preesall)',
       married: 'Relationship to John Park’s mother (née Park) not yet traced',
       residences: 'Preston, Lancashire',
       died: 'Unknown'
     },
     story: [
-      'John Porter enters the Aspinall story through a single, fascinating line in the marriage register of <a href="https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html" target="_blank" rel="noopener">St Thomas’ Church, Preston</a>. When nineteen-year-old joiner <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> married Margaret Marlow on 31 March 1888, he explicitly named his father as <strong>John Porter, Joiner</strong>.',
-      'Because both father and son were joiners, it seems very likely that John Porter either raised John Park as a stepson or was his biological father in an unmarried union with a woman surnamed Park — and taught him the carpentry skills that later turned into John Park’s bird-cage making workshop on Sleddon Street.'
+      'John Porter enters the Aspinall story through a single line in the marriage register of <a href="https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html" target="_blank" rel="noopener">St Thomas’ Church, Preston</a>. When nineteen-year-old joiner <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> married Margaret Marlow on 31 March 1888, he explicitly named his father as <strong>John Porter, Joiner</strong>.',
+      'Because both father and son were joiners, John Porter either raised John Park as a stepson or was his biological father in an unmarried union with a woman surnamed Park — and taught him the carpentry skills behind John Park’s bird-cage workshop on Sleddon Street. A sweep of the 1861 Preston Census turns up just one <em>John Porter, Joiner</em> in the whole town — a 46-year-old joiner born in Preesall living with wife Ann (b. Lancaster) at 6 Back Lamb Street (`RG9/3137/143/33`), noted as a possible candidate rather than a confirmed match.'
     ],
     certaintyNotes: [
-      '<strong>Verbatim parish register citation:</strong> Explicitly named as Groom’s Father ("John Porter, Joiner") in St Thomas, Preston Marriage Register, 31 Mar 1888 (`Page 197, Entry 393`). His own birth and marriage remain open for future research.'
+      '<strong>Verbatim parish register citation:</strong> Explicitly named as Groom’s Father ("John Porter, Joiner") in St Thomas, Preston Marriage Register, 31 Mar 1888 (`Page 197, Entry 393`).',
+      '<strong>1861 Preston candidate (unproven):</strong> The only `John Porter, Joiner` in the 1861 Preston Census is age 46 (b. Preesall, living at 6 Back Lamb St, Holy Trinity, `RG9/3137/143/33`) — he would have been ~54 at John Park’s 1869 birth, so a younger John Porter not yet working as a joiner in 1861 remains equally possible.'
     ],
     records: [
-      { type: 'Son’s Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Groom: John Park, 19, Joiner, 17 Sleddon St. Groom’s Father: John Porter, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' }
+      { type: 'Son’s Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Groom: John Park, 19, Joiner, 17 Sleddon St. Groom’s Father: John Porter, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: '1861 Census (Possible Candidate)', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3137, ED 52, Folio 143, Page 33, Sched 200 · 6 Back Lamb St, Preston', text: 'John Porter (Head, 46, Joiner, b. Preesall) & Ann (Wife, 49, b. Lancaster) — only John Porter listed as Joiner in 1861 Preston; unconfirmed candidate.', url: 'https://www.freecen.org.uk/' }
     ]
   },
   {
@@ -958,7 +970,7 @@ const PEOPLE = [
     parents: ['john_stables_1806', 'mary_inman'],
     spouses: ['eleanor_higgin'],
     siblingsText: ['William Inman Stables (bapt. 1837, St Mary, Ulverston) & siblings'],
-    childrenText: ['Robert (b. ~1857)', 'William (b. ~1869)', 'John Henry Stables (b. 1875, Ulverston)'],
+    childrenText: ['Robert (b. ~1857, Scholar in 1861)', 'William (b. ~1869)', 'John Henry Stables (b. 1875, Ulverston)'],
     vitals: {
       born: 'Baptised 5 January 1834, St Mary, Ulverston (Page 387, Entry 3072)',
       married: '29 July 1855, St Mary, Ulverston (Page 193, Entry 385) to Eleanor Higgin',
@@ -967,15 +979,15 @@ const PEOPLE = [
     },
     story: [
       'John Stables’s life mirrors the Victorian transformation of the Furness peninsula. Baptised at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a> on 5 January 1834 — the son of labourer <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John Stables</a> and <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> — he began adult life on the land as an agricultural labourer.',
-      'On 29 July 1855 he married eighteen-year-old <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a> at St Mary’s; both gave their address as <strong>The Ellers</strong>, the cluster of cottages tucked beside Town Beck in Ulverston, and his cousin/aunt <strong>Eliza Inman</strong> stood as witness. By 1891, aged fifty-six and living at <strong>7 Brewery Street</strong>, John had left farm labour behind for a steady, uniformed job as a <strong>Railway Porter</strong> on the booming Furness Railway.'
+      'On 29 July 1855 he married eighteen-year-old <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a> at St Mary’s; both gave their address as <strong>The Ellers</strong>, the cluster of cottages tucked beside Town Beck in Ulverston, and his relative <strong>Eliza Inman</strong> stood as witness. In the 1861 Census, twenty-six-year-old John (Agricultural Labourer), Ellen (24), and their eldest son Robert (4, Scholar) were living in Ulverston. By 1891, aged fifty-six and living at <strong>7 Brewery Street</strong>, John had left farm labour behind for a steady, uniformed job as a <strong>Railway Porter</strong> on the Furness Railway.'
     ],
     certaintyNotes: [
-      '<strong>100% locked across 4 primary sources:</strong> 1834 Ulverston baptism (`Entry 3072`), 1855 Ulverston marriage (`Entry 385`, witness Eliza Inman confirming mother Mary Inman!), 1861 Census (`RG9/3167/7/109`), and 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) with son John H. Stables (16).'
+      '<strong>100% locked across 4 primary sources:</strong> 1834 Ulverston baptism (`Entry 3072`), 1855 Ulverston marriage (`Entry 385`, witness Eliza Inman confirming mother Mary Inman), 1861 Census (`RG9/3167, ED 7, Folio 109, Page 8, Sched 38`), and 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) with son John H. Stables (16).'
     ],
     records: [
       { type: 'Baptism', date: '5 Jan 1834', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 387, Entry 3072 (LDS Film 1471900)', text: 'John Stables, son of John Stables (Labourer) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
       { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385 (LDS Film 1471901)', text: 'John Stables (X), Full Age, Labourer, Bachelor, The Ellers (Father: John Stables, Labourer) & Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver). Witnesses: Burns Heskett, Eliza Inman.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' },
-      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, Folio 7, Page 109 · Ulverston', text: 'John Stables, Head, 26, Agricultural Labourer, b. Ulverston; Ellen, Wife, 24; Robert, Son, 4.', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'John Stables, Head, 26, Agricultural Labourer, b. Ulverston; Ellen, Wife, 24, b. Ulverston; Robert, Son, 4, Scholar, b. Ulverston.', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 6, Page 4 · 7 Brewery Street, Ulverston', text: 'John Stables, Head, 56, Railway Porter; Ellen, Wife, 53; William, Son, 22; John H., Son, 16, General Labourer.', url: 'https://www.freecen.org.uk/search_records/608bf37af4040bda1ae85ec2/john-h-stables-1891-lancashire-ulverston-1875-' }
     ]
   },
@@ -994,7 +1006,7 @@ const PEOPLE = [
     parents: ['matthew_higgin', 'mary_higgin'],
     spouses: ['john_stables_1834'],
     siblingsText: ['Children of Matthew Higgin, Weaver, & Mary of Ulverston'],
-    childrenText: ['Robert (b. ~1857)', 'William (b. ~1869)', 'John Henry Stables (b. 1875)'],
+    childrenText: ['Robert (b. ~1857, Scholar in 1861)', 'William (b. ~1869)', 'John Henry Stables (b. 1875)'],
     vitals: {
       born: 'Baptised 6 November 1836, St Mary, Ulverston (Page 441, Entry 3500)',
       married: '29 July 1855, St Mary, Ulverston (as Minor, age 18) to John Stables',
@@ -1003,14 +1015,15 @@ const PEOPLE = [
     },
     story: [
       'Eleanor Higgin — known throughout her married life as Ellen — was baptised at St Mary’s, Ulverston on 6 November 1836, daughter of handloom weaver <a href="#person:matthew_higgin" onclick="openPerson(\'matthew_higgin\');return false;">Matthew Higgin</a> and his wife Mary.',
-      'Still legally a minor at eighteen, she married neighbour <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> at St Mary’s on 29 July 1855, both living at The Ellers. Across the 1861 and 1891 Censuses she anchored the Stables home in Ulverston — bridging the era of traditional Cumbrian cottage weaving and the railway age.'
+      'Still legally a minor at eighteen, she married neighbour <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> at St Mary’s on 29 July 1855, both living at The Ellers. Across the 1861 Census (with four-year-old son Robert) and 1891 Census (at 7 Brewery Street) she anchored the Stables home in Ulverston.'
     ],
     certaintyNotes: [
-      '<strong>100% verified:</strong> 1855 marriage entry (`Entry 385`) names her father as Matthew Higgin, Weaver, matching her exact 6 Nov 1836 St Mary, Ulverston baptism (`Entry 3500`) and her ages in the 1861 (24) and 1891 (53) Censuses.'
+      '<strong>100% verified:</strong> 1855 marriage entry (`Entry 385`) names her father as Matthew Higgin, Weaver, matching her exact 6 Nov 1836 St Mary, Ulverston baptism (`Entry 3500`) and her ages in the 1861 (24, `RG9/3167/109/8`) and 1891 (53) Censuses.'
     ],
     records: [
       { type: 'Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500 (LDS Film 1471900)', text: 'Eleanor Higgin, daughter of Matthew Higgin (Weaver) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
-      { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385', text: 'Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver) & John Stables (X).', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' }
+      { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385', text: 'Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver) & John Stables (X).', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'Ellen Stables, Wife, 24, b. Ulverston, with husband John (26, Ag Lab) and son Robert (4, Scholar).', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' }
     ]
   },
 
@@ -1052,66 +1065,70 @@ const PEOPLE = [
   {
     id: 'joseph_simpson',
     name: 'Joseph Simpson',
-    knownAs: 'Joseph',
+    knownAs: 'Joseph (Gardener)',
     gen: 5,
     genFromJamie: 6,
     relation: '4× Great-grandfather (Jane Simpson’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
-    dates: 'bef. 1833 – bef. Dec 1872',
-    occupation: 'Labourer (Preston)',
-    summary: 'Preston labourer who married Elizabeth Cooper/Heaps in 1851; already deceased when his daughter Jane married John Aspinall in 1872.',
+    dates: 'c. 1807 – bef. Dec 1872',
+    occupation: 'Gardener (1861); Labourer (1872)',
+    summary: 'Born in Blackburn ~1807; worked as a gardener living at 15 Sargent Street, Preston with wife Elizabeth Cooper (formerly Heaps) and stepson Robert Heaps.',
     parents: [],
     spouses: ['elizabeth_cooper_heaps'],
     siblingsText: [],
-    childrenText: ['Jane Simpson (b. 1854, Preston) & likely William Simpson (1872 wedding witness)'],
+    childrenText: ['Jane Simpson (b. 1854, Fishwick, Preston)', 'William Henry Simpson (b. 1855, Fishwick, Preston — likely 1872 wedding witness)'],
     vitals: {
-      born: 'c. 1820s–1830s',
-      married: '1851, Preston Register Office (PRESTON/17/7) to Elizabeth (Cooper / Heaps)',
-      residences: 'Preston, Lancashire',
-      died: 'Before 16 December 1872 (recorded deceased on Jane’s marriage entry)'
+      born: 'c. 1807, Blackburn, Lancashire (age 54 in 1861 Census)',
+      married: '1851, Preston Register Office (PRESTON/17/7) to Elizabeth Cooper (formerly Heaps)',
+      residences: '15 Sargent Street, St Mary’s, Preston (1861)',
+      died: 'Between April 1861 and 16 December 1872 (recorded deceased on Jane’s marriage entry)'
     },
     story: [
-      'Joseph Simpson was a Preston labourer who married <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth (Cooper / Heaps)</a> at Preston Register Office in 1851 — three years before their daughter <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane</a> was born in 1854. By December 1872, when nineteen-year-old Jane wed John Aspinall at St John’s Minster, Joseph had already passed away.'
+      'Born in <strong>Blackburn</strong> around 1807, Joseph Simpson moved west to Preston where, in 1851, he married widow <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth Cooper (formerly Heaps)</a> at Preston Register Office.',
+      'The <strong>1861 Census</strong> finds fifty-four-year-old Joseph living at <strong>15 Sargent Street</strong> in St Mary’s, Preston, working as a <strong>gardener</strong> — with his seventeen-year-old stepson Robert Heaps working right beside him as an assistant gardener, nearly a century before his great-grandson Gerard Aspinall tended his own sweet peas in Penwortham. Joseph and Elizabeth had two children together in Fishwick, <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane</a> (1854) and William Henry (1855). By December 1872, when Jane wed John Aspinall at St John’s Minster, Joseph had passed away.'
     ],
     certaintyNotes: [
-      '<strong>Certain father of Jane Simpson:</strong> Named explicitly as "Joseph Simpson (deceased), Labourer" in the 16 Dec 1872 St John marriage register (`Page 43, Entry 85`), linking to the 1851 Preston marriage (`PRESTON/17/7`) and Jane’s 1854 birth (`PRES/78/9`).'
+      '<strong>Certain father of Jane Simpson:</strong> Named explicitly as "Joseph Simpson (deceased), Labourer" in the 16 Dec 1872 St John marriage register (`Page 43, Entry 85`), confirmed by the 1861 Census at 15 Sargent Street (`RG9/3126, ED 2, Folio 64, Page 21`, age 54, Gardener, b. Blackburn), the 1851 Preston marriage (`PRESTON/17/7`), and Jane’s 1854 birth (`PRES/78/9`).'
     ],
     records: [
       { type: 'Marriage', date: '1851', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/17/7', text: 'Joseph Simpson & Elizabeth Cooper / Heaps.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 2, Folio 64, Page 21, Sched 132 · 15 Sargent Street, St Mary’s, Preston', text: 'Joseph Simpson (Head, M, 54, Gardener, b. Blackburn); Elizabeth (Wife, M, 53, Washerwoman, b. Croston); Robert Heaps (Stepson, U, 17, Assistant Gardener, b. Penwortham); Jane (Dau, 7, Scholar, b. Fishwick); William H. (Son, 6, Scholar, b. Fishwick).', url: 'https://www.freecen.org.uk/' },
       { type: 'Daughter’s Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85', text: 'Bride’s Father: Joseph Simpson, deceased, Labourer.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' }
     ]
   },
   {
     id: 'elizabeth_cooper_heaps',
-    name: 'Elizabeth (Cooper / Heaps)',
+    name: 'Elizabeth Cooper (formerly Heaps)',
     knownAs: 'Elizabeth',
     gen: 5,
     genFromJamie: 6,
     relation: '4× Great-grandmother (Jane Simpson’s mother)',
     branch: 'aspinall',
     certainty: 'Certain',
-    dates: 'fl. 1851–1854',
-    occupation: 'Preston mother',
-    summary: 'Married Joseph Simpson in 1851; dual-indexed under both Cooper and Heaps in LancashireBMD (likely a young widow remarrying).',
+    dates: 'c. 1808 – aft. 1861',
+    occupation: 'Washerwoman (1861, Preston)',
+    summary: 'Born Elizabeth Cooper in Croston ~1808; widowed from an earlier marriage to a Mr Heaps (son Robert Heaps, b. ~1844 Penwortham) before marrying gardener Joseph Simpson in 1851.',
     parents: [],
     spouses: ['joseph_simpson'],
     siblingsText: [],
-    childrenText: ['Jane Simpson (b. 1854, Preston)'],
+    childrenText: ['Robert Heaps (b. ~1844, Penwortham, Assistant Gardener in 1861 — from first marriage)', 'Jane Simpson (b. 1854, Fishwick, Preston)', 'William Henry Simpson (b. 1855, Fishwick, Preston)'],
     vitals: {
-      born: 'c. 1820s–1830s',
-      married: '1851, Preston Register Office (PRESTON/17/7) to Joseph Simpson',
-      residences: 'Preston, Lancashire',
-      died: 'Unknown'
+      born: 'c. 1808, Croston, Lancashire (age 53 in 1861 Census)',
+      married: '(1) Mr Heaps (bef. 1844); (2) 1851, Preston Register Office (PRESTON/17/7) to Joseph Simpson',
+      residences: 'Croston; Penwortham (c. 1844); 15 Sargent Street, St Mary’s, Preston (1861)',
+      died: 'After April 1861'
     },
     story: [
-      'Elizabeth married <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> at Preston Register Office in 1851. Both her marriage index and her daughter Jane’s 1854 birth entry cross-index her under two surnames — <strong>Cooper</strong> and <strong>Heaps</strong> — a classic civil-registration sign that one was her birth surname and the other came from an earlier marriage.'
+      'Born <strong>Elizabeth Cooper</strong> in the village of <strong>Croston</strong> around 1808, Elizabeth first married a Mr Heaps and had son <strong>Robert Heaps</strong> in Penwortham around 1844 — neatly solving why LancashireBMD dual-indexes her under both <em>Cooper</em> and <em>Heaps</em> on her 1851 remarriage to <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> and on daughter <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane’s</a> 1854 birth entry.',
+      'In the <strong>1861 Census</strong>, fifty-three-year-old Elizabeth was working as a <strong>washerwoman</strong> at <strong>15 Sargent Street, Preston</strong> while raising her blended family of Robert Heaps (17), Jane Simpson (7), and William Henry Simpson (6).'
     ],
     certaintyNotes: [
-      '<strong>Certain mother of Jane Simpson:</strong> Dual-indexed in both the 1851 marriage (`PRESTON/17/7`) and 1854 birth (`PRES/78/9`).'
+      '<strong>Certain mother of Jane Simpson &amp; solved dual surname:</strong> Dual-indexed under Cooper &amp; Heaps in both the 1851 marriage (`PRESTON/17/7`) and 1854 birth (`PRES/78/9`); son William Henry’s 1855 birth (`PRES/87/6`) lists maiden name Cooper, and the 1861 Census (`RG9/3126/64/21`) shows seventeen-year-old stepson Robert Heaps (b. Penwortham) living with Elizabeth (b. Croston) and Joseph.'
     ],
     records: [
-      { type: 'Marriage', date: '1851', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/17/7', text: 'Elizabeth Cooper / Heaps & Joseph Simpson.', url: 'https://www.lancashirebmd.org.uk/' }
+      { type: 'Marriage', date: '1851', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/17/7', text: 'Elizabeth Cooper / Heaps & Joseph Simpson.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 2, Folio 64, Page 21, Sched 132 · 15 Sargent Street, St Mary’s, Preston', text: 'Elizabeth Simpson (Wife, 53, Washerwoman, b. Croston) with husband Joseph Simpson (54, Gardener, b. Blackburn), stepson Robert Heaps (17, Assistant Gardener, b. Penwortham), Jane (7), William H. (6).', url: 'https://www.freecen.org.uk/' }
     ]
   },
   {
@@ -1123,59 +1140,65 @@ const PEOPLE = [
     relation: '4× Great-grandfather (Richard Jackson’s father)',
     branch: 'aspinall',
     certainty: 'Very likely',
-    dates: 'c. 1810s – aft. 1868',
-    occupation: 'Cotton Loomer (Preston)',
-    summary: 'Early-Victorian Preston cotton loomer who passed his skilled textile trade down to his son Richard Jackson.',
+    dates: 'c. 1800 – 1870',
+    occupation: 'Cotton Loomer (1861 & 1868, Preston)',
+    summary: 'Preston-born cotton loomer living at 221 Ribbleton Lane in 1861 with wife Fanny Swarbrick, son Richard, daughter-in-law Mary Ann, and grandchildren; died aged 70 in 1870.',
     parents: [],
     spouses: ['swarbrick_mother'],
     siblingsText: [],
-    childrenText: ['Richard Jackson (b. 1839, Preston, Cotton Loomer)'],
+    childrenText: ['Richard Jackson (b. 1839, Preston, Cotton Loomer) & older children (grandson Robert Jackson b. ~1850 Bolton lived with him in 1861)'],
     vitals: {
-      born: 'c. 1810s, Lancashire',
-      married: 'To [?] Swarbrick (bef. 1839)',
-      residences: 'Preston, Lancashire',
-      died: 'Unknown'
+      born: 'c. 1800, Preston, Lancashire (age 60 in 1861 Census; age 70 at 1870 death)',
+      married: 'To Fanny Swarbrick of Kirkham (bef. 1839)',
+      residences: '221 Ribbleton Lane, Preston (1861)',
+      died: '1870, Preston, aged 70 (LBMD PRES/139/94)'
     },
     story: [
-      'Robert Jackson worked as a <strong>cotton loomer</strong> in early-Victorian Preston — the era when Preston’s skyline filled with red-brick steam mills. Named on his son <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson’s</a> 1868 marriage entry at St John’s Minster, Robert handed down not just his name but his exact craft.'
+      'Born in Preston right around the turn of the 19th century (c. 1800), Robert Jackson spent his working life as a <strong>cotton loomer</strong> as Preston’s skyline filled with red-brick steam mills — passing the exact same specialist trade down to his son <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson</a>.',
+      'In the <strong>1861 Census</strong>, sixty-year-old Robert and his Kirkham-born wife <a href="#person:swarbrick_mother" onclick="openPerson(\'swarbrick_mother\');return false;">Fanny Swarbrick</a> headed a busy three-generation household at <strong>221 Ribbleton Lane</strong>, housing newlywed Richard (21), Richard’s first wife Mary Ann (21), baby granddaughter Sarah A. (1), and eleven-year-old Bolton-born grandson Robert. Robert survived Fanny by four years and died in Preston in 1870, aged 70.'
     ],
     certaintyNotes: [
-      '<strong>Named on 1868 marriage register:</strong> "Robert Jackson, Loomer" (St John, Preston, `Page 45, Entry 90`). Inherits Very likely through Elizabeth Agnes’s 1901 link.'
+      '<strong>Confirmed across 1861 Census, 1868 marriage &amp; 1870 death:</strong> 1861 Census (`RG9/3126/137/88`, 221 Ribbleton Lane, Robert Jackson, 60, Cotton Loomer, b. Preston, with wife Fanny and son Richard) matches Richard’s 1868 marriage (`Father: Robert Jackson, Loomer`, abode Ribbleton Lane) and LBMD death `PRES/139/94` (1870, age 70). Inherits Very likely via Elizabeth Agnes’s 1901 link.'
     ],
     records: [
-      { type: 'Son’s Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Groom’s Father: Robert Jackson, Loomer.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 3, Folio 137, Page 88, Sched 494 · 221 Ribbleton Lane, Preston', text: 'Robert Jackson (Head, M, 60, Cotton Loomer, b. Preston); Fanny (Wife, M, 60, b. Kirkham); Richard (Son, M, 21, Cotton Weaver); Mary A. (Dau-in-law, 21, b. Chatham); Robert (Grandson, 11, b. Bolton); Sarah A. (Granddau, 1, b. Preston).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Son’s Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Groom’s Father: Robert Jackson, Loomer.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' },
+      { type: 'Death', date: '1870', source: 'LancashireBMD', ref: 'Preston PRES/139/94', text: 'Robert Jackson, age 70 (born ~1800).', url: 'https://www.lancashirebmd.org.uk/' }
     ]
   },
   {
     id: 'swarbrick_mother',
-    name: '[?] Swarbrick',
-    knownAs: 'Mrs Robert Jackson',
+    name: 'Fanny Swarbrick',
+    knownAs: 'Fanny',
     gen: 5,
     genFromJamie: 6,
     relation: '4× Great-grandmother (Richard Jackson’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
-    dates: 'c. 1810s – ?',
-    occupation: 'Preston mother',
-    summary: 'Known from her classic Lancashire surname Swarbrick on son Richard Jackson’s 1839 Preston birth index.',
+    dates: 'c. 1801 – 1866',
+    occupation: 'Wife of cotton loomer Robert Jackson (Preston)',
+    summary: 'Born in Kirkham, Fylde around 1801; married Preston cotton loomer Robert Jackson, lived at 221 Ribbleton Lane in 1861, and died in Preston in 1866 aged 65.',
     parents: [],
     spouses: ['robert_jackson'],
     siblingsText: [],
-    childrenText: ['Richard Jackson (b. 1839, Preston)'],
+    childrenText: ['Richard Jackson (b. 1839, Preston) & older children'],
     vitals: {
-      born: 'c. 1810s, Lancashire',
+      born: 'c. 1801, Kirkham, Lancashire (age 60 in 1861 Census; age 65 at 1866 death)',
       married: 'Robert Jackson (bef. 1839)',
-      residences: 'Preston, Lancashire',
-      died: 'Unknown'
+      residences: 'Kirkham, Fylde; 221 Ribbleton Lane, Preston (1861)',
+      died: '1866, Preston, aged 65 (LBMD PRES/120/72)'
     },
     story: [
-      'Known through the unmistakable Fylde/Preston surname <strong>Swarbrick</strong> recorded as mother’s maiden name on <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson’s</a> 1839 civil birth entry (`PRES/6/37`) — one of the very earliest years of English civil registration (which began in July 1837).'
+      'For years her identity was hidden behind just her classic Fylde maiden surname <strong>Swarbrick</strong> on son <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson’s</a> 1839 Preston birth index. Finding the family at <strong>221 Ribbleton Lane</strong> in the <strong>1861 Census</strong> finally gave her a full name and home parish: <strong>Fanny Swarbrick</strong>, born around 1801 in the Fylde market town of <strong>Kirkham</strong>.',
+      'In 1861, sixty-year-old Fanny shared her Ribbleton Lane home with husband <a href="#person:robert_jackson" onclick="openPerson(\'robert_jackson\');return false;">Robert</a>, son Richard, daughter-in-law Mary Ann, and two grandchildren. She died in Preston in 1866, aged 65.'
     ],
     certaintyNotes: [
-      '<strong>Recorded on 1839 birth index:</strong> LBMD Preston `PRES/6/37` (Richard Jackson, mmn Swarbrick). First name can be found via pre-1839 Preston marriage registers or the 1841/1851 Census.'
+      '<strong>Confirmed via 1839 birth, 1861 Census &amp; 1866 death:</strong> LBMD 1839 birth (`PRES/6/37`, Richard Jackson, mmn Swarbrick) + 1861 Census at 221 Ribbleton Lane (`RG9/3126/137/88`, Fanny Jackson, 60, b. Kirkham) + LBMD 1866 death (`PRES/120/72`, Fanny Jackson, age 65). Inherits Very likely via Elizabeth Agnes’s 1901 link.'
     ],
     records: [
-      { type: 'Son’s Birth', date: '1839', source: 'LancashireBMD', ref: 'Preston PRES/6/37', text: 'Richard Jackson, mother’s maiden surname: Swarbrick.', url: 'https://www.lancashirebmd.org.uk/' }
+      { type: 'Son’s Birth', date: '1839', source: 'LancashireBMD', ref: 'Preston PRES/6/37', text: 'Richard Jackson, mother’s maiden surname: Swarbrick.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3126, ED 3, Folio 137, Page 88, Sched 494 · 221 Ribbleton Lane, Preston', text: 'Fanny Jackson (Wife, M, 60, b. Kirkham, Lancashire) with husband Robert Jackson (60, Cotton Loomer) & son Richard (21).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Death', date: '1866', source: 'LancashireBMD', ref: 'Preston PRES/120/72', text: 'Fanny Jackson, age 65 (born ~1801).', url: 'https://www.lancashirebmd.org.uk/' }
     ]
   },
   {
@@ -1187,59 +1210,64 @@ const PEOPLE = [
     relation: '4× Great-grandfather (Margaret Croasdale’s father)',
     branch: 'aspinall',
     certainty: 'Very likely',
-    dates: 'c. 1810s – bef. Sep 1868',
-    occupation: 'Shoemaker (Preston)',
-    summary: 'Preston shoemaker, deceased by 1868; father of cotton weaver Margaret Croasdale.',
+    dates: 'c. 1807 – ?1849',
+    occupation: 'Shoemaker (Chipping & Preston)',
+    summary: 'Shoemaker married to Ribchester-born Mary Bradley; moved from Chipping in the Ribble Valley into Preston between 1838 and 1843 and likely died there aged 42 in 1849.',
     parents: [],
     spouses: ['bradley_mother'],
     siblingsText: [],
-    childrenText: ['Margaret Croasdale (b. 1843, Preston) & likely Mary Croasdale (1868 witness)'],
+    childrenText: ['Betty Croasdale (b. ~1838, Chipping)', 'Margaret Croasdale (b. 1843, Preston)', 'Mary & Henry Croasdale (witnesses in 1859–68 Preston weddings)'],
     vitals: {
-      born: 'c. 1810s, Lancashire',
-      married: 'To [?] Bradley (bef. 1843)',
-      residences: 'Preston, Lancashire',
-      died: 'Before 12 September 1868'
+      born: 'c. 1807, Lancashire (if matching 1849 Preston death age 42)',
+      married: 'To Mary Bradley of Ribchester (bef. 1838)',
+      residences: 'Chipping, Ribble Valley (c. 1838); Preston (by 1843)',
+      died: 'Very likely 1849, Preston, aged 42 (LBMD PRES/38/25); certainly before 1861 Census'
     },
     story: [
-      'William Croasdale plied the trade of a <strong>shoemaker</strong> in early-Victorian Preston. He had passed away before September 1868, when his daughter <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret</a> married cotton loomer Richard Jackson at St John’s Minster.'
+      'William Croasdale worked as a <strong>shoemaker</strong> and married <a href="#person:bradley_mother" onclick="openPerson(\'bradley_mother\');return false;">Mary Bradley</a> of Ribchester. Their daughters’ birthplaces in the 1861 Census trace the family’s move out of the Ribble Valley: older daughter Betty was born in <strong>Chipping</strong> around 1838, and <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret</a> was born in Preston in 1843.',
+      'Mary was already a widow by the 1861 Census, and a Preston death entry in 1849 for a William Croasdale aged 42 (`PRES/38/25`) closely fits his age and early death. Both an 1859–60 sibling marriage (witnessed by Henry Croasdale and Sarah Bradley) and Margaret’s 1868 wedding at St John’s Minster consistently record him as <em>William Croasdale, Shoemaker</em>.'
     ],
     certaintyNotes: [
-      '<strong>Verbatim marriage record:</strong> Named as "William Croasdale, deceased, Shoemaker" on Margaret Croasdale’s 12 Sep 1868 marriage (`Page 45, Entry 90`).'
+      '<strong>Verbatim parish records &amp; likely 1849 death:</strong> Named as "William Croasdale, deceased, Shoemaker" on Margaret’s 12 Sep 1868 marriage (`Page 45, Entry 90`) and on a 1859–60 St John sibling marriage. Widow Mary appears in 1861 (`RG9/3136/95/18`), aligning closely with LBMD Preston death `PRES/38/25` (1849, age 42).'
     ],
     records: [
+      { type: 'Death (Very likely)', date: '1849', source: 'LancashireBMD', ref: 'Preston PRES/38/25', text: 'William Croasdale, age 42 (born ~1807; matches Mary’s widowhood by 1861).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Child’s Marriage', date: '1859–1860', source: 'Lancashire OPC', ref: 'St John, Preston', text: 'Father recorded as William Croasdale, Shoe Maker; witnesses Henry Croasdale & Sarah Bradley (X).', url: 'https://www.lan-opc.org.uk/' },
       { type: 'Daughter’s Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Bride’s Father: William Croasdale, deceased, Shoemaker.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
     ]
   },
   {
     id: 'bradley_mother',
-    name: '[?] Bradley',
-    knownAs: 'Mrs William Croasdale',
+    name: 'Mary Bradley',
+    knownAs: 'Mary',
     gen: 5,
     genFromJamie: 6,
     relation: '4× Great-grandmother (Margaret Croasdale’s mother)',
     branch: 'aspinall',
     certainty: 'Very likely',
-    dates: 'c. 1810s – ?',
-    occupation: 'Preston mother',
-    summary: 'Maiden surname Bradley preserved on Margaret Croasdale’s 1843 birth index and echoed by wedding witness Thomas Bradley in 1868.',
+    dates: 'c. 1807 – aft. 1861',
+    occupation: 'Housekeeper (1861, Preston)',
+    summary: 'Born in Ribchester ~1807; married shoemaker William Croasdale, lived in Chipping before Preston, and headed her widowed household on Emmett Street in 1861.',
     parents: [],
     spouses: ['william_croasdale'],
-    siblingsText: ['Relative Thomas Bradley stood witness at Margaret Croasdale’s 1868 wedding'],
-    childrenText: ['Margaret Croasdale (b. 1843, Preston)'],
+    siblingsText: ['Relatives Sarah Bradley (1859–60 witness) and Thomas Bradley (witness at Margaret Croasdale’s 1868 wedding)'],
+    childrenText: ['Betty Croasdale (b. ~1838, Chipping)', 'Margaret Croasdale (b. 1843, Preston)'],
     vitals: {
-      born: 'c. 1810s, Lancashire',
-      married: 'William Croasdale (bef. 1843)',
-      residences: 'Preston, Lancashire',
-      died: 'Unknown'
+      born: 'c. 1807, Ribchester, Lancashire (age 54 in 1861 Census)',
+      married: 'William Croasdale (bef. 1838)',
+      residences: 'Ribchester; Chipping (c. 1838); Emmett Street, St Thomas, Preston (1861)',
+      died: 'After April 1861'
     },
     story: [
-      'Although her given name awaits a pre-1843 marriage lookup, her family surname <strong>Bradley</strong> is doubly confirmed: first as mother’s maiden name on <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale’s</a> 1843 Preston birth (`PRES/23/34`), and again twenty-five years later when <strong>Thomas Bradley</strong> stood witness at Margaret’s wedding at St John’s Minster.'
+      'Born around 1807 in the historic Ribble Valley village of <strong>Ribchester</strong>, Mary Bradley married shoemaker <a href="#person:william_croasdale" onclick="openPerson(\'william_croasdale\');return false;">William Croasdale</a> and lived with him in neighbouring <strong>Chipping</strong> (where daughter Betty was born c. 1838) before moving into Preston by 1843.',
+      'Her surname <em>Bradley</em> was already preserved on <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret’s</a> 1843 birth index and by wedding witness Thomas Bradley in 1868 — and the <strong>1861 Census</strong> on <strong>Emmett Street, St Thomas, Preston</strong> finally confirmed her given name and birthplace: fifty-four-year-old widowed housekeeper <strong>Mary Croasdale</strong>, living with her two weaver daughters Betty (23) and Margaret (17).'
     ],
     certaintyNotes: [
-      '<strong>Doubly confirmed surname:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) corroborated by 1868 wedding witness Thomas Bradley.'
+      '<strong>Confirmed across 1843 birth, 1861 Census &amp; 1868 witness:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) + 1861 Census at Emmett Street (`RG9/3136/95/18`, Mary Croasdale, Widow, 54, b. Ribchester, with dau Margaret age 17) + 1868 wedding witness Thomas Bradley. Inherits Very likely via Elizabeth Agnes’s 1901 link.'
     ],
     records: [
-      { type: 'Daughter’s Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' }
+      { type: 'Daughter’s Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3136, ED 46, Folio 95, Page 18, Sched 90 · Emmett Street, St Thomas, Preston', text: 'Mary Croasdale (Head, Widow, 54, Housekeeper, b. Ribchester); Betty (Dau, 23, Cotton Power Loom Weaver, b. Chipping); Margaret (Dau, 17, Cotton Power Loom Weaver, b. Preston).', url: 'https://www.freecen.org.uk/' }
     ]
   },
   {
@@ -1251,30 +1279,31 @@ const PEOPLE = [
     relation: '4× Great-grandfather (John Stables’s father)',
     branch: 'stables',
     certainty: 'Very likely',
-    dates: '12 Jul 1806 – aft. 1855',
+    dates: '12 Jul 1806 – ?Q1 1880',
     occupation: 'Husbandman & Labourer (Ulverston)',
-    summary: 'Born in Napoleonic-era Ulverston (12 July 1806) to James Stable of Lunn; married Mary Inman at St Mary’s in 1833.',
-    parents: ['james_stable_1770s'],
+    summary: 'Born in Napoleonic-era Ulverston (12 July 1806) to James Stable of Lunn; married Mary Inman at St Mary’s in 1833 and likely lived in Ulverston until 1880.',
+    parents: ['james_stable_1770s', 'mary_lewthwaite_lead'],
     spouses: ['mary_inman'],
-    siblingsText: ['Mary (1798), James (1802), Robert (1804), Margaret (1809) — all baptised at St Mary, Ulverston'],
+    siblingsText: ['Mary (1798), James (1802), Robert (1804), Margaret (1809) — baptised at St Mary, Ulverston (plus older Great Urswick brothers John 1792 & Richard 1794 if the Millom/Urswick lead holds)'],
     childrenText: ['John Stables (bapt. 5 Jan 1834)', 'William Inman Stables (bapt. 1837)'],
     vitals: {
       born: '12 July 1806; baptised 21 September 1806, St Mary, Ulverston (Page 15, Entry 16)',
       married: '18 July 1833, St Mary, Ulverston (Page 263, Entry 787) to Mary Inman',
       residences: 'Lunn / Ulverston, Cumbria (historically Lancashire North of the Sands)',
-      died: 'After 1855 (Ulverston)'
+      died: 'Likely Q1 1880, Ulverston (FreeBMD 8e/517), aged 75'
     },
     story: [
-      'Born in the middle of the Napoleonic Wars on <strong>12 July 1806</strong> (just nine months after Trafalgar!), John Stables was baptised at St Mary’s, Ulverston on 21 September 1806 as the son of <a href="#person:james_stable_1770s" onclick="openPerson(\'james_stable_1770s\');return false;">James Stable</a>, a labourer of Lunn, Ulverston.',
-      'Working the fields around Ulverston as a husbandman and labourer, John married <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> at St Mary’s on 18 July 1833. Less than six months later they brought their firstborn son <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John</a> to the parish font on 5 January 1834, followed by William Inman Stables in 1837 — giving their second son Mary’s maiden name as a middle name, a genealogist’s dream clue!'
+      'Born in the middle of the Napoleonic Wars on <strong>12 July 1806</strong>, John Stables was baptised at St Mary’s, Ulverston on 21 September 1806 as the son of <a href="#person:james_stable_1770s" onclick="openPerson(\'james_stable_1770s\');return false;">James Stable</a>, a labourer of Lunn, Ulverston.',
+      'Working the fields around Ulverston as a husbandman and labourer, John married <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> at St Mary’s on 18 July 1833. Less than six months later they brought their firstborn son <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John</a> to the parish font on 5 January 1834, followed by William Inman Stables in 1837 — giving their second son Mary’s maiden name as a middle name. A FreeBMD death registration in Q1 1880 at Ulverston (age 75) is a close match for his passing.'
     ],
     certaintyNotes: [
       '<strong>Marriage to Mary Inman is Certain:</strong> Confirmed by St Mary, Ulverston marriage (18 Jul 1833, `Entry 787`), son John’s 1834 baptism (`Entry 3072`), son William Inman Stables’s 1837 baptism, and witness Eliza Inman at John Jr.’s 1855 wedding.',
-      '<strong>Link to James Stable (1806 baptism) is Very likely:</strong> John Stables (b. 12 Jul 1806, bapt. 21 Sep 1806, `Page 15, Entry 16`) is the exact age-matching Ulverston Stables baptism for the 1833 groom (aged 27 at marriage).'
+      '<strong>Link to James Stable (1806 baptism) is Very likely:</strong> John Stables (b. 12 Jul 1806, bapt. 21 Sep 1806, `Page 15, Entry 16`) matches the age and parish of the 1833 groom and likely Q1 1880 Ulverston death (`8e/517`, age 75). Link to Mary Lewthwaite as James’s wife is a Strong Lead.'
     ],
     records: [
       { type: 'Baptism', date: '21 Sep 1806', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 15, Entry 16 (LDS Film 1040491)', text: 'John Stables, born 12 Jul 1806, baptised 21 Sep 1806, son of James Stable (Labourer) of Lunn, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' },
-      { type: 'Marriage', date: '18 Jul 1833', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 263, Entry 787 (LDS Film 1471901)', text: 'John Stables, Husbandman, & Mary Inman, both of Ulverston Parish. Married at St Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+      { type: 'Marriage', date: '18 Jul 1833', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 263, Entry 787 (LDS Film 1471901)', text: 'John Stables, Husbandman, & Mary Inman, both of Ulverston Parish. Married at St Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' },
+      { type: 'Death (Likely)', date: 'Q1 1880', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 517', text: 'John Stables, age 75 (born ~1805–06).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -1318,9 +1347,9 @@ const PEOPLE = [
     relation: '4× Great-grandfather (Eleanor Higgin’s father)',
     branch: 'stables',
     certainty: 'Certain',
-    dates: 'c. 1800s–1810s – aft. 1855',
+    dates: 'c. 1800s–1810s – ?1839 / 1841',
     occupation: 'Weaver (Ulverston)',
-    summary: 'Ulverston weaver recorded in both the 1836 baptism and 1855 marriage of his daughter Eleanor Higgin.',
+    summary: 'Ulverston weaver recorded in both the 1836 baptism and 1855 marriage of his daughter Eleanor Higgin; absent by 1861 and likely died young in Ulverston in 1839 or 1841.',
     parents: [],
     spouses: ['mary_higgin'],
     siblingsText: [],
@@ -1329,16 +1358,19 @@ const PEOPLE = [
       born: 'c. 1800s–1810s, Furness / Cumbria',
       married: 'Mary (bef. 1836)',
       residences: 'Ulverston',
-      died: 'Unknown'
+      died: 'Likely Q3 1839 (Ulverston 25/138) or Q4 1841 (Ulverston 25/134); absent from 1861 Lancashire Census'
     },
     story: [
-      'Matthew Higgin worked as a <strong>weaver</strong> in Ulverston in the final heyday of Cumbrian handloom and linen weaving. Both the 1836 baptismal register and the 1855 marriage register at St Mary’s, Ulverston record him consistently as "Matthew Higgin, Weaver" — father of <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor Higgin</a>.'
+      'Matthew Higgin worked as a <strong>weaver</strong> in Ulverston during the final era of Cumbrian handloom and linen weaving. Both the 1836 baptismal register and the 1855 marriage register at St Mary’s, Ulverston record him consistently as "Matthew Higgin, Weaver" — father of <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor Higgin</a>.',
+      'No Matthew Higgin appears in the 1861 Lancashire Census, and two early Ulverston death registrations (Q3 1839 and Q4 1841) suggest he likely died while Eleanor was still a small child.'
     ],
     certaintyNotes: [
-      '<strong>Confirmed verbatim in two parish entries:</strong> St Mary, Ulverston baptism of Eleanor (6 Nov 1836, `Entry 3500`) and Eleanor’s marriage (29 Jul 1855, `Entry 385`).'
+      '<strong>Confirmed verbatim in two parish entries:</strong> St Mary, Ulverston baptism of Eleanor (6 Nov 1836, `Entry 3500`) and Eleanor’s marriage (29 Jul 1855, `Entry 385`).',
+      '<strong>Likely early death:</strong> Absent from 1861 Lancashire Census; FreeBMD records Matthew Higgin deaths in Ulverston in Q3 1839 (`25/138`) and Q4 1841 (`25/134`).'
     ],
     records: [
-      { type: 'Daughter’s Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500', text: 'Eleanor Higgin, dau of Matthew Higgin (Weaver) & Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' }
+      { type: 'Daughter’s Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500', text: 'Eleanor Higgin, dau of Matthew Higgin (Weaver) & Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
+      { type: 'Death (Possible)', date: 'Q3 1839 / Q4 1841', source: 'FreeBMD', ref: 'Ulverston Vol 25, p. 138 (1839) or p. 134 (1841)', text: 'Matthew Higgin, Ulverston district (pre-1866 death index omits age).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -1392,18 +1424,18 @@ const PEOPLE = [
     siblingsText: [],
     childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton) & siblings'],
     vitals: {
-      born: 'c. 1795–1803, Lancashire',
+      born: 'c. 1795–1803, Lancashire (outside Penwortham parish)',
       married: '26 July 1824, St Mary, Penwortham (Page 134, Entry 403) to Alice Wignall',
       residences: 'Hutton & Longton, Penwortham parish',
       died: 'Unknown'
     },
     story: [
-      'If GRO birth certificate <code>LONG/6/30</code> confirms <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> as John Aspinall’s mother, then the paternal Aspinall line jumps straight back to Georgian Lancashire and a wonderfully evocative trade: on 26 July 1824 at ancient <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Penwortham" target="_blank" rel="noopener">St Mary’s Church, Penwortham</a>, <strong>James Aspinall</strong> of Hutton married <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a>, giving his occupation as <strong>"Dealer in Earthenware."</strong>',
-      'In the 1820s, an earthenware dealer travelled the country lanes of South Ribble selling jugs, bowls, and kitchen pottery from Staffordshire and Lancashire potteries to rural cottages across Hutton, Longton, and Penwortham. How poetic that 150 years later, Gerard and Agnes Aspinall returned to spend their final years right back in Penwortham!'
+      'If GRO birth certificate <code>LONG/6/30</code> confirms <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> as John Aspinall’s mother, then the paternal Aspinall line steps back to Georgian Lancashire and an evocative local trade: on 26 July 1824 at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Penwortham" target="_blank" rel="noopener">St Mary’s Church, Penwortham</a>, <strong>James Aspinall</strong> of Hutton married <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a>, giving his occupation as <strong>"Dealer in Earthenware."</strong>',
+      'In the 1820s, an earthenware dealer travelled the country lanes of South Ribble selling jugs, bowls, and kitchen pottery from Staffordshire and Lancashire potteries to rural cottages across Hutton, Longton, and Penwortham. St Mary’s Penwortham baptism indexes (1708–1900) contain no Aspinall baptisms, indicating James moved into Hutton from a neighbouring parish such as Longton, Tarleton, Leyland, or Preston.'
     ],
     certaintyNotes: [
       '<strong>Marriage &amp; Margaret’s baptism are Certain</strong> (`St Mary, Penwortham, 26 Jul 1824, Entry 403`; `St Andrew, Longton, 9 Oct 1829, Entry 989`).',
-      '<strong>Connection to Colin’s tree is Strong Lead:</strong> Depends on confirming Margaret Aspinall (1829) as John Aspinall’s (1849) mother via GRO birth cert `LONG/6/30`.'
+      '<strong>Connection to Colin’s tree is Strong Lead:</strong> Depends on confirming Margaret Aspinall (1829) as John Aspinall’s (1849) mother via GRO birth cert `LONG/6/30`. No James, Alice, or Margaret Aspinall remained in 1861 Longton/Hutton.'
     ],
     records: [
       { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403 (LDS Film 1502346)', text: 'James Aspinall (Dealer in Earthenware, Hutton) & Alice Wignall. Married at St Mary, Penwortham.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' }
@@ -1444,47 +1476,112 @@ const PEOPLE = [
   {
     id: 'james_stable_1770s',
     name: 'James Stable (Stables)',
-    knownAs: 'James of Lunn (Earliest Ancestor!)',
+    knownAs: 'James of Lunn',
     gen: 6,
     genFromJamie: 7,
     relation: '5× Great-grandfather of Colin/Joyce · 6× Great-grandfather of Jamie',
     branch: 'stables',
     certainty: 'Very likely',
     dates: 'b. c. 1770s – aft. 1809',
-    occupation: 'Labourer of Lunn, Ulverston',
-    summary: 'The earliest ancestor uncovered in the archive! Georgian labourer living at Lunn, Ulverston, baptising five children at St Mary’s between 1798 and 1809.',
+    occupation: 'Husbandman & Labourer (Great Urswick lead; Lunn, Ulverston)',
+    summary: 'Georgian labourer living at Lunn, Ulverston, baptising five children at St Mary’s (1798–1809); strong lead connects him to James Stable of Urswick who married Mary Lewthwaite at Millom in 1791.',
     parents: [],
-    spouses: [],
+    spouses: ['mary_lewthwaite_lead'],
     siblingsText: [],
-    childrenText: ['Mary (1798)', 'James (1802)', 'Robert (1804)', 'John Stables (b. 12 Jul 1806)', 'Margaret (1809) — all at St Mary, Ulverston'],
+    childrenText: ['Mary (1798)', 'James (1802)', 'Robert (1804)', 'John Stables (b. 12 Jul 1806)', 'Margaret (1809) — all at St Mary, Ulverston; plus earlier Great Urswick sons John (1792) & Richard (1794) under the Urswick/Millom lead'],
     vitals: {
       born: 'c. 1770s, Furness, Lancashire (now Cumbria)',
-      married: 'c. 1797 (wife’s name omitted in pre-1813 baptism entries)',
-      residences: 'Lunn, Parish of Ulverston',
+      married: 'Strong lead: 12 July 1791, Holy Trinity, Millom, Cumberland to Mary Lewthwaite',
+      residences: 'Great Urswick (1791–94 lead); Lunn, Parish of Ulverston (1798–1809)',
       died: 'After 1809'
     },
     story: [
-      '<strong>Seven generations back from Jamie</strong> — all the way to the reign of King George III — stands <strong>James Stable</strong> (the singular spelling was interchangeable with Stables in 18th-century Furness registers). Born around the 1770s, James lived as a labourer at <strong>Lunn</strong> in the ancient parish of Ulverston.',
-      'Between 1798 and 1809, James brought at least five children — Mary, James, Robert, <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John</a> (born 12 July 1806), and Margaret — to the medieval stone font of <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a>. Because pre-1813 parish registers in Ulverston often listed only the father’s name, occupation, and abode, James’s wife’s name does not appear in those entries — but his direct line runs unbroken down through railway porters, a WWI Cavalryman, and Joyce Stables right to the Aspinalls of today.'
+      '<strong>Seven generations back from Jamie</strong> — during the reign of King George III — stands <strong>James Stable</strong> (the singular spelling was interchangeable with Stables in 18th-century Furness registers). Living as a labourer at <strong>Lunn</strong> in the parish of Ulverston, James brought five children — Mary (1798), James (1802), Robert (1804), <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John</a> (born 12 July 1806), and Margaret (1809) — to the font of <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a>.',
+      'A complete check of Ulverston St Mary’s baptism index (1635–1897) and marriage index (1545–1871) shows <strong>zero Stable/Stables baptisms before 22 July 1798</strong> and no James Stable marriage there — proving James arrived in Lunn from a neighbouring Furness parish right before 1798. Just three miles away, FreeREG parish registers turn up a strong matching trail: on 12 July 1791, <strong>James Stable, Husbandman of Urswick</strong> married <a href="#person:mary_lewthwaite_lead" onclick="openPerson(\'mary_lewthwaite_lead\');return false;">Mary Lewthwaite</a> of Hill, Millom at Holy Trinity, Millom, and baptised sons John (1792) and Richard (1794) at <strong>Great Urswick</strong> before vanishing from Urswick registers right before James of Lunn appears in Ulverston.'
     ],
     certaintyNotes: [
-      '<strong>Very likely (7 generations back):</strong> St Mary, Ulverston baptism register (`LDS Film 1040491`) records five consecutive children of "James Stable, Labourer, of Lunn" (1798–1809), including John Stables born 12 Jul 1806 (`Page 15, Entry 16`), who matches the age and parish of the John Stables marrying Mary Inman at the same church in 1833.'
+      '<strong>Very likely (James of Lunn → John 1806):</strong> St Mary, Ulverston baptism register (`LDS Film 1040491`) records five consecutive children of "James Stable, Labourer, of Lunn" (1798–1809), including John Stables born 12 Jul 1806 (`Page 15, Entry 16`), matching the 1833 Ulverston groom.',
+      '<strong>Strong lead (Urswick/Millom marriage 1791):</strong> Ulverston St Mary has no Stable baptisms before Jul 1798 and no James Stable marriage; meanwhile James &amp; Mary Stable of Great Urswick (married 12 Jul 1791 at Millom) stop baptising in Urswick after Aug 1794 — right before James of Lunn begins baptising in Ulverston in Jul 1798. Marked Strong Lead because Ulverston pre-1813 baptisms omit the mother’s name.'
     ],
     records: [
-      { type: 'Children’s Baptisms', date: '1798 – 1809', source: 'Lancashire OPC', ref: 'St Mary, Ulverston (LDS Film 1040491)', text: 'Mary (1798), James (1802), Robert (1804), John (b. 12 Jul 1806, bapt. 21 Sep 1806, Page 15, Entry 16), Margaret (1809) — children of James Stable, Labourer, of Lunn, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+      { type: 'Marriage (Strong Lead)', date: '12 Jul 1791', source: 'FreeREG', ref: 'Holy Trinity, Millom, Cumberland', text: 'James Stable (Husbandman, of Urswick) & Mary Lewthwaite (Spinster, of Hill, Millom). Witnesses: Thomas Shepherd, John Thompson.', url: 'https://www.freereg.org.uk/' },
+      { type: 'Earlier Baptisms (Strong Lead)', date: '1792 & 1794', source: 'FreeREG', ref: 'St Mary & St Michael, Urswick, Furness', text: 'John Stable (bapt. 26 Apr 1792, father James, Great Urswick) & Richard Stable (bapt. 24 Aug 1794, parents James & Mary, Great Urswick) — after which the family leaves Urswick.', url: 'https://www.freereg.org.uk/' },
+      { type: 'Children’s Baptisms', date: '1798 – 1809', source: 'Lancashire OPC', ref: 'St Mary, Ulverston (LDS Film 1040491)', text: 'Mary (22 Jul 1798), James (1802), Robert (1804), John (b. 12 Jul 1806, bapt. 21 Sep 1806, Page 15, Entry 16), Margaret (1809) — children of James Stable, Labourer, of Lunn, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+    ]
+  },
+  {
+    id: 'mary_lewthwaite_lead',
+    name: 'Mary Lewthwaite',
+    knownAs: 'Mary (Strong Lead)',
+    gen: 6,
+    genFromJamie: 7,
+    relation: '5× Great-grandmother candidate (James Stable’s likely wife)',
+    branch: 'stables',
+    certainty: 'Strong lead',
+    dates: 'Bapt. 26 Jan 1770 – ?',
+    occupation: 'Spinster of Hill, Millom (1791); wife of James Stable of Great Urswick',
+    summary: 'Baptised at Holy Trinity, Millom in 1770 (daughter of Richard Lewthwaite of Hill); married James Stable of Urswick in 1791 — strong lead for the unnamed mother of the Lunn, Ulverston Stables children.',
+    parents: ['richard_lewthwaite_lead'],
+    spouses: ['james_stable_1770s'],
+    siblingsText: ['Daughter of Richard Lewthwaite of Hill, Millom'],
+    childrenText: ['John Stable (bapt. 26 Apr 1792, Great Urswick)', 'Richard Stable (bapt. 24 Aug 1794, Great Urswick)', 'Candidate mother of Mary (1798), James (1802), Robert (1804), John (1806), and Margaret (1809) of Lunn, Ulverston'],
+    vitals: {
+      born: 'Baptised 26 January 1770, Holy Trinity, Millom, Cumberland (File line 128)',
+      married: '12 July 1791, Holy Trinity, Millom to James Stable, Husbandman of Urswick',
+      residences: 'The Hill, Millom, Cumberland (1770–1791); Great Urswick (1792–1794); candidate Lunn, Ulverston (1798–1809)',
+      died: 'Unknown'
+    },
+    story: [
+      'Because Ulverston’s pre-1813 baptismal register omitted mothers’ names, the wife of <a href="#person:james_stable_1770s" onclick="openPerson(\'james_stable_1770s\');return false;">James Stable of Lunn</a> initially seemed lost to history. Searching the surrounding Furness and Cumberland parishes on FreeREG turned up a compelling match across the Duddon Estuary: <strong>Mary Lewthwaite</strong>, baptised at medieval <a href="https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Millom" target="_blank" rel="noopener">Holy Trinity Church, Millom</a> on 26 January 1770 as the daughter of <a href="#person:richard_lewthwaite_lead" onclick="openPerson(\'richard_lewthwaite_lead\');return false;">Richard Lewthwaite</a> of <strong>The Hill, Millom</strong>.',
+      'On 12 July 1791, aged twenty-one, Mary married <strong>James Stable, Husbandman of Urswick</strong> at Holy Trinity, Millom. The couple settled in Great Urswick (three miles south of Ulverston), baptising sons John (1792) and Richard (1794) before leaving Urswick just prior to James Stable of Lunn’s first Ulverston baptism in July 1798 (notably naming that first Ulverston daughter <em>Mary</em>). Because the pre-1813 Ulverston entries omit the mother’s name, this link is clearly marked as a Strong Lead pending burial or settlement evidence.'
+    ],
+    certaintyNotes: [
+      '<strong>Baptism, 1791 Millom marriage &amp; 1792–94 Urswick baptisms are Certain verbatim FreeREG records:</strong> Holy Trinity, Millom baptism (`26 Jan 1770`, dau of Richard Lewthwaite of Hill) matches her 1791 Millom marriage (`12 Jul 1791`, of Hill, Millom, to James Stable of Urswick) and Great Urswick baptisms (`1792`, `1794`).',
+      '<strong>Link to James of Lunn (Ulverston) is Strong Lead:</strong> Fits geography (3 miles from Great Urswick to Ulverston), exact timeline (leaves Urswick after 1794; appears in Ulverston Jul 1798 with zero earlier Stables there), and naming pattern (first Ulverston child named Mary).'
+    ],
+    records: [
+      { type: 'Baptism', date: '26 Jan 1770', source: 'FreeREG', ref: 'Holy Trinity, Millom, Cumberland (File line 128)', text: 'Mary Lewthwaite, daughter of Richard Lewthwaite, abode: Hill.', url: 'https://www.freereg.org.uk/' },
+      { type: 'Marriage', date: '12 Jul 1791', source: 'FreeREG', ref: 'Holy Trinity, Millom, Cumberland', text: 'Mary Lewthwaite (Spinster, of Hill, Millom) & James Stable (Husbandman, of Urswick). Witnesses: Thomas Shepherd, John Thompson.', url: 'https://www.freereg.org.uk/' },
+      { type: 'Children’s Baptisms', date: '1792 & 1794', source: 'FreeREG', ref: 'St Mary & St Michael, Urswick', text: 'John Stable (26 Apr 1792, father James, Great Urswick) & Richard Stable (24 Aug 1794, parents James & Mary, Great Urswick).', url: 'https://www.freereg.org.uk/' }
+    ]
+  },
+
+  // ================= GENERATION 7 (6x Great-Grandparents of Jamie) =================
+  {
+    id: 'richard_lewthwaite_lead',
+    name: 'Richard Lewthwaite',
+    knownAs: 'Richard of Hill, Millom (Lead)',
+    gen: 7,
+    genFromJamie: 8,
+    relation: '6× Great-grandfather candidate (Mary Lewthwaite’s father)',
+    branch: 'stables',
+    certainty: 'Strong lead',
+    dates: 'b. c. 1740s – ?',
+    occupation: 'Resident of Hill, Millom, Cumberland',
+    summary: 'Earliest ancestor lead in the archive (8 generations back from Jamie): recorded at The Hill, Millom, Cumberland in January 1770 at the baptism of his daughter Mary Lewthwaite.',
+    parents: [],
+    spouses: [],
+    siblingsText: [],
+    childrenText: ['Mary Lewthwaite (bapt. 26 Jan 1770, Holy Trinity, Millom)'],
+    vitals: {
+      born: 'c. 1740s, South Cumberland / Millom area',
+      married: 'bef. 1770',
+      residences: 'The Hill, Parish of Millom, Cumberland (now Cumbria)',
+      died: 'Unknown'
+    },
+    story: [
+      'If the Great Urswick–to–Ulverston Stables link holds, <strong>Richard Lewthwaite</strong> carries the family tree an eighth generation back from Jamie — all the way to the <strong>1740s</strong>, during the reign of King George II.',
+      'Lewthwaite is one of the oldest local surnames of southwest Cumberland, rooted in the Duddon Valley and the parishes around Millom and Bootle for centuries. On <strong>26 January 1770</strong>, Richard Lewthwaite of <strong>The Hill</strong> — a small village overlooking the Duddon Estuary just northwest of Millom Castle — brought his infant daughter <a href="#person:mary_lewthwaite_lead" onclick="openPerson(\'mary_lewthwaite_lead\');return false;">Mary</a> to be baptised at 12th-century <a href="https://en.wikipedia.org/wiki/Holy_Trinity_Church,_Millom" target="_blank" rel="noopener">Holy Trinity Church, Millom</a>.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain father of Mary Lewthwaite (1770):</strong> Verbatim FreeREG entry at Holy Trinity, Millom (`26 Jan 1770`, File line 128, abode `Hill`).',
+      '<strong>Marked Strong Lead at tree level:</strong> Inherits Strong Lead from the connection between James &amp; Mary Stable of Great Urswick (1791–94) and James Stable of Lunn, Ulverston (1798–1809).'
+    ],
+    records: [
+      { type: 'Daughter’s Baptism', date: '26 Jan 1770', source: 'FreeREG', ref: 'Holy Trinity, Millom, Cumberland (File line 128)', text: 'Mary Lewthwaite, daughter of Richard Lewthwaite, abode: Hill.', url: 'https://www.freereg.org.uk/' }
     ]
   }
 ];
-
-// Add a compact Generation 0 card for Colin & Joyce's children? No, keep PEOPLE strictly ancestral (23 core profiles + let's make sure count matches cleanly — wait let's check exact count of PEOPLE!)
-// Actually let's also add Colin's sister Margaret & 4 key notable relatives? Wait: let's count PEOPLE right now:
-// Gen 1: colin, joyce (2)
-// Gen 2: gerard, agnes, george_stables, lily_north (4)
-// Gen 3: thomas_aspinall, elizabeth_jackson, john_park, margaret_marlow, john_henry_stables, sarah_whelpton (6)
-// Gen 4: john_aspinall, jane_simpson, richard_jackson, margaret_croasdale, john_porter, john_stables_1834, eleanor_higgin (7)
-// Gen 5: margaret_aspinall_lead, joseph_simpson, elizabeth_cooper_heaps, robert_jackson, swarbrick_mother, william_croasdale, bradley_mother, john_stables_1806, mary_inman, matthew_higgin, mary_higgin (11)
-// Gen 6: james_aspinall_lead, alice_wignall_lead, james_stable_1770s (3)
-// Total = 2 + 4 + 6 + 7 + 11 + 3 = 33 ancestors! Let's update the header badge dynamically from PEOPLE.length so the numbers are 100% exact!
 
 const PLACES = [
   // Grandparents (6)
@@ -1495,25 +1592,35 @@ const PLACES = [
   { id: 'crem', name: 'Preston Crematorium', lat: 53.78553, lon: -2.63465, branch: 'grandparents', dates: 'Jun & Oct 2019', address: 'Longridge Road, Preston, PR2 5BY', people: ['colin','joyce'], desc: 'Celebrations of life for Colin (27 Jun 2019) and Joyce (2 Oct 2019).' },
   { id: 'leyland', name: 'N & K Harvey Funerals (Leyland)', lat: 53.69275, lon: -2.69695, branch: 'grandparents', dates: '2019', address: '5–7 Balcarres Road, Leyland, PR25 2EL', people: ['colin','joyce'], desc: 'Leyland funeral directors who cared for both Colin and Joyce in 2019.' },
 
-  // Aspinall / Simpson / Jackson (11)
+  // Aspinall / Simpson / Jackson / Croasdale (19)
   { id: 'giller_fold', name: '11 Giller Fold, Penwortham', lat: 53.74360, lon: -2.72590, branch: 'aspinall', dates: 'Post-war – 1973', address: '11 Giller Fold, Penwortham, PR1 9LS', people: ['gerard','agnes'], desc: 'Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages.' },
   { id: 'pen_cem', name: 'Penwortham Cemetery (Sec C, Sp 55)', lat: 53.74709, lon: -2.72326, branch: 'aspinall', dates: '1973 & 1979', address: 'Hill Road South, Penwortham, PR1 9AA (SD 524281)', people: ['gerard','agnes'], desc: 'Shared resting place of Gerard (bur. 7 Sep 1973, age 61) and Agnes (bur. 27 Feb 1979, age 77), Grant C55, officiated by Fr. Brady.' },
   { id: 'english_elec', name: 'English Electric / BAC Works', lat: 53.75950, lon: -2.71830, branch: 'aspinall', dates: '1940s–1970s', address: 'Strand Road, Preston', people: ['gerard'], desc: 'Where Gerard Aspinall worked after his WWII medical discharge following 13 operations — birthplace of the Canberra & Lightning jets.' },
   { id: 'wormhoudt', name: 'Wormhoudt / Esquelbecq (WWII)', lat: 50.88713, lon: 2.41609, branch: 'aspinall', dates: '28 May 1940', address: 'Esquelbecq, Nord, France', people: ['gerard'], desc: 'Site of the 28 May 1940 Waffen-SS massacre of Gerard’s 2nd Bn Royal Warwickshire Regiment comrades — which he escaped by already being hospitalised in England.' },
   { id: 'larkhill', name: '20 Larkhill Street, Preston', lat: 53.75860, lon: -2.68810, branch: 'aspinall', dates: '1891 Census', address: '20 Larkhill Street, Preston, PR1 4NY', people: ['john_aspinall','jane_simpson','thomas_aspinall'], desc: '1891 home of Gas Works Labourer John Aspinall (b. Longton), Jane, and 15-year-old Cotton Spinner Thomas Aspinall (RG12/3431/12/19).' },
-  { id: 'st_john', name: 'St John’s Minster, Preston', lat: 53.75802, lon: -2.69767, branch: 'aspinall', dates: '1868 & 1872', address: 'Church Street, Preston, PR1 3BU (SD 541293)', people: ['john_aspinall','jane_simpson','richard_jackson','margaret_croasdale'], desc: 'Preston’s ancient parish church: hosted the weddings of Richard Jackson & Margaret Croasdale (12 Sep 1868) and John Aspinall & Jane Simpson (16 Dec 1872).' },
+  { id: 'st_john', name: 'St John’s Minster, Preston', lat: 53.75802, lon: -2.69767, branch: 'aspinall', dates: '1859, 1868 & 1872', address: 'Church Street, Preston, PR1 3BU (SD 541293)', people: ['john_aspinall','jane_simpson','richard_jackson','margaret_croasdale'], desc: 'Preston’s parish church: hosted Richard Jackson’s 1859 & 1868 weddings (the second to Margaret Croasdale) and John Aspinall & Jane Simpson’s 1872 wedding.' },
   { id: 'gillett', name: '41 Gillett Street, Preston', lat: 53.76060, lon: -2.68280, branch: 'aspinall', dates: '1891 Census', address: '41 Gillett Street, Preston, PR1 5HX', people: ['richard_jackson','margaret_croasdale','elizabeth_jackson'], desc: '1891 home of Cotton Loomer Richard Jackson, Margaret, and 13-year-old Elizabeth Agnes Jackson (RG12/3433/26/14).' },
-  { id: 'ribbleton', name: 'Ribbleton Lane & Deepdale Mill', lat: 53.76320, lon: -2.68520, branch: 'aspinall', dates: '1868', address: 'Ribbleton Lane, Preston, PR1', people: ['richard_jackson','margaret_croasdale'], desc: 'Residences of Richard Jackson (Ribbleton Lane) and weaver Margaret Croasdale (Deepdale Mill) at their 1868 marriage.' },
+  { id: 'ribbleton', name: '221 Ribbleton Lane & Deepdale Mill', lat: 53.76640, lon: -2.67943, branch: 'aspinall', dates: '1861 & 1868', address: '221 Ribbleton Lane, Preston, PR1 5EB', people: ['robert_jackson','swarbrick_mother','richard_jackson','margaret_croasdale'], desc: '1861 three-generation home of cotton loomer Robert Jackson, wife Fanny Swarbrick, son Richard, and first wife Mary Ann (RG9/3126/137/88); also Richard’s address at his 1868 wedding to Deepdale Mill weaver Margaret Croasdale.' },
+  { id: 'sargent_st', name: '15 Sargent Street (St Mary’s, Preston)', lat: 53.76250, lon: -2.68660, branch: 'aspinall', dates: '1861 Census', address: 'St Mary’s district (nr St Mary’s St), Preston, PR1 5LL', people: ['joseph_simpson','elizabeth_cooper_heaps','jane_simpson'], desc: '1861 Census home of Blackburn-born gardener Joseph Simpson, Croston-born washerwoman Elizabeth Cooper (formerly Heaps), stepson Robert Heaps, 7-year-old Jane, and 6-year-old William H. (RG9/3126/64/21).' },
+  { id: 'emmett_st', name: 'Emmett Street (St Thomas, Preston)', lat: 53.76628, lon: -2.70005, branch: 'aspinall', dates: '1861 Census', address: 'Emmett Street, Preston, PR1 1RD', people: ['bradley_mother','margaret_croasdale'], desc: '1861 Census home of widowed housekeeper Mary Croasdale (née Bradley, b. Ribchester) and her weaver daughters Betty (23, b. Chipping) and 17-year-old Margaret Croasdale (RG9/3136/95/18).' },
+  { id: 'back_lane_longton', name: 'Back Lane, Longton (1861 John Aspinall)', lat: 53.72843, lon: -2.79150, branch: 'aspinall', dates: '1861 Census', address: 'Back Lane, Longton, South Ribble, PR4 5BE', people: ['john_aspinall'], desc: '1861 Census residence of 12-year-old John Aspinall ("John Aspenwall"), lodging and working as a house servant in the household of 70-year-old widow Mary Cooke (RG9/3124/49/17).' },
   { id: 'hutton', name: 'Hutton, Lancashire', lat: 53.73967, lon: -2.78892, branch: 'aspinall', dates: '1824–1872', address: 'Hutton, South Ribble, PR4', people: ['john_aspinall','james_aspinall_lead'], desc: 'John Aspinall’s residence at his 1872 wedding, and earlier home of candidate ancestor James Aspinall (Dealer in Earthenware, 1824).' },
   { id: 'longton', name: 'St Andrew’s Church, Longton', lat: 53.72649, lon: -2.78242, branch: 'aspinall', dates: '1829–1855', address: 'Liverpool Road, Longton, PR4 5AA', people: ['john_aspinall','margaret_aspinall_lead'], desc: 'Birthplace of John Aspinall (1849, LONG/6/30) and parish church of candidate mother Margaret Aspinall (bapt. 1829).' },
   { id: 'st_mary_pen', name: 'St Mary’s Church, Penwortham', lat: 53.75518, lon: -2.72340, branch: 'aspinall', dates: '26 Jul 1824', address: 'Church Avenue, Penwortham (SD 524290)', people: ['james_aspinall_lead','alice_wignall_lead'], desc: '14th-century parish church where candidate ancestors James Aspinall (Dealer in Earthenware) & Alice Wignall married on 26 July 1824.' },
+  { id: 'kirkham', name: 'Kirkham, Fylde (Birthplace of Fanny Swarbrick)', lat: 53.78200, lon: -2.87000, branch: 'aspinall', dates: 'c. 1801', address: 'Kirkham, Fylde, Lancashire, PR4', people: ['swarbrick_mother'], desc: 'Fylde market town recorded in the 1861 Census as the birthplace of 4× great-grandmother Fanny Swarbrick (b. ~1801, wife of cotton loomer Robert Jackson).' },
+  { id: 'blackburn', name: 'Blackburn (Birthplace of Joseph Simpson)', lat: 53.74860, lon: -2.48200, branch: 'aspinall', dates: 'c. 1807', address: 'Blackburn, Lancashire', people: ['joseph_simpson'], desc: 'Recorded in the 1861 Census as the birthplace of gardener Joseph Simpson (b. ~1807), father of Jane Simpson.' },
+  { id: 'croston', name: 'Croston (Birthplace of Elizabeth Cooper)', lat: 53.65944, lon: -2.77306, branch: 'aspinall', dates: 'c. 1808', address: 'Croston, Chorley, Lancashire, PR26', people: ['elizabeth_cooper_heaps'], desc: 'Historic Lancashire village recorded in the 1861 Census as the birthplace of Elizabeth Cooper (formerly Heaps, b. ~1808), mother of Jane Simpson.' },
+  { id: 'ribchester', name: 'Ribchester (Birthplace of Mary Bradley)', lat: 53.81300, lon: -2.53200, branch: 'aspinall', dates: 'c. 1807', address: 'Ribchester, Ribble Valley, Lancashire, PR3', people: ['bradley_mother'], desc: 'Ribble Valley village recorded in the 1861 Census as the birthplace of 4× great-grandmother Mary Bradley (b. ~1807, wife of shoemaker William Croasdale).' },
+  { id: 'chipping', name: 'Chipping, Ribble Valley (Croasdale Family)', lat: 53.88500, lon: -2.57300, branch: 'aspinall', dates: 'c. 1838', address: 'Chipping, Ribble Valley, Lancashire, PR3', people: ['william_croasdale','bradley_mother','margaret_croasdale'], desc: 'Birthplace of Margaret Croasdale’s older sister Betty (~1838), tracing shoemaker William Croasdale and Mary Bradley’s move from the Ribble Valley into Preston.' },
 
   // Park / Marlow (3)
   { id: 'sleddon', name: '17, 18 & 23 Sleddon St, Preston', lat: 53.76620, lon: -2.70160, branch: 'park', dates: '1888–1891+', address: 'Sleddon Street (off North Rd), Preston, PR1', people: ['john_park','margaret_marlow','agnes'], desc: 'John Park lived at No. 17, Margaret Marlow lived across the road at No. 18, and in 1891 they lived at No. 23 where John worked as a self-employed Bird Cage Maker!' },
   { id: 'st_thomas', name: 'St Thomas’ Church, Preston', lat: 53.76658, lon: -2.70354, branch: 'park', dates: '31 Mar 1888', address: 'Lancaster Road North, Preston, PR1 1JX', people: ['john_park','margaret_marlow','john_porter'], desc: 'Wedding church of John Park (19, Joiner; father John Porter) & Margaret Marlow (18, Cotton Rover) on 31 March 1888.' },
   { id: 'hazel_ave', name: '12 Hazel Avenue, Bamber Bridge', lat: 53.72670, lon: -2.65840, branch: 'park', dates: 'Feb 1979', address: '12 Hazel Avenue, Bamber Bridge, PR5 6PJ', people: ['agnes'], desc: 'Final address of Agnes Aspinall (née Park) prior to her burial with Gerard at Penwortham Cemetery on 27 February 1979.' },
 
-  // Stables / Higgin / Whelpton (6)
+  // Stables / Higgin / Whelpton / Lewthwaite (8)
+  { id: 'millom_hill', name: 'Holy Trinity Church & The Hill, Millom (Strong Lead)', lat: 54.22070, lon: -3.27290, branch: 'stables', dates: '1770 & 1791', address: 'Holy Trinity Church / The Hill, Millom, Cumbria, LA18 (SD 171 813)', people: ['richard_lewthwaite_lead','mary_lewthwaite_lead','james_stable_1770s'], desc: '12th-century church beside Millom Castle where Mary Lewthwaite (dau of Richard Lewthwaite of Hill) was baptised 26 Jan 1770 and married James Stable of Urswick on 12 Jul 1791 (Strong Lead, 8 generations from Jamie).' },
+  { id: 'great_urswick', name: 'Great Urswick, Furness (Strong Lead)', lat: 54.15800, lon: -3.12200, branch: 'stables', dates: '1791–1794', address: 'Great Urswick, Ulverston, Cumbria, LA12 (SD 267 741)', people: ['james_stable_1770s','mary_lewthwaite_lead'], desc: 'Furness village 3 miles south of Ulverston where husbandman James Stable & Mary (née Lewthwaite) baptised sons John (1792) and Richard (1794) right before James Stable of Lunn appears at Ulverston St Mary in 1798.' },
   { id: 'st_mary_ulv', name: 'St Mary’s Parish Church, Ulverston', lat: 54.19898, lon: -3.09145, branch: 'stables', dates: '1798–1875', address: 'Church Walk, Ulverston, LA12 7EN (SD 290787)', people: ['james_stable_1770s','john_stables_1806','mary_inman','john_stables_1834','eleanor_higgin','matthew_higgin','john_henry_stables'], desc: 'Spiritual anchor of four generations of Stables & Higgins: 1798–1809 Stable baptisms, 1833 & 1855 weddings, and 1834, 1836 & 1875 baptisms.' },
   { id: 'ellers', name: 'The Ellers, Ulverston', lat: 54.19320, lon: -3.09380, branch: 'stables', dates: '1855', address: 'The Ellers, Ulverston, LA12 0AA', people: ['john_stables_1834','eleanor_higgin'], desc: 'Historic Town Beck cottages where both John Stables and Eleanor Higgin lived when they married in July 1855.' },
   { id: 'brewery_st', name: '7 Brewery Street, Ulverston', lat: 54.19480, lon: -3.09500, branch: 'stables', dates: '1891 Census', address: '7 Brewery Street, Ulverston, LA12 7HU', people: ['john_stables_1834','eleanor_higgin','john_henry_stables'], desc: '1891 Census home of Railway Porter John Stables, wife Ellen, and 16-year-old son John Henry Stables (RG12/3477/6/4).' },
@@ -1720,8 +1827,9 @@ const GEN_TITLES = {
   2: { title: 'Great-grandparents', short: 'Gen 2 · Great-grandparents', sub: '1896–1980s' },
   3: { title: '2× Great-grandparents', short: 'Gen 3 · 2× Great', sub: '1869–1951' },
   4: { title: '3× Great-grandparents', short: 'Gen 4 · 3× Great', sub: '1834–1920s' },
-  5: { title: '4× Great-grandparents', short: 'Gen 5 · 4× Great', sub: '1806–1870s' },
-  6: { title: '5× Great-grandparents', short: 'Gen 6 · 5× Great', sub: '1770s–1830s' }
+  5: { title: '4× Great-grandparents', short: 'Gen 5 · 4× Great', sub: '1800–1880s' },
+  6: { title: '5× Great-grandparents', short: 'Gen 6 · 5× Great', sub: '1770–1830s' },
+  7: { title: '6× Great-grandparents', short: 'Gen 7 · 6× Great', sub: '1740s–1770s' }
 };
 
 let treeFullscreen = false;
@@ -2103,7 +2211,7 @@ function renderPedigree() {
   const container = document.getElementById('pedigree-container');
   let html = '';
 
-  for (let g = 1; g <= 6; g++) {
+  for (let g = 1; g <= 7; g++) {
     const members = PEOPLE.filter(p => {
       if (p.gen !== g) return false;
       if (treeBranch === 'all') return true;
@@ -2314,7 +2422,7 @@ function openPerson(id, opts) {
   activeModalTab = 'story';
 
   let segs = '';
-  for (let i = 1; i <= 7; i++) {
+  for (let i = 1; i <= 8; i++) {
     const filled = i <= p.genFromJamie;
     segs += `<span class="h-1 flex-1 rounded-full ${filled ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}"></span>`;
   }
@@ -2334,7 +2442,7 @@ function openPerson(id, opts) {
       </div>
       <div class="px-3 flex items-center gap-2">
         <div class="flex gap-1 flex-1">${segs}</div>
-        <span class="text-xs text-[var(--muted-foreground)] shrink-0">Gen ${p.genFromJamie}/7</span>
+        <span class="text-xs text-[var(--muted-foreground)] shrink-0">Gen ${p.genFromJamie}/8</span>
       </div>
     </div>
   `;
@@ -2508,9 +2616,9 @@ function escapeXml(str) {
 function downloadKML() {
   const folderDefs = [
     { key: 'grandparents', name: 'Colin & Joyce Aspinall (1932–2019)', style: '#style-grandparents' },
-    { key: 'aspinall',     name: 'Aspinall, Simpson & Jackson Lines (1824–1979)', style: '#style-aspinall' },
+    { key: 'aspinall',     name: 'Aspinall, Simpson, Jackson & Croasdale Lines (1800–1979)', style: '#style-aspinall' },
     { key: 'park',         name: 'Park & Marlow Line (1869–1979)', style: '#style-park' },
-    { key: 'stables',      name: 'Stables, Higgin & Whelpton Lines (1770s–1975)', style: '#style-stables' },
+    { key: 'stables',      name: 'Stables, Higgin, Whelpton & Lewthwaite Lines (1740s–1975)', style: '#style-stables' },
     { key: 'north',        name: 'Lily May North — Southern Roots (1896–1922)', style: '#style-north' }
   ];
 
@@ -2530,8 +2638,8 @@ function downloadKML() {
   const kml = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>The Aspinall Family — Ancestral Places (1770s–2019)</name>
-    <description>28 verified ancestral locations traced across 7 generations from Colin &amp; Joyce Aspinall.</description>
+    <name>The Aspinall Family — Ancestral Places (1740s–2019)</name>
+    <description>${PLACES.length} verified ancestral locations traced across 8 generations from Colin &amp; Joyce Aspinall.</description>
     <Style id="style-grandparents"><IconStyle><color>ff24a8f5</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon></IconStyle></Style>
     <Style id="style-aspinall"><IconStyle><color>ffd86c1d</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle></Style>
     <Style id="style-park"><IconStyle><color>ff559e2e</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle></Style>
