@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Aspinall &amp; Stables Family Archive (1770s–2019)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f6f8fc;
+      --card: #ffffff;
+      --foreground: #1f1f1f;
+      --muted-foreground: #5f6368;
+      --placeholder: #80868b;
+      --border: #e0e3eb;
+      --primary: #0b57d0;
+      --primary-foreground: #ffffff;
+      --secondary: #d3e3fd;
+      --secondary-foreground: #041e49;
+      --link: #0b57d0;
+      --success: #146c2e;
+      --warning: #b06000;
+      --error: #b3261e;
+      --chart-1: #1a73e8;
+      --chart-2: #188038;
+      --chart-3: #e37400;
+      --chart-4: #d93025;
+      --chart-5: #8430ce;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #131314;
+        --card: #1e1f20;
+        --foreground: #e3e3e3;
+        --muted-foreground: #9aa0a6;
+        --placeholder: #80868b;
+        --border: #333537;
+        --primary: #a8c7fa;
+        --primary-foreground: #062e6f;
+        --secondary: #004a77;
+        --secondary-foreground: #c2e7ff;
+        --link: #a8c7fa;
+        --success: #6dd58c;
+        --warning: #fdd663;
+        --error: #f2b8b5;
+        --chart-1: #8ab4f8;
+        --chart-2: #81c995;
+        --chart-3: #fcad70;
+        --chart-4: #f28b82;
+        --chart-5: #c58af9;
+      }
+    }
+    body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .md-elev-1 { box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06); }
+    .md-elev-2 { box-shadow: 0 2px 6px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.08); }
+    .md-row:active { opacity: 0.75; }
+    .branch-bg-grandparents { background-color: var(--chart-3); }
+    .branch-bg-aspinall { background-color: var(--chart-1); }
+    .branch-bg-park { background-color: var(--chart-2); }
+    .branch-bg-stables { background-color: var(--chart-4); }
+    .branch-bg-north { background-color: var(--chart-5); }
+    .prose-story p { margin-bottom: 1rem; line-height: 1.7; font-size: 15px; }
+    .prose-story a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Material Design 3 Top App Bar + Primary Tabs -->
+  <header class="sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] md-elev-1">
+    <div class="max-w-3xl mx-auto">
+      <div class="h-14 px-4 flex items-center justify-between">
+        <h1 class="text-lg font-medium tracking-tight text-[var(--foreground)]">Aspinall Family</h1>
+        <button onclick="downloadKML()" title="Download Google Maps KML" aria-label="Download Google Maps KML" class="inline-flex items-center gap-1.5 h-9 px-3 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 active:opacity-75 cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>KML</span>
+        </button>
+      </div>
+      <nav class="grid grid-cols-4 border-t border-[var(--border)]" aria-label="Main views">
+        <button id="tab-tree" onclick="switchView('tree')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>Tree</span>
+          <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
+        </button>
+        <button id="tab-directory" onclick="switchView('directory')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>People</span>
+          <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
+        </button>
+        <button id="tab-map" onclick="switchView('map')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>Places</span>
+          <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
+        </button>
+        <button id="tab-oral" onclick="switchView('oral')" class="nav-tab relative h-12 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">
+          <span>Stories</span>
+          <span class="tab-ind absolute bottom-0 w-12 h-[3px] rounded-t-full bg-[var(--primary)] hidden"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- VIEW 1: TREE -->
+    <section id="view-tree" class="space-y-4">
+      <!-- Material Filter Chips -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="tree-branch-filters">
+        <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
+        <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
+        <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
+        <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
+        <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
+      </div>
+
+      <!-- Generation Material Lists -->
+      <div id="pedigree-container" class="space-y-4"></div>
+
+      <!-- Minimal Certainty Legend -->
+      <div class="flex items-center justify-center gap-4 pt-1 text-xs text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>Certain</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--warning)]"></span>Very likely</span>
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[var(--error)]"></span>Lead</span>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PEOPLE -->
+    <section id="view-directory" class="hidden space-y-3">
+      <!-- Material 3 Pill Search Bar -->
+      <div class="relative flex items-center">
+        <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/></svg>
+        <input id="dir-search" type="search" oninput="renderDirectory()" placeholder="Search people, places, trades..." class="w-full h-11 pl-10 pr-4 rounded-full text-sm bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)] md-elev-1" />
+      </div>
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <select id="dir-branch" onchange="renderDirectory()" aria-label="Branch" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <option value="all">All branches</option>
+          <option value="grandparents">Colin &amp; Joyce</option>
+          <option value="aspinall">Aspinall &amp; Jackson</option>
+          <option value="park">Park &amp; Marlow</option>
+          <option value="stables">Stables &amp; Higgin</option>
+          <option value="north">North</option>
+        </select>
+        <select id="dir-certainty" onchange="renderDirectory()" aria-label="Certainty" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">
+          <option value="all">Any certainty</option>
+          <option value="Certain">Certain</option>
+          <option value="Very likely">Very likely</option>
+          <option value="Strong lead">Strong lead</option>
+        </select>
+        <span id="dir-count" class="text-xs text-[var(--muted-foreground)] ml-auto shrink-0"></span>
+      </div>
+
+      <div id="directory-grid" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden divide-y divide-[var(--border)] md-elev-1"></div>
+    </section>
+
+    <!-- VIEW 3: PLACES -->
+    <section id="view-map" class="hidden space-y-3.5">
+      <!-- Segmented Control + Branch Filter Chips -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="inline-flex rounded-full border border-[var(--border)] overflow-hidden text-xs bg-[var(--card)]">
+          <button id="map-zoom-nw" onclick="setMapMode('nw')" class="h-8 px-3.5 font-medium cursor-pointer transition">Lancashire</button>
+          <button id="map-zoom-uk" onclick="setMapMode('uk')" class="h-8 px-3.5 font-medium cursor-pointer transition">UK &amp; France</button>
+        </div>
+        <button onclick="downloadKML()" class="h-8 px-3.5 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+          Export KML
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="map-branch-filters">
+        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (28)</button>
+        <button onclick="setMapBranch('grandparents')" data-mb="grandparents" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Colin &amp; Joyce</button>
+        <button onclick="setMapBranch('aspinall')" data-mb="aspinall" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Aspinall</button>
+        <button onclick="setMapBranch('park')" data-mb="park" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Park</button>
+        <button onclick="setMapBranch('stables')" data-mb="stables" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Stables</button>
+        <button onclick="setMapBranch('north')" data-mb="north" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">North</button>
+      </div>
+
+      <!-- Map Surface -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1">
+        <div id="svg-map-wrap" class="w-full bg-[var(--background)]"></div>
+        <div id="selected-place-card" class="p-4 border-t border-[var(--border)] space-y-2.5"></div>
+      </div>
+
+      <!-- Places Material List -->
+      <div id="places-grid" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden divide-y divide-[var(--border)] md-elev-1"></div>
+    </section>
+
+    <!-- VIEW 4: STORIES (Dec 2018 Recording) -->
+    <section id="view-oral" class="hidden space-y-3">
+      <div id="oral-grid" class="space-y-3"></div>
+    </section>
+
+    <!-- Collapsible Next Certificates (tucked quietly at bottom) -->
+    <details class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 md-elev-1">
+      <summary class="text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
+        Open brick walls (3 GRO certificates)
+      </summary>
+      <div class="mt-3 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="font-medium text-[var(--foreground)]">John Aspinall — Birth (1849, Longton)</div>
+          <div>Checks whether Margaret Aspinall (b. 1829) was John’s mother. <span class="font-mono text-[var(--link)]">LONG/6/30</span></div>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="font-medium text-[var(--foreground)]">Lily May North — Birth (Q2 1896, Hartley Wintney)</div>
+          <div>Names her southern parents. <span class="font-mono text-[var(--link)]">Vol 2c, p. 185</span></div>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)]">
+          <div class="font-medium text-[var(--foreground)]">George Stables &amp; Lily North — Marriage (Q2 1917, Farnham)</div>
+          <div>Gives George’s Cavalry regiment &amp; Lily’s father. <span class="font-mono text-[var(--link)]">Vol 2a, p. 310</span></div>
+        </div>
+      </div>
+    </details>
+
+  </main>
+
+  <!-- MATERIAL DESIGN 3 FULL-SCREEN DIALOG (MOBILE) / SHEET (DESKTOP) -->
+  <div id="person-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6" style="background: rgba(0,0,0,0.55);" onclick="if(event.target===this) closeModal()">
+    <div class="bg-[var(--card)] sm:border border-[var(--border)] rounded-none sm:rounded-3xl w-full sm:max-w-xl h-full sm:h-auto sm:max-h-[88vh] flex flex-col overflow-hidden md-elev-2">
+      <!-- MD3 Top App Bar inside Sheet -->
+      <div id="modal-header" class="border-b border-[var(--border)] shrink-0"></div>
+
+      <!-- MD3 4-Tab Bar -->
+      <div class="grid grid-cols-4 border-b border-[var(--border)] shrink-0 bg-[var(--card)]">
+        <button onclick="switchModalTab('story')" data-mtab="story" class="mtab-btn relative h-11 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">Story</button>
+        <button onclick="switchModalTab('family')" data-mtab="family" class="mtab-btn relative h-11 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">Family</button>
+        <button onclick="switchModalTab('certainty')" data-mtab="certainty" class="mtab-btn relative h-11 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">Certainty</button>
+        <button onclick="switchModalTab('records')" data-mtab="records" class="mtab-btn relative h-11 text-xs sm:text-sm font-medium flex items-center justify-center cursor-pointer transition">Records</button>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div id="modal-body" class="p-4 sm:p-5 overflow-y-auto flex-1 text-sm"></div>
+    </div>
+  </div>
+
+<script>
+// =========================================================================
+// VERIFIED ASPINALL & STABLES ARCHIVE DATA (PRIMARY SOURCES + ORAL HISTORY)
+// =========================================================================
+
+const BRANCH_META = {
+  grandparents: { label: 'Colin & Joyce', colorVar: '--chart-3', hex: '#d97706' },
+  aspinall:     { label: 'Aspinall · Simpson · Jackson', colorVar: '--chart-1', hex: '#2563eb' },
+  park:         { label: 'Park · Marlow', colorVar: '--chart-2', hex: '#16a34a' },
+  stables:      { label: 'Stables · Higgin · Whelpton', colorVar: '--chart-4', hex: '#dc2626' },
+  north:        { label: 'North (Hampshire)', colorVar: '--chart-5', hex: '#9333ea' }
+};
+
+const PEOPLE = [
+  // ================= GENERATION 1 (Grandparents of Jamie) =================
+  {
+    id: 'colin',
+    name: 'Joseph Colin Aspinall',
+    knownAs: 'Colin',
+    gen: 1,
+    genFromJamie: 2,
+    relation: 'Paternal grandfather',
+    branch: 'grandparents',
+    certainty: 'Certain',
+    dates: '1932 – 9 Jun 2019',
+    occupation: 'British Army National Serviceman (Egypt); Preston family man & avid angler',
+    summary: 'Born in Preston, served in Egypt, met Joyce on a double date at the Rialto Cinema, and raised five children in Lancashire.',
+    parents: ['gerard', 'agnes'],
+    spouses: ['joyce'],
+    siblingsText: ['Margaret Aspinall (b. Q2 1936, Preston; m. Hall 1959)'],
+    childrenText: [
+      'Christine Aspinall',
+      'Colin Aspinall Jr.',
+      'Hazel Aspinall',
+      'Steven Aspinall',
+      'Duncan Aspinall'
+    ],
+    vitals: {
+      born: 'Q1 1932, Preston, Lancashire (re-registered Q2 1946, Preston North East)',
+      married: 'Q1 1956, St Jude with St Paul, Preston (to Marion Joyce Stables)',
+      residences: 'St Paul’s Road area, Preston; Suez Canal Zone, Egypt (National Service); Preston / Leyland',
+      died: '9 June 2019, Royal Preston Hospital, Fulwood, aged 87',
+      funeral: 'Preston Crematorium, 27 June 2019 (N & K Harvey Funerals, Leyland)'
+    },
+    story: [
+      'Joseph Colin Aspinall — known universally as Colin — was born in Preston in early 1932 to <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard Aspinall</a> and <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes Park</a>. Because his parents married three and a half years later in 1935, Colin’s birth was formally re-registered in the spring of 1946 under the Legitimacy Act 1926, when he was fourteen years old.',
+      'Growing up in wartime Preston near St Paul’s Road, Colin watched his father return from the Royal Warwickshire Regiment on crutches in hospital blues after surviving thirteen operations — and learned a lifelong pride in service. When his own turn came for National Service in the early 1950s, Colin served with the British Army in Egypt along the Suez Canal Zone, forging friendships (including an army mate from Liverpool) that lasted for decades.',
+      'Back home in Preston, Colin had long played street football across from St Paul’s Road, where <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Marion Joyce Stables</a> lived. Their romance began on a double date at the <a href="https://cinematreasures.org/theaters/29066" target="_blank" rel="noopener">Rialto Cinema</a> on St Paul’s Road with his mate Colin Andrews and Joyce’s workmate Joyce — "Colin &amp; Colin and Joyce &amp; Joyce." As Joyce remembered in December 2018, the two girls kept tapping the boys on the shoulder from the row behind asking, <em>"Have you got a match?"</em> until Colin finally handed back the entire box.',
+      'They married at St Jude with St Paul on St Paul’s Road in early 1956 and spent their week-long honeymoon in Morecambe staying with Colin’s fiercely devout Catholic auntie — enduring tiny dinners and "religion for breakfast, dinner and tea." Together they raised five children (Christine, Colin, Hazel, Steven, and Duncan). A devoted husband, angler ("Gone Fishin’..."), and supporter of the Royal British Legion, Colin died peacefully at Royal Preston Hospital on 9 June 2019, aged 87, just three months before Joyce joined him.'
+    ],
+    certaintyNotes: [
+      '<strong>Anchored by primary family &amp; civil records:</strong> Confirmed by Colin’s June 2019 obituary (aged 87, Royal Preston Hospital), the December 2018 audio interview, and exact civil registration entries.',
+      '<strong>Legitimacy Act re-registration (1946):</strong> FreeBMD Q1 1932 Preston birth index shows a cross-reference ("8e / see J 46") directly pointing to his Q2 1946 re-registration (Preston 8e/595, LancashireBMD PNE/23B/86, mother’s maiden name Park).',
+      '<strong>Marriage &amp; Children:</strong> Marriage to Marion J. Stables verified at St Jude with St Paul, Preston (LancashireBMD 230/5/37; FreeBMD Q1 1956 10f/653). All five children verified in FreeBMD with mother’s maiden name Stables.'
+    ],
+    records: [
+      { type: 'Birth & Re-registration', date: 'Q1 1932 / Q2 1946', source: 'FreeBMD & LancashireBMD', ref: 'Preston 8e (see J 46) → Preston North East PNE/23B/86, FreeBMD Q2 1946 8e/595', text: 'Joseph C. Aspinall, mother’s maiden surname: Park. Re-registered under Legitimacy Act 1926 following parents’ Q3 1935 marriage.', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Marriage', date: 'Q1 1956', source: 'LancashireBMD / FreeBMD', ref: 'St Jude with St Paul, Preston 230/5/37 · FreeBMD Preston 10f/653', text: 'Joseph C. Aspinall & Marion J. Stables, married Q1 1956 at St Jude with St Paul, Preston.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad (30m 02s)', text: 'Recorded by Jamie Aspinall: Rialto Cinema double date, National Service in Egypt, honeymoon in Morecambe, parents Gerard & Agnes in Penwortham.' },
+      { type: 'Obituary', date: 'June 2019', source: 'Family Notice / N & K Harvey Funerals', ref: '5–7 Balcarres Road, Leyland, PR25 2EL', text: 'Peacefully at Royal Preston Hospital on 9th June 2019 surrounded by his beloved family. Colin, aged 87 years. Devoted husband of Joyce, legendary dad of Christine, Colin, Hazel, Steven and Duncan. "Gone Fishin’..." Service at Preston Crematorium, 27th June 2019 at 1.00pm. Donations to Royal British Legion.' }
+    ]
+  },
+  {
+    id: 'joyce',
+    name: 'Marion Joyce Stables',
+    knownAs: 'Joyce',
+    gen: 1,
+    genFromJamie: 2,
+    relation: 'Paternal grandmother',
+    branch: 'grandparents',
+    certainty: 'Certain',
+    dates: 'Q4 1934 – 19 Sep 2019',
+    occupation: 'Preston mill/office worker & matriarch of five children',
+    summary: 'Youngest of nine Stables children on St Paul’s Road, Preston; married Colin in 1956 and stood her ground against everyone.',
+    parents: ['george_stables', 'lily_north'],
+    spouses: ['colin'],
+    siblingsText: [
+      'Lily M. Stables (b. Q3 1918, Farnham 2a/222)',
+      'Edith I. Stables (b. Q4 1920, Farnham 2a/209)',
+      'Dorothy J[oan] Stables (b. Q2 1922, Farnham 2a/200)',
+      'Frances R. Stables (b. Q2 1923, Preston 8e/774)',
+      'Irene M[adge] Stables (b. Q3 1924, Preston 8e/687)',
+      'George E[dward] "Teddy" Stables (b. Q1 1926, Preston 8e/679)',
+      'Ronald W. Stables (b. Q3 1927, Preston 8e/729)',
+      'Dennis V. Stables (b. Q4 1930, Preston 8e/632)'
+    ],
+    childrenText: [
+      'Christine Aspinall',
+      'Colin Aspinall Jr.',
+      'Hazel Aspinall',
+      'Steven Aspinall',
+      'Duncan Aspinall'
+    ],
+    vitals: {
+      born: 'Q4 1934, Preston, Lancashire (FreeBMD 8e/607, mmn North)',
+      married: 'Q1 1956, St Jude with St Paul, Preston (to Joseph Colin Aspinall)',
+      residences: 'St Paul’s Road, Preston; Preston / Leyland',
+      died: '19 September 2019, Royal Preston Hospital, Fulwood, aged 84',
+      funeral: 'Preston Crematorium, 2 October 2019 (N & K Harvey Funerals, Leyland)'
+    },
+    story: [
+      'Marion Joyce Stables was born in Preston in the autumn of 1934, the youngest of nine children born to <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward Stables</a>, a WWI Cavalry veteran from Furness, and <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May North</a>, a refined southern woman from Hampshire. Her eldest sisters Lily, Edith, and Joan had been born down south in Farnham before the family moved north to Preston in 1922–23.',
+      'Growing up on St Paul’s Road in a bustling house of nine, Joyce remembered her father as a strict man who sat quietly behind his newspaper, while she utterly adored her gracious southern mother. She also had plenty of Lancashire grit of her own: when her formidable mother-in-law <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes Aspinall</a> was scandalised that young Joyce ordered lemonade instead of beer in the local pub — and later threatened to put Joyce’s windows through over a wedding invitation — Joyce fired straight back without blinking.',
+      'Joyce met Colin at the Rialto Cinema right on her own street, married him at St Jude’s Church in early 1956, and spent over sixty-three years at his side. When Colin passed away in June 2019, Joyce followed him just fourteen weeks later on 19 September 2019 at Royal Preston Hospital, aged 84 — "Reunited with her beloved Colin."'
+    ],
+    certaintyNotes: [
+      '<strong>100% verified birth, marriage, family &amp; death:</strong> FreeBMD Q4 1934 Preston birth (Marion J. Stables, mmn North, 8e/607) matches her exact age at death (84 in Sept 2019) and Jamie’s memory of "Mariam/Marianne Joyce" plus siblings Teddy, Joan, and Madge.',
+      '<strong>Complete sibling cluster confirmed:</strong> All nine Stables–North births (1918–1934) verified consecutively in FreeBMD, showing the exact 1922–23 migration from Farnham to Preston.'
+    ],
+    records: [
+      { type: 'Birth', date: 'Q4 1934', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 607', text: 'Marion J. Stables, mother’s maiden surname: North.', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Marriage', date: 'Q1 1956', source: 'LancashireBMD / FreeBMD', ref: 'St Jude with St Paul, Preston 230/5/37 · FreeBMD Preston 10f/653', text: 'Marion J. Stables & Joseph C. Aspinall.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Obituary', date: '24 Sep 2019', source: 'Lancashire Post', ref: 'N & K Harvey Funerals, Leyland', text: 'Peacefully at Royal Preston Hospital on 19th September 2019, JOYCE, aged 84 years. Devoted wife of the recently deceased Colin, precious mum of Christine, Colin, Hazel, Steven and Duncan. Reunited with her beloved Colin. Service at Preston Crematorium, 2nd October 2019 at 10.45am. Donations to Ward 23, Royal Preston Hospital.' }
+    ]
+  },
+
+  // ================= GENERATION 2 (Great-Grandparents of Jamie) =================
+  {
+    id: 'gerard',
+    name: 'Gerard Aspinall',
+    knownAs: 'Gerard',
+    gen: 2,
+    genFromJamie: 3,
+    relation: 'Great-grandfather (Colin’s father)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: '31 Oct 1911 – Sep 1973',
+    occupation: 'Railway Guard; WWII Soldier (Royal Warwickshire Regt); English Electric / BAC worker',
+    summary: 'Biggest surprise of the search! Railway guard, secret 1939 volunteer who escaped the Wormhoudt Massacre, survivor of 13 operations, and Penwortham sweet-pea gardener.',
+    parents: ['thomas_aspinall', 'elizabeth_jackson'],
+    spouses: ['agnes'],
+    siblingsText: [
+      'John (1902), John William (1903), Joseph (1905), Mary Ellen (1907), Elizabeth Agnes (1908), Thomas (1910), Sarah Ann (1913), twins Francis & Wilfrid (1914), Winifred (1916), Teresa (1919) — 12 children in total!'
+    ],
+    childrenText: ['Joseph Colin Aspinall (1932–2019)', 'Margaret Aspinall (b. Q2 1936, Preston; m. Hall 1959)'],
+    vitals: {
+      born: '31 October 1911, North Preston (LBMD NP/22/6; FreeBMD Q4 1911 Preston 8e/928, mmn Jackson)',
+      married: 'Q3 1935, Preston Register Office (PRESTON/3A/93; FreeBMD 8e/1628) to Agnes Park',
+      residences: 'North Preston; 11 Giller Fold, Penwortham, PR1 9LS',
+      died: 'Early September 1973, Amounderness district (FreeBMD Q3 1973 10B/55, DOB 31OC1911), aged 61',
+      buried: '7 September 1973, Penwortham Cemetery, Section C, Space 55 (Fr. C. F. Brady)'
+    },
+    story: [
+      'One of the biggest revelations of this entire investigation was discovering Colin’s father’s true name. Family lore guessed he might also have been called Joseph Colin — yet primary civil and cemetery records prove beyond a shadow of a doubt that he was <strong>Gerard Aspinall</strong>, born on Halloween (31 October 1911) in North Preston, the seventh of twelve children of <a href="#person:thomas_aspinall" onclick="openPerson(\'thomas_aspinall\');return false;">Thomas Aspinall</a> and <a href="#person:elizabeth_jackson" onclick="openPerson(\'elizabeth_jackson\');return false;">Elizabeth Agnes Jackson</a>.',
+      'Gerard was ten years younger than <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes Park</a>, with whom he had Colin in 1932 before marrying her at Preston Register Office in the summer of 1935 and welcoming daughter Margaret the following year. Before the Second World War, Gerard worked as a railway guard. When war broke out in 1939, he secretly volunteered for the Army without telling Agnes — triggering a legendary household row in which Agnes locked him out on his very first leave, forcing him to climb over the neighbour’s back wall to get home.',
+      'Gerard served in the <a href="https://en.wikipedia.org/wiki/Wormhoudt_massacre" target="_blank" rel="noopener">Royal Warwickshire Regiment</a>. In May 1940, men of the 2nd Battalion were captured during the Dunkirk retreat and murdered by the Waffen-SS in the <strong>Wormhoudt Massacre</strong> (28 May 1940). As Colin recounted in 2018, Gerard escaped that fate only because he was already hospitalised back in England. Even so, his war was harrowing: he returned home on crutches in hospital blues and a red tie, endured <strong>thirteen operations</strong> before being medically discharged as unfit for further service, and — like so many men of his generation — never spoke of what had happened.',
+      'After the war, Gerard found steady work at <a href="https://en.wikipedia.org/wiki/English_Electric" target="_blank" rel="noopener">English Electric</a> (later BAC) in Preston and poured his peace into the long back garden of <strong>11 Giller Fold, Penwortham</strong>, where he grew tall trestles of sweet peas, potatoes, and cabbages. He died in early September 1973, just weeks shy of his 62nd birthday — matching Colin’s 2018 memory ("he was only 62") almost to the week — and was buried by Fr. C. F. Brady in Penwortham Cemetery, Section C, Space 55.'
+    ],
+    certaintyNotes: [
+      '<strong>Bulletproof four-way triangulation:</strong> (1) Marriage Q3 1935 Preston (`PRESTON/3A/93`, Gerard Aspinall &amp; Agnes Park); (2) Children Joseph C. (1932/1946) and Margaret (1936) both registered in Preston with Aspinall/Park surnames; (3) Death Q3 1973 Amounderness (`10B/55`) lists exact DOB `31OC1911`, tying directly to Q4 1911 North Preston birth (`NP/22/6`, mmn Jackson); (4) Penwortham Cemetery burial register places Gerard (buried 7 Sep 1973, age 61, 11 Giller Fold) and Agnes (buried 27 Feb 1979, age 77) together in the exact same grave (Section C, Space 55).'
+    ],
+    records: [
+      { type: 'Birth', date: '31 Oct 1911', source: 'LancashireBMD / FreeBMD', ref: 'North Preston NP/22/6 · FreeBMD Q4 1911 Preston 8e/928', text: 'Gerard Aspinall, mother’s maiden surname: Jackson.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: 'Q3 1935', source: 'LancashireBMD / FreeBMD', ref: 'Preston Register Office PRESTON/3A/93 · FreeBMD 8e/1628', text: 'Gerard Aspinall & Agnes Park.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Death', date: 'Q3 1973', source: 'FreeBMD', ref: 'Amounderness Vol 10B, Page 55', text: 'Gerard Aspinall, Date of Birth recorded: 31OC1911 (aged 61).', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Burial', date: '7 Sep 1973', source: 'Lancashire OPC', ref: 'Penwortham Cemetery, Section C, Space 55 (Grant C55)', text: 'Burial: 7 Sep 1973 Penwortham Cemetery. Gerard Aspinall — Age: 61, Abode: 11 Giller Fold, Penwortham. Grave: Section C, Space 55. Buried by: Fr. C. F. Brady.', url: 'https://www.lan-opc.org.uk/Penwortham/cemetery/burials_1966-2005c.html' }
+    ]
+  },
+  {
+    id: 'agnes',
+    name: 'Agnes Park',
+    knownAs: 'Agnes',
+    gen: 2,
+    genFromJamie: 3,
+    relation: 'Great-grandmother (Colin’s mother)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: '17 Mar 1901 – Feb 1979',
+    occupation: 'Pub worker; informal neighbourhood midwife & layer-out of the dead',
+    summary: 'Formidable Lancashire matriarch ("hard as bloody nails"), daughter of a Preston Bird Cage Maker, pub worker, neighbourhood midwife, and Saturday TV wrestling fan.',
+    parents: ['john_park', 'margaret_marlow'],
+    spouses: ['gerard'],
+    siblingsText: [
+      'William (1888), Hannah (1890), John (1891), Emily (1894), Alice (1895), Florence (1898), Jane (1902), John (1904), Winifred (1906), Rachel (1908), Henry (1909), Richard (1911), William (1914) — 14 children in total!'
+    ],
+    childrenText: ['Joseph Colin Aspinall (1932–2019)', 'Margaret Aspinall (b. 1936; m. Hall 1959)'],
+    vitals: {
+      born: '17 March 1901, St Peter’s, Preston (LBMD ST.P/68/13; FreeBMD Q2 1901 Preston 8e/553, mmn Marlow)',
+      married: 'Q3 1935, Preston Register Office (to Gerard Aspinall)',
+      residences: 'North Preston; 11 Giller Fold, Penwortham; 12 Hazel Avenue, Bamber Bridge, PR5 6PJ',
+      died: 'February 1979, Preston & South Ribble (FreeBMD Q1 1979 40/2356, DOB 17MR1901), aged 77',
+      buried: '27 February 1979, Penwortham Cemetery, Section C, Space 55 (with Gerard)'
+    },
+    story: [
+      'Agnes Park was born on St Patrick’s Day, 17 March 1901, in the St Peter’s district of Preston — the seventh of fourteen children raised by <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a>, a self-employed joiner and bird cage maker, and <a href="#person:margaret_marlow" onclick="openPerson(\'margaret_marlow\');return false;">Margaret Marlow</a>, a cotton rover.',
+      'In the December 2018 family recording, Colin and Joyce remembered Agnes with equal parts awe and laughter as <em>"hard as bloody nails."</em> She worked behind the bar of the pub across the road — openly scandalised when young Joyce asked for a lemonade instead of a pint — and fulfilled one of the oldest working-class community roles in Lancashire: she delivered neighbourhood babies and "washed the dead out" when neighbours passed away.',
+      'Agnes had a fierce streak (once threatening to put Joyce’s windows through over a family wedding invitation, and locking Gerard out after he secretly joined the Army in 1939), yet she also had a huge heart: she adored watching Saturday afternoon wrestling on television and proudly named her Penwortham cottage <em>"Janet Louise Cottage"</em> after her granddaughter Janet Hall. After Gerard died in 1973, Agnes spent her final years at <strong>12 Hazel Avenue, Bamber Bridge</strong> before being reunited with him in Penwortham Cemetery (Section C, Space 55) on 27 February 1979.'
+    ],
+    certaintyNotes: [
+      '<strong>Exact DOB link across 78 years:</strong> FreeBMD Q1 1979 death registration (`40/2356`) records exact DOB `17MR1901`, matching the Q2 1901 St Peter’s, Preston birth (`ST.P/68/13`, FreeBMD `8e/553`, mmn Marlow) and her Penwortham Cemetery burial (27 Feb 1979, age 77, same grave C55 as Gerard Aspinall).'
+    ],
+    records: [
+      { type: 'Birth', date: '17 Mar 1901', source: 'LancashireBMD / FreeBMD', ref: 'St Peter’s, Preston ST.P/68/13 · FreeBMD Q2 1901 8e/553', text: 'Agnes Park, mother’s maiden surname: Marlow.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: 'Q3 1935', source: 'LancashireBMD / FreeBMD', ref: 'Preston Register Office PRESTON/3A/93 · FreeBMD 8e/1628', text: 'Agnes Park & Gerard Aspinall.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Death', date: 'Q1 1979', source: 'FreeBMD', ref: 'Preston & South Ribble Vol 40, Page 2356', text: 'Agnes Aspinall, Date of Birth recorded: 17MR1901 (aged 77).', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Burial', date: '27 Feb 1979', source: 'Lancashire OPC', ref: 'Penwortham Cemetery, Section C, Space 55 (Grant C55)', text: 'Burial: 27 Feb 1979 Penwortham Cemetery. Agnes Aspinall — Age: 77, Abode: 12 Hazel Avenue, Bamber Bridge. Grave: Section C, Space 55. Buried by: Fr. Brady.', url: 'https://www.lan-opc.org.uk/Penwortham/cemetery/burials_1966-2005c.html' }
+    ]
+  },
+  {
+    id: 'george_stables',
+    name: 'George Edward Stables',
+    knownAs: 'George',
+    gen: 2,
+    genFromJamie: 3,
+    relation: 'Great-grandfather (Joyce’s father)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: '14 Feb 1896 – Q3 1975',
+    occupation: 'WWI British Cavalry Soldier; Preston working-class father of nine',
+    summary: 'Born on Valentine’s Day in Dalton-in-Furness; gassed serving in the WWI Cavalry; married a Hampshire girl in Farnham in 1917 and moved north to Preston in 1922–23.',
+    parents: ['john_henry_stables', 'sarah_whelpton'],
+    spouses: ['lily_north'],
+    siblingsText: ['Eldest child of John Henry Stables & Sarah Mary Whelpton (m. Q2 1895, Ulverston)'],
+    childrenText: ['Lily M. (1918), Edith I. (1920), Dorothy J[oan] (1922) — born Farnham; Frances R. (1923), Irene M[adge] (1924), George E. "Teddy" (1926), Ronald W. (1927), Dennis V. (1930), Marion Joyce (1934) — born Preston'],
+    vitals: {
+      born: '14 February 1896, Dalton-in-Furness, Ulverston district (CumbriaBMD D/75/423; FreeBMD Q1 1896 8e/777, mmn Whelpton)',
+      married: 'Q2 1917, Farnham district, Surrey (FreeBMD 2a/310) to Lily May North',
+      residences: 'Dalton-in-Furness; Aldershot/Farnham garrison area (1917–22); St Paul’s Road, Preston (1923–75)',
+      died: 'Q3 1975, Preston & South Ribble (FreeBMD 40/1882, DOB 14FE1896), aged 79'
+    },
+    story: [
+      'George Edward Stables was born on Valentine’s Day, 14 February 1896, in the iron-mining market town of <strong>Dalton-in-Furness</strong>, Cumbria (then Lancashire North of the Sands) — the son of <a href="#person:john_henry_stables" onclick="openPerson(\'john_henry_stables\');return false;">John Henry Stables</a> of Ulverston and <a href="#person:sarah_whelpton" onclick="openPerson(\'sarah_whelpton\');return false;">Sarah Mary Whelpton</a> of York.',
+      'The First World War swept this northern lad hundreds of miles south to the great Cavalry barracks around Aldershot and Farnham. There, in the spring of 1917, George married <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May North</a> of neighbouring Hartley Wintney. During his wartime Cavalry service, George was <strong>gassed</strong> — an injury whose shadow lingered across the rest of his life and eventually contributed to the lung cancer that claimed him decades later.',
+      'George and Lily stayed in the Farnham area for the births of their first three daughters (Lily, Edith, and Joan) before moving north to Preston between June 1922 and June 1923, settling on St Paul’s Road near George’s own parents (who had also relocated from Furness to Preston). Six more children followed, ending with <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce</a> in 1934. Joyce remembered him as a strict, quiet Victorian-era father who sat behind his newspaper. He died in Preston in 1975, aged 79.'
+    ],
+    certaintyNotes: [
+      '<strong>Exact DOB link from Cumbria to Preston:</strong> FreeBMD Q3 1975 Preston &amp; South Ribble death (`40/1882`) gives exact DOB `14FE1896`, matching CumbriaBMD Dalton-in-Furness birth (`D/75/423`, FreeBMD Q1 1896 Ulverston `8e/777`, mmn Whelpton).',
+      '<strong>Wartime migration proved:</strong> His Q2 1917 Farnham marriage (`2a/310`) to Lily M. North and the 1918–1934 birth sequence (3 births in Farnham, 6 in Preston) independently confirm Joyce’s entire oral history of her WWI Cavalry father and southern mother.'
+    ],
+    records: [
+      { type: 'Birth', date: '14 Feb 1896', source: 'CumbriaBMD / FreeBMD', ref: 'Dalton-in-Furness D/75/423 · FreeBMD Q1 1896 Ulverston 8e/777', text: 'George Edward Stables, mother’s maiden surname: Whelpton.', url: 'https://www.cumbriabmd.org.uk/' },
+      { type: 'Marriage', date: 'Q2 1917', source: 'FreeBMD', ref: 'Farnham Vol 2a, Page 310', text: 'George E. Stables & Lily M. North, Farnham Registration District (bordering Aldershot Garrison).', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Death', date: 'Q3 1975', source: 'FreeBMD', ref: 'Preston & South Ribble Vol 40, Page 1882', text: 'George Edward Stables, Date of Birth recorded: 14FE1896 (aged 79).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'lily_north',
+    name: 'Lily May North',
+    knownAs: 'Lily',
+    gen: 2,
+    genFromJamie: 3,
+    relation: 'Great-grandmother (Joyce’s mother)',
+    branch: 'north',
+    certainty: 'Very likely',
+    dates: 'Q2 1896 – c. 1980s',
+    occupation: 'Mother of nine; "posh" southern lady who moved to Preston',
+    summary: 'Joyce’s adored southern mother, disowned by her family for marrying a northern WWI Cavalryman; wore hat & gloves to the end and loved her Morecambe sherry trip.',
+    parents: [],
+    spouses: ['george_stables'],
+    siblingsText: ['Parents not yet confirmed — GRO birth cert (Hartley Wintney Q2 1896, 2c/185) or 1917 marriage cert will unlock her southern family'],
+    childrenText: ['9 children (1918–1934): Lily M., Edith I., Dorothy J[oan], Frances R., Irene M[adge], George E. "Teddy", Ronald W., Dennis V., Marion Joyce'],
+    vitals: {
+      born: 'Very likely Q2 1896, Hartley Wintney, Hampshire (FreeBMD 2c/185)',
+      married: 'Q2 1917, Farnham, Surrey (FreeBMD 2a/310) to George Edward Stables',
+      residences: 'Hartley Wintney / Farnham area (to 1922); St Paul’s Road, Preston; Preston care home (1980s)',
+      died: 'Early-to-mid 1980s, Preston (visited by grandson Colin Jr. during his university years c. 1979–82)'
+    },
+    story: [
+      'Every Lancashire family has a romantic outlier, and for the Stables line it was <strong>Lily May North</strong>. In December 2018, Joyce spoke of her mother with unmistakable love and pride: she was <em>"posh, from down South,"</em> and had been disowned by her own family when she married <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward Stables</a>, a northern Cavalryman stationed near Aldershot and Farnham in 1917.',
+      'The civil indexes bear out every word of that story: a Lily May North was born in Q2 1896 in <strong>Hartley Wintney, Hampshire</strong> — a leafy village district directly bordering Aldershot Garrison and Farnham — and married George in Farnham in spring 1917. After five years in Surrey, she packed up three young daughters and moved north to working-class Preston, where she raised nine children on St Paul’s Road without ever losing her southern poise.',
+      'Even in her late eighties in a Preston care home, Lily insisted on wearing her hat and gloves just to sit in the garden, sang louder than anyone else during <em>Songs of Praise</em>, and called the numbers at bingo. One of Colin and Joyce’s favourite memories was driving her out to <strong>Morecambe</strong>, where she delighted in trying her very first schooner of sherry and puzzled cheerfully over newspaper-wrapped fish and chips: <em>"Where’s your knife and fork?"</em>'
+    ],
+    certaintyNotes: [
+      '<strong>Marriage &amp; children are Certain:</strong> FreeBMD Q2 1917 Farnham (`2a/310`) and all nine Stables–North births (1918–1934).',
+      '<strong>Birthplace is Very likely (brick wall for parents):</strong> FreeBMD lists Lily May North born Q2 1896 in Hartley Wintney, Hampshire (`2c/185`) — right next door to Farnham and the exact same age as George (b. Feb 1896). Ordering either her 1896 birth cert or the 1917 Farnham marriage cert will immediately confirm her father’s name and unlock her southern tree.',
+      '<strong>Death year:</strong> Post-1983 deaths are only partially indexed on FreeBMD; oral history confirms she was alive while grandson Colin Jr. was at university (~1979–82).'
+    ],
+    records: [
+      { type: 'Birth (Candidate)', date: 'Q2 1896', source: 'FreeBMD', ref: 'Hartley Wintney, Hampshire Vol 2c, Page 185', text: 'Lily May North, born Apr–Jun 1896, Hartley Wintney district (adjacent to Farnham/Aldershot).', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Marriage', date: 'Q2 1917', source: 'FreeBMD', ref: 'Farnham Vol 2a, Page 310', text: 'Lily M. North & George E. Stables.', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad', text: 'Described by Joyce as "posh, from down South", disowned for marrying a northern Cavalry soldier; always wore hat and gloves; Morecambe sherry & fish-and-chips outing.' }
+    ]
+  },
+
+  // ================= GENERATION 3 (2x Great-Grandparents of Jamie) =================
+  {
+    id: 'thomas_aspinall',
+    name: 'Thomas Aspinall',
+    knownAs: 'Thomas',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandfather (Gerard’s father)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: '1876 – Q1 1944',
+    occupation: 'Cotton Spinner (aged 15 in 1891 Census)',
+    summary: 'Teenage Preston cotton spinner at 20 Larkhill Street who married Elizabeth Agnes Jackson in 1901 and fathered twelve children — including Gerard and a devoted Catholic auntie.',
+    parents: ['john_aspinall', 'jane_simpson'],
+    spouses: ['elizabeth_jackson'],
+    siblingsText: ['Mary Ann Aspinall (b. 1873, Cotton Weaver)', 'William Henry Aspinall (b. 1874, Foundry Labourer)'],
+    childrenText: [
+      'John (1902, Trinity), John William (1903, Trinity), Joseph (1905, Broughton), Mary Ellen (1907, N. Preston), Elizabeth Agnes (1908), Thomas (1910), Gerard (1911), Sarah Ann (1913), twins Francis & Wilfrid (1914), Winifred (1916), Teresa (1919)'
+    ],
+    vitals: {
+      born: '1876, Preston (LBMD PRES/227/29, mmn Simpson)',
+      married: '1901, Preston Register Office (PRESTON/117/190) to Elizabeth Agnes Jackson',
+      residences: '20 Larkhill Street, Preston (1891); Trinity & North Preston (1902–1919)',
+      died: 'Very likely Q1 1944, Amounderness (FreeBMD 8e/661), aged 68'
+    },
+    story: [
+      'Thomas Aspinall was born in Preston in 1876, the youngest of three children of <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a>, a gas works labourer originally from Longton, and <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane Simpson</a>, a Preston cotton weaver. On Census night in April 1891, fifteen-year-old Thomas was already working full-time as a <strong>cotton spinner</strong> in Preston’s roaring textile mills while living at <strong>20 Larkhill Street</strong> beside HM Prison Preston.',
+      'In 1901, Thomas married <a href="#person:elizabeth_jackson" onclick="openPerson(\'elizabeth_jackson\');return false;">Elizabeth Agnes Jackson</a> at Preston Register Office. Over the next eighteen years they raised a remarkable family of <strong>twelve children</strong> across Trinity, Broughton, and North Preston — including twins Francis and Wilfrid in 1914. The unmistakable Lancashire Catholic naming pattern of their children (Gerard, Francis, Wilfrid, Winifred, Teresa) also neatly solves a family-story mystery: it explains why Colin had a devout Catholic auntie in Morecambe and why Gerard and Agnes were buried by a Catholic priest (Fr. Brady) in Penwortham!'
+    ],
+    certaintyNotes: [
+      '<strong>Certain birth, census &amp; marriage:</strong> LBMD 1876 birth (`PRES/227/29`, mmn Simpson) matches the 1891 Census at 20 Larkhill Street (`RG12/3431/12/19`, Thomas Aspinall age 15, Cotton Spinner, son of John &amp; Jane) and the 1901 Preston Register Office marriage (`PRESTON/117/190`) to Elizabeth Agnes Jackson, whose twelve children include Gerard (1911).',
+      '<strong>Death is Very likely:</strong> FreeBMD Q1 1944 Amounderness (`8e/661`, age 68 → b. 1876) fits both exact birth year and the family’s move into the Penwortham/Amounderness area.'
+    ],
+    records: [
+      { type: 'Birth', date: '1876', source: 'LancashireBMD', ref: 'Preston PRES/227/29', text: 'Thomas Aspinall, mother’s maiden surname: Simpson.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3431, Folio 12, Page 19 · 20 Larkhill Street, Preston', text: 'Thomas Aspinall, Son, Unmarried, age 15, Cotton Spinner, born Preston (in household of John & Jane Aspinall).', url: 'https://www.freecen.org.uk/search_records/5efca690f4040b839378abdd/thomas-aspinall-1891-lancashire-preston-1876-' },
+      { type: 'Marriage', date: '1901', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/117/190', text: 'Thomas Aspinall & Elizabeth Agnes Jackson.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Death (Very likely)', date: 'Q1 1944', source: 'FreeBMD', ref: 'Amounderness Vol 8e, Page 661', text: 'Thomas Aspinall, age 68 (born ~1876).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'elizabeth_jackson',
+    name: 'Elizabeth Agnes Jackson',
+    knownAs: 'Elizabeth Agnes',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandmother (Gerard’s mother)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: '1878 – Q4 1951',
+    occupation: 'Scholar (1891); Preston mother of twelve',
+    summary: 'Raised at 41 Gillett Street by cotton loomer Richard Jackson & weaver Margaret Croasdale; married Thomas Aspinall in 1901 and bore twelve children.',
+    parents: ['richard_jackson', 'margaret_croasdale'],
+    spouses: ['thomas_aspinall'],
+    siblingsText: ['Seven siblings listed in the 1891 Census at 41 Gillett Street, Preston'],
+    childrenText: ['12 children with Thomas Aspinall (1902–1919), including Gerard Aspinall (1911)'],
+    vitals: {
+      born: '1878, Trinity, Preston (LBMD TR/1/4, mmn Croasdale)',
+      married: '1901, Preston Register Office (PRESTON/117/190) to Thomas Aspinall',
+      residences: '41 Gillett Street, Preston (1891); Trinity & North Preston (1902–1919)',
+      died: 'Very likely Q4 1951, Preston (FreeBMD 10f/256), aged 74'
+    },
+    story: [
+      'Elizabeth Agnes Jackson was born in the Trinity district of Preston in 1878, daughter of <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson</a>, a cotton loomer, and <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale</a>, a cotton weaver. In April 1891, thirteen-year-old Elizabeth was still attending school while living in a crowded household of ten at <strong>41 Gillett Street, Preston</strong>, just a ten-minute walk from the Aspinalls on Larkhill Street.',
+      'She married <a href="#person:thomas_aspinall" onclick="openPerson(\'thomas_aspinall\');return false;">Thomas Aspinall</a> in 1901 and began her own married life back in Trinity — where her first two sons John (1902) and John William (1903) were registered — before going on to raise twelve children across North Preston. She likely lived to see her seventy-fourth year, dying in Preston in late 1951.'
+    ],
+    certaintyNotes: [
+      '<strong>Marriage &amp; 12 children are Certain</strong> (LBMD `PRESTON/117/190` &amp; twelve Preston Aspinall–Jackson births 1902–1919).',
+      '<strong>Parentage is Very likely:</strong> Of only two Elizabeth Agnes Jacksons born in Preston in this window, the 1878 Trinity birth (`TR/1/4`, mmn Croasdale) aligns neatly with three independent clues: (1) her first two children (1902 &amp; 1903) were registered in Trinity; (2) 41 Gillett Street sits immediately adjacent to 20 Larkhill Street; (3) the Q4 1951 Preston death (`10f/256`) gives age 74 (b. ~1877–78). A secondary illegitimate namesake born in St Peter’s in 1881 exists and can be ruled out definitively by ordering the 1901 marriage certificate (`PRESTON/117/190`).'
+    ],
+    records: [
+      { type: 'Birth', date: '1878', source: 'LancashireBMD', ref: 'Trinity, Preston TR/1/4', text: 'Elizabeth Agnes Jackson, mother’s maiden surname: Croasdale.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3433, Folio 26, Page 14 · 41 Gillett Street, Preston', text: 'Elizabeth Jackson, Daughter, age 13, Scholar, born Preston (in household of Richard Jackson, Cotton Loomer, & Margaret).', url: 'https://www.freecen.org.uk/search_records/5efca71bf4040b8393792116/elizabeth-jackson-1891-lancashire-preston-1878-' },
+      { type: 'Marriage', date: '1901', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/117/190', text: 'Elizabeth Agnes Jackson & Thomas Aspinall.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Death (Very likely)', date: 'Q4 1951', source: 'FreeBMD', ref: 'Preston Vol 10f, Page 256', text: 'Elizabeth A. Aspinall, age 74 (born ~1877–78).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'john_park',
+    name: 'John Park',
+    knownAs: 'The Bird Cage Maker',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandfather (Agnes’s father)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'c. 1869 – ?1937',
+    occupation: 'Joiner (1888); Self-employed Bird Cage Maker (1891)',
+    summary: 'Most unforgettable occupation in the tree! Lived at 17 Sleddon Street, married the girl across the road at No. 18, worked as a Bird Cage Maker, and fathered 14 children.',
+    parents: ['john_porter'],
+    spouses: ['margaret_marlow'],
+    siblingsText: ['Father named on 1888 marriage certificate as John Porter, Joiner — indicating John’s mother was a Park'],
+    childrenText: ['14 children (1888–1914): William, Hannah, John, Emily, Alice, Florence, Agnes (1901), Jane, John, Winifred, Rachel, Henry, Richard, William'],
+    vitals: {
+      born: 'c. 1869, Preston, Lancashire',
+      married: '31 March 1888, St Thomas, Preston (Page 197, Entry 393) to Margaret Marlow',
+      residences: '17 Sleddon Street (1888); 23 Sleddon Street, Preston (1891)',
+      died: 'Possible match: Q2 1937, Preston (FreeBMD 8e/558), aged 68'
+    },
+    story: [
+      'Hands down the most colourful occupation uncovered in the entire Aspinall archive belongs to Agnes Park’s father, <strong>John Park</strong>. On Easter Saturday, 31 March 1888, nineteen-year-old John — then working as a joiner and living at <strong>17 Sleddon Street</strong> off North Road — walked up the street to <a href="https://en.wikipedia.org/wiki/St_Thomas%27_Church,_Preston" target="_blank" rel="noopener">St Thomas’ Church, Preston</a> to marry eighteen-year-old cotton rover <a href="#person:margaret_marlow" onclick="openPerson(\'margaret_marlow\');return false;">Margaret Marlow</a>, who lived directly across the cobbles at <strong>18 Sleddon Street</strong>.',
+      'By the 1891 Census, the young couple had moved four doors down to <strong>23 Sleddon Street</strong>, where 22-year-old John was working on his own account ("Notem") as a <strong>Bird Cage Maker</strong> — crafting wooden and wire cages for Victorian Lancashire’s booming songbird-fancying trade! His 1888 marriage entry also drops a classic genealogical breadcrumb: he named his father as <strong>John Porter, Joiner</strong>, suggesting John grew up carrying his mother’s surname Park while learning his woodworking trade from John Porter. Together John and Margaret raised a staggering <strong>fourteen children</strong> across St Peter’s and North Preston.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain marriage, census &amp; 14 children:</strong> Agnes Park’s 1901 birth (`ST.P/68/13`, mmn Marlow) locks directly into the 14-child Park–Marlow birth sequence (1888–1914), the 31 Mar 1888 St Thomas marriage (`Page 197, Entry 393`), and the 1891 Census at 23 Sleddon Street (`RG12/3437/12/52`).',
+      '<strong>Note on father’s surname:</strong> The marriage register explicitly reads Groom: John Park, Groom’s Father: John Porter (Joiner). Death in Q2 1937 (age 68) is a strong candidate.'
+    ],
+    records: [
+      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393 (LDS Film 1526113)', text: 'John Park, 19, Joiner, Bachelor, 17 Sleddon St (Father: John Porter, Joiner) & Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St [no father listed]. Married by Banns.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, Folio 12, Page 52 · 23 Sleddon Street, Preston', text: 'John Park, Head, 22, Bird Cage Maker (Neither employer nor employed / own account), b. Preston; Margaret Park, Wife, 20, b. Preston; William (2), Hannah (1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
+      { type: 'Death (Possible)', date: 'Q2 1937', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 558', text: 'John Park, age 68 (born ~1869).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'margaret_marlow',
+    name: 'Margaret Marlow',
+    knownAs: 'Margaret',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandmother (Agnes’s mother)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'c. 1870 – ?1930',
+    occupation: 'Cotton Rover (1888); Mother of fourteen',
+    summary: 'Eighteen-year-old cotton rover at 18 Sleddon Street who married her across-the-road neighbour John Park in 1888 and raised 14 children in Preston.',
+    parents: [],
+    spouses: ['john_park'],
+    siblingsText: ['No father recorded on 1888 marriage certificate (suggesting illegitimate birth or absent father)'],
+    childrenText: ['14 children (1888–1914) in St Peter’s & North Preston, including Agnes Park (1901)'],
+    vitals: {
+      born: 'c. 1870–1871, Preston, Lancashire',
+      married: '31 March 1888, St Thomas, Preston to John Park',
+      residences: '18 Sleddon Street (1888); 23 Sleddon Street, Preston (1891)',
+      died: 'Possible match: Q2 1930, Preston (FreeBMD 8e/483), aged 61'
+    },
+    story: [
+      'Margaret Marlow was born in Preston around 1870–71. By age eighteen she was working in the spinning rooms of Preston’s cotton mills as a <strong>rover</strong> — operating the roving frames that drew and twisted cotton slivers onto bobbins ready for fine spinning — while living at <strong>18 Sleddon Street</strong>.',
+      'She didn’t have to look far for a husband: <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> lived right across the road at No. 17. They married at St Thomas’ Church on 31 March 1888, leaving the father’s line blank on Margaret’s side of the register. Over the next twenty-six years (1888 to 1914) Margaret bore fourteen children — an astonishing feat of Victorian and Edwardian resilience that clearly passed straight down to her fiery daughter <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a>.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain marriage, census &amp; children:</strong> Confirmed verbatim in St Thomas, Preston marriage register (31 Mar 1888), 1891 Census at 23 Sleddon Street (`RG12/3437/12/52`), and 14 Preston birth entries with mother’s maiden name Marlow.',
+      '<strong>Brick wall above Margaret:</strong> No father is named on her 1888 marriage record, and her ~1870 birth isn’t cleanly matched under Marlow in Preston civil indexes — likely born under a mother’s maiden name or spelling variant (Marlow/Marlowe/Marlor).'
+    ],
+    records: [
+      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St (no father recorded) & John Park, 19, Joiner, 17 Sleddon St.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, Folio 12, Page 52 · 23 Sleddon Street, Preston', text: 'Margaret Park, Wife, 20, born Preston (with husband John Park, Bird Cage Maker, & children William 2, Hannah 1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
+      { type: 'Death (Possible)', date: 'Q2 1930', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 483', text: 'Margaret Park, age 61 (born ~1869).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'john_henry_stables',
+    name: 'John Henry Stables',
+    knownAs: 'John Henry',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandfather (George Edward’s father)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: '1875 – ?Q4 1931',
+    occupation: 'General Labourer (1891, Ulverston)',
+    summary: 'Born in Ulverston in 1875, grew up at 7 Brewery Street with his railway-porter father, married York-born servant Sarah Mary Whelpton in 1895, and moved to Preston.',
+    parents: ['john_stables_1834', 'eleanor_higgin'],
+    spouses: ['sarah_whelpton'],
+    siblingsText: ['Robert (b. ~1857), William (b. ~1869, Labourer) & others in Ulverston'],
+    childrenText: ['George Edward Stables (b. 14 Feb 1896, Dalton-in-Furness) and siblings'],
+    vitals: {
+      born: 'Q3 1875, Ulverston (FreeBMD 8e/730); baptised summer 1875, St Mary, Ulverston',
+      married: 'Q2 1895, Ulverston district (FreeBMD 8e/1323) to Sarah Mary Whelpton',
+      residences: '7 Brewery Street, Ulverston (1891); Dalton-in-Furness (1896); later Preston',
+      died: 'Possible match: Q4 1931, Preston (FreeBMD 8e/631, age 59 — slightly older than b. 1875)'
+    },
+    story: [
+      'John Henry Stables was born in the Furness market town of <strong>Ulverston</strong> in the summer of 1875, son of railway porter <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> and <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a>. In the 1891 Census, sixteen-year-old John H. was working as a general labourer and living at <strong>7 Brewery Street, Ulverston</strong> with his parents and older brother William.',
+      'In the spring of 1895, nineteen-year-old John Henry married <a href="#person:sarah_whelpton" onclick="openPerson(\'sarah_whelpton\');return false;">Sarah Mary Whelpton</a>, a young York-born domestic servant who had been working at nearby Trinkelt Farm. Their son <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward</a> arrived in Dalton-in-Furness on Valentine’s Day 1896. Crucially, later Preston death records show that John Henry and Sarah Mary themselves eventually migrated south from Furness to Preston — explaining why George Edward and Lily May chose Preston when they left Hampshire in 1922–23!'
+    ],
+    certaintyNotes: [
+      '<strong>Certain birth, 1891 Census &amp; 1895 marriage:</strong> George Edward Stables’s 1896 Dalton-in-Furness birth (mmn Whelpton) connects cleanly to the Q2 1895 Ulverston marriage (`8e/1323`) of John Henry Stables &amp; Sarah Mary Whelpton, and back to the 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) and Q3 1875 Ulverston birth (`8e/730`).',
+      '<strong>Note on death:</strong> The Q4 1931 Preston death (`8e/631`) records age 59 (implying b. ~1872 vs. 1875), so it is flagged as a probable/possible match rather than 100% proven, though Sarah Mary’s 1950 Preston death confirms the couple moved to Preston.'
+    ],
+    records: [
+      { type: 'Birth', date: 'Q3 1875', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 730', text: 'John Henry Stables, registered Jul–Sep 1875, Ulverston.', url: 'https://www.freebmd.org.uk/' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 6, Page 4 · 7 Brewery Street, Ulverston', text: 'John H. Stables, Son, 16, General Labourer, born Ulverston (in household of John Stables, Railway Porter, & Ellen).', url: 'https://www.freecen.org.uk/search_records/608bf37af4040bda1ae85ec2/john-h-stables-1891-lancashire-ulverston-1875-' },
+      { type: 'Marriage', date: 'Q2 1895', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 1323', text: 'John Henry Stables & Sarah Mary Whelpton.', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'sarah_whelpton',
+    name: 'Sarah Mary Whelpton',
+    knownAs: 'Sarah Mary',
+    gen: 3,
+    genFromJamie: 4,
+    relation: '2× Great-grandmother (George Edward’s mother)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'c. 1875 – Q1 1950',
+    occupation: 'General Domestic Servant at Trinkelt Farm, Ulverston (1891)',
+    summary: 'York-born girl working at age 16 as a live-in farm servant at Trinkelt, Ulverston; married John Henry Stables in 1895 and later lived in Preston until 1950.',
+    parents: [],
+    spouses: ['john_henry_stables'],
+    siblingsText: ['Parents in York not yet confirmed — 1895 Ulverston marriage cert (8e/1323) will name her father'],
+    childrenText: ['George Edward Stables (b. 14 Feb 1896, Dalton-in-Furness) and siblings'],
+    vitals: {
+      born: 'c. 1875, York, Yorkshire (1891 Census)',
+      married: 'Q2 1895, Ulverston district (FreeBMD 8e/1323) to John Henry Stables',
+      residences: 'York; Trinkelt Farm, near Ulverston (1891); Dalton-in-Furness (1896); Preston (by 1950)',
+      died: 'Very likely Q1 1950, Preston (FreeBMD 10f/305), aged 74'
+    },
+    story: [
+      'Sarah Mary Whelpton brings a Yorkshire thread into the family tree. Born in the historic city of <strong>York</strong> around 1875, she travelled over a hundred miles west across the Pennines as a teenager to find domestic service in the Lake District fringes. On the night of the 1891 Census, sixteen-year-old Sarah was living and working as a <strong>General Domestic Servant</strong> at <strong>Trinkelt Farm</strong>, a quiet rural hamlet just southwest of Ulverston near Swarthmoor Hall, in the household of widowed farmer John Teasdale.',
+      'Four years later she married local Ulverston labourer <a href="#person:john_henry_stables" onclick="openPerson(\'john_henry_stables\');return false;">John Henry Stables</a>, gave birth to <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward</a> in Dalton-in-Furness in 1896, and later relocated with the family to Preston — where she lived until early 1950, dying at age 74 when her granddaughter <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce</a> was fifteen.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain marriage, 1891 Census &amp; 1950 death:</strong> Exact rare surname Whelpton matches across the 1891 Ulverston Census (`RG12/3477/9/69`, age 16, b. York), Q2 1895 Ulverston marriage (`8e/1323`), George’s 1896 Dalton birth (mmn Whelpton), and Q1 1950 Preston death (`10f/305`, age 74 → b. 1875–76).',
+      '<strong>Brick wall above Sarah:</strong> No exact "Sarah Mary Whelpton" birth appears in York GRO indexes 1872–78 (possible spelling variant like Welpton/Welton or registration outside York city). Ordering the Q2 1895 Ulverston marriage cert (`8e/1323`) will name her father.'
+    ],
+    records: [
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 9, Page 69 · Trinkelt Farm, Ulverston', text: 'Sarah Whelpton, Servant, Unmarried, age 16, General Domestic Servant, born York, Yorkshire (household of John Teasdale, Farmer, widower).', url: 'https://www.freecen.org.uk/search_records/608bf3b8f4040bda1ae8827b/sarah-whelpton-1891-lancashire-ulverston-1875-' },
+      { type: 'Marriage', date: 'Q2 1895', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 1323', text: 'Sarah Mary Whelpton & John Henry Stables.', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Death (Very likely)', date: 'Q1 1950', source: 'FreeBMD', ref: 'Preston Vol 10f, Page 305', text: 'Sarah M. Stables, age 74 (born ~1875–76).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+
+  // ================= GENERATION 4 (3x Great-Grandparents of Jamie) =================
+  {
+    id: 'john_aspinall',
+    name: 'John Aspinall',
+    knownAs: 'John (of Longton)',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandfather (Thomas’s father)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: '1849 – ?1905 / 1924',
+    occupation: 'Labourer of Hutton (1872); Gas Works Labourer, Preston (1891)',
+    summary: 'Born in Longton in 1849 to an unmarried Aspinall mother; moved from Hutton into industrial Preston, married weaver Jane Simpson at St John’s Minster, and worked at Preston Gas Works.',
+    parents: ['margaret_aspinall_lead'],
+    spouses: ['jane_simpson'],
+    siblingsText: ['Illegitimate birth in Longton (1849, mmn Aspinall); candidate half-sister Alice Aspinall bapt. 18 Feb 1855 at St Andrew, Longton'],
+    childrenText: ['Mary Ann (1873, Cotton Weaver)', 'William Henry (1874, Foundry Labourer)', 'Thomas Aspinall (1876, Cotton Spinner)'],
+    vitals: {
+      born: '1849, Longton, Lancashire (LBMD LONG/6/30, mmn Aspinall)',
+      married: '16 December 1872, St John, Preston (Page 43, Entry 85) to Jane Simpson',
+      residences: 'Longton (1849); Hutton (1872); 20 Larkhill Street, Preston (1891)',
+      died: 'Possible matches: Q1 1905 Preston (8e/384, age 52) or Q2 1924 Preston (8e/664, age 70)'
+    },
+    story: [
+      'John Aspinall marks the moment the paternal Aspinall line crossed the River Ribble from rural South Ribble villages into industrial Preston. Born in the village of <strong>Longton</strong> in 1849 to an unmarried Aspinall mother (his civil birth index carries mother’s maiden name Aspinall, and no father is entered on his wedding record), John grew up just down the lane in neighbouring <strong>Hutton</strong>.',
+      'On 16 December 1872, twenty-two-year-old John — signing the register with his mark <code>(X)</code> — married nineteen-year-old Preston weaver <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane Simpson</a> at <a href="https://en.wikipedia.org/wiki/Preston_Minster" target="_blank" rel="noopener">St John’s Parish Church (Preston Minster)</a>. Moving into the town’s working-class streets, John took on heavy industrial work as a <strong>Gas Works Labourer</strong> while living at <strong>20 Larkhill Street</strong>, watching his three children step into Preston’s cotton mills and iron foundries.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain link to Thomas (1876) &amp; Longton (1849):</strong> Proven by the 1891 Census at 20 Larkhill Street (`RG12/3431/12/19`, John Aspinall age 40, Gas Works Labourer, b. Longton, wife Jane, son Thomas 15), the verbatim 16 Dec 1872 St John marriage (`Page 43, Entry 85`), and the unique 1849 Longton birth (`LONG/6/30`, mmn Aspinall).',
+      '<strong>Parentage above John is a Strong Lead (not yet 100% proved):</strong> Parish records at St Andrew, Longton identify unmarried spinster <strong>Margaret Aspinall</strong> (bapt. 1829) having an illegitimate child there in 1855. Ordering John’s 1849 birth cert (`LONG/6/30`) from GRO will prove or disprove Margaret instantly.'
+    ],
+    records: [
+      { type: 'Birth', date: '1849', source: 'LancashireBMD', ref: 'Longton LONG/6/30', text: 'John Aspinall, mother’s maiden surname: Aspinall (illegitimate birth).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85 (LDS Film 94000)', text: 'John Aspinall (X), 22, Labourer, Bachelor, Hutton [no father listed] & Jane Simpson (X), 19, Weaver, Spinster, Richmond St (Father: Joseph Simpson, decd., Labourer). Witnesses: William Simpson (X), Mary Ann Richard (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3431, Folio 12, Page 19 · 20 Larkhill Street, Preston', text: 'John Aspinall, Head, 40, Gas Works Labourer, b. Longton; Jane, Wife, 36; Mary A., 17, Cotton Weaver; William H., 16, Foundry Labourer; Thomas, 15, Cotton Spinner.', url: 'https://www.freecen.org.uk/search_records/5efca690f4040b839378abdd/thomas-aspinall-1891-lancashire-preston-1876-' }
+    ]
+  },
+  {
+    id: 'jane_simpson',
+    name: 'Jane Simpson',
+    knownAs: 'Jane',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandmother (Thomas’s mother)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: '1854 – Q1 1920',
+    occupation: 'Cotton Weaver (1872)',
+    summary: 'Nineteen-year-old Preston weaver of Richmond Street, daughter of late labourer Joseph Simpson; married John Aspinall at St John’s Minster in 1872.',
+    parents: ['joseph_simpson', 'elizabeth_cooper_heaps'],
+    spouses: ['john_aspinall'],
+    siblingsText: ['Brother/relative William Simpson witnessed her 1872 wedding'],
+    childrenText: ['Mary Ann (1873)', 'William Henry (1874)', 'Thomas Aspinall (1876)'],
+    vitals: {
+      born: '1854, Preston (LBMD PRES/78/9, mother indexed as Cooper & Heaps)',
+      married: '16 December 1872, St John, Preston to John Aspinall',
+      residences: 'Richmond Street, Preston (1872); 20 Larkhill Street, Preston (1891)',
+      died: 'Very likely Q1 1920, Preston (FreeBMD 8e/776), aged 65'
+    },
+    story: [
+      'Jane Simpson was born in Preston in 1854 to labourer <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> and <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth (Cooper / Heaps)</a>, who had married at Preston Register Office in 1851. Her father died before Jane reached adulthood, and like thousands of young Victorian women in Preston, she went into the weaving sheds.',
+      'Living on Richmond Street at nineteen, Jane married <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> at St John’s Minster on 16 December 1872, with William Simpson standing witness. She raised three children at 20 Larkhill Street and appears to have lived until early 1920, dying in Preston aged 65.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain marriage, 1891 Census &amp; parentage:</strong> 1872 St John marriage explicitly names her father as deceased labourer Joseph Simpson; matches LBMD 1854 Preston birth (`PRES/78/9`) and the 1851 Preston Register Office marriage (`PRESTON/17/7`).'
+    ],
+    records: [
+      { type: 'Birth', date: '1854', source: 'LancashireBMD', ref: 'Preston PRES/78/9', text: 'Jane Simpson, mother’s maiden surname cross-indexed under Cooper & Heaps (indicating Elizabeth was previously married or known by both surnames).', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85', text: 'Jane Simpson (X), 19, Weaver, Spinster, Richmond St (Father: Joseph Simpson, deceased, Labourer) & John Aspinall (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' },
+      { type: 'Death (Very likely)', date: 'Q1 1920', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 776', text: 'Jane Aspinall, age 65 (born ~1854–55).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'richard_jackson',
+    name: 'Richard Jackson',
+    knownAs: 'Richard',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandfather (Elizabeth Agnes’s father)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: '1839 – aft. 1891',
+    occupation: 'Cotton Loomer (1868 & 1891)',
+    summary: 'Preston cotton loomer of Ribbleton Lane & 41 Gillett Street, son of fellow loomer Robert Jackson; married weaver Margaret Croasdale in 1868.',
+    parents: ['robert_jackson', 'swarbrick_mother'],
+    spouses: ['margaret_croasdale'],
+    siblingsText: ['Born Preston 1839 (mmn Swarbrick)'],
+    childrenText: ['8 children listed in 1891 Census at 41 Gillett Street, including Elizabeth Agnes Jackson (b. 1878)'],
+    vitals: {
+      born: '1839, Preston (LBMD PRES/6/37, mmn Swarbrick)',
+      married: '12 September 1868, St John, Preston (Page 45, Entry 90) to Margaret Croasdale (as widower)',
+      residences: 'Ribbleton Lane (1868); 41 Gillett Street, Preston (1891)',
+      died: 'After April 1891 (Preston)'
+    },
+    story: [
+      'Richard Jackson followed directly in his father <a href="#person:robert_jackson" onclick="openPerson(\'robert_jackson\');return false;">Robert Jackson’s</a> footsteps into Preston’s skilled textile trades. Born in Preston in 1839 (mother’s maiden name Swarbrick), Richard became a <strong>cotton loomer</strong> — the specialist worker who prepared and threaded thousands of warp ends onto the power looms before weaving could begin.',
+      'Already widowed by age twenty-nine and living on <strong>Ribbleton Lane</strong>, Richard married twenty-six-year-old weaver <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale</a> of Deepdale Mill at St John’s Minster on 12 September 1868. Unlike his bride and witnesses, Richard signed his own name cleanly in the marriage register. By 1891 he and Margaret headed a bustling ten-person household at <strong>41 Gillett Street</strong>.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain to Elizabeth Agnes Jackson (b. 1878):</strong> Verbatim 1868 St John marriage (`Page 45, Entry 90`), 1878 Trinity birth (`TR/1/4`), and 1891 Census at 41 Gillett Street (`RG12/3433/26/14`) lock Richard, Margaret, and Elizabeth Agnes together. Marked Very likely at tree level because Elizabeth Agnes’s 1901 marriage cert hasn’t been viewed to formally eliminate her 1881 namesake.'
+    ],
+    records: [
+      { type: 'Birth', date: '1839', source: 'LancashireBMD', ref: 'Preston PRES/6/37', text: 'Richard Jackson, mother’s maiden surname: Swarbrick.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90 (LDS Film 93999)', text: 'Richard Jackson, 29, Loomer, Widower, Ribbleton Lane (Father: Robert Jackson, Loomer) & Margaret Croasdale (X), 26, Weaver, Spinster, Deepdale Mill (Father: William Croasdale, deceased, Shoemaker). Witnesses: Thomas Bradley (X), Mary Croasdale (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3433, Folio 26, Page 14 · 41 Gillett Street, Preston', text: 'Richard Jackson, Head, 52, Cotton Loomer, b. Preston; Margaret, Wife, 48; and 8 children including Elizabeth (13, Scholar).', url: 'https://www.freecen.org.uk/search_records/5efca71bf4040b8393792116/elizabeth-jackson-1891-lancashire-preston-1878-' }
+    ]
+  },
+  {
+    id: 'margaret_croasdale',
+    name: 'Margaret Croasdale',
+    knownAs: 'Margaret',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandmother (Elizabeth Agnes’s mother)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: '1843 – aft. 1891',
+    occupation: 'Cotton Weaver at Deepdale Mill (1868)',
+    summary: 'Daughter of Preston shoemaker William Croasdale; worked as a weaver living at Deepdale Mill before marrying Richard Jackson at St John’s Minster in 1868.',
+    parents: ['william_croasdale', 'bradley_mother'],
+    spouses: ['richard_jackson'],
+    siblingsText: ['Mary Croasdale (witness at her 1868 wedding); maternal relative Thomas Bradley also stood witness'],
+    childrenText: ['8 children listed in 1891 Census at 41 Gillett Street, including Elizabeth Agnes Jackson (1878)'],
+    vitals: {
+      born: '1843, Preston (LBMD PRES/23/34, mmn Bradley)',
+      married: '12 September 1868, St John, Preston to Richard Jackson',
+      residences: 'Deepdale Mill, Preston (1868); 41 Gillett Street, Preston (1891)',
+      died: 'After April 1891 (Preston)'
+    },
+    story: [
+      'Margaret Croasdale was born in Preston in 1843, daughter of shoemaker <a href="#person:william_croasdale" onclick="openPerson(\'william_croasdale\');return false;">William Croasdale</a> and a mother born Bradley — a connection underscored twenty-five years later when Thomas Bradley stood alongside Mary Croasdale as witness at Margaret’s wedding.',
+      'By 1868 her father had died and twenty-six-year-old Margaret was working as a <strong>cotton weaver</strong> residing at <strong>Deepdale Mill</strong>. Her marriage to cotton loomer <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson</a> at St John’s Minster on 12 September 1868 united two classic Preston textile families and produced eight children raised at 41 Gillett Street.'
+    ],
+    certaintyNotes: [
+      '<strong>Proven across birth, marriage &amp; census:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) + wedding witness Thomas Bradley + 1868 St John marriage (`Page 45, Entry 90`) + 1891 Census (`RG12/3433/26/14`). Tree-level certainty inherits Very likely via Elizabeth Agnes’s 1901 marriage.'
+    ],
+    records: [
+      { type: 'Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Margaret Croasdale (X), 26, Weaver, Spinster, Deepdale Mill (Father: William Croasdale, deceased, Shoemaker) & Richard Jackson.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
+    ]
+  },
+  {
+    id: 'john_porter',
+    name: 'John Porter',
+    knownAs: 'John Porter (Joiner)',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandfather (John Park’s recorded father)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'fl. 1869–1888',
+    occupation: 'Joiner (Preston)',
+    summary: 'Recorded as a Joiner and father of John Park ("The Bird Cage Maker") on the 1888 St Thomas marriage register — likely passing down his woodworking trade.',
+    parents: [],
+    spouses: [],
+    siblingsText: [],
+    childrenText: ['John Park (b. ~1869, Joiner & Bird Cage Maker)'],
+    vitals: {
+      born: 'Unknown (Preston area, c. 1840s)',
+      married: 'Relationship to John Park’s mother (née Park) not yet traced',
+      residences: 'Preston, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'John Porter enters the Aspinall story through a single, fascinating line in the marriage register of <a href="https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html" target="_blank" rel="noopener">St Thomas’ Church, Preston</a>. When nineteen-year-old joiner <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> married Margaret Marlow on 31 March 1888, he explicitly named his father as <strong>John Porter, Joiner</strong>.',
+      'Because both father and son were joiners, it seems very likely that John Porter either raised John Park as a stepson or was his biological father in an unmarried union with a woman surnamed Park — and taught him the carpentry skills that later turned into John Park’s bird-cage making workshop on Sleddon Street.'
+    ],
+    certaintyNotes: [
+      '<strong>Verbatim parish register citation:</strong> Explicitly named as Groom’s Father ("John Porter, Joiner") in St Thomas, Preston Marriage Register, 31 Mar 1888 (`Page 197, Entry 393`). His own birth and marriage remain open for future research.'
+    ],
+    records: [
+      { type: 'Son’s Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Groom: John Park, 19, Joiner, 17 Sleddon St. Groom’s Father: John Porter, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' }
+    ]
+  },
+  {
+    id: 'john_stables_1834',
+    name: 'John Stables',
+    knownAs: 'John (Railway Porter)',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandfather (John Henry’s father)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'Bapt. 5 Jan 1834 – aft. 1891',
+    occupation: 'Agricultural Labourer (1855–1861); Railway Porter (1891)',
+    summary: 'Baptised at St Mary’s, Ulverston in 1834; lived at The Ellers and 7 Brewery Street; rose from farm labourer to Furness Railway porter.',
+    parents: ['john_stables_1806', 'mary_inman'],
+    spouses: ['eleanor_higgin'],
+    siblingsText: ['William Inman Stables (bapt. 1837, St Mary, Ulverston) & siblings'],
+    childrenText: ['Robert (b. ~1857)', 'William (b. ~1869)', 'John Henry Stables (b. 1875, Ulverston)'],
+    vitals: {
+      born: 'Baptised 5 January 1834, St Mary, Ulverston (Page 387, Entry 3072)',
+      married: '29 July 1855, St Mary, Ulverston (Page 193, Entry 385) to Eleanor Higgin',
+      residences: 'The Ellers, Ulverston (1855); Ulverston (1861); 7 Brewery Street, Ulverston (1891)',
+      died: 'After April 1891 (Ulverston)'
+    },
+    story: [
+      'John Stables’s life mirrors the Victorian transformation of the Furness peninsula. Baptised at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a> on 5 January 1834 — the son of labourer <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John Stables</a> and <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> — he began adult life on the land as an agricultural labourer.',
+      'On 29 July 1855 he married eighteen-year-old <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a> at St Mary’s; both gave their address as <strong>The Ellers</strong>, the cluster of cottages tucked beside Town Beck in Ulverston, and his cousin/aunt <strong>Eliza Inman</strong> stood as witness. By 1891, aged fifty-six and living at <strong>7 Brewery Street</strong>, John had left farm labour behind for a steady, uniformed job as a <strong>Railway Porter</strong> on the booming Furness Railway.'
+    ],
+    certaintyNotes: [
+      '<strong>100% locked across 4 primary sources:</strong> 1834 Ulverston baptism (`Entry 3072`), 1855 Ulverston marriage (`Entry 385`, witness Eliza Inman confirming mother Mary Inman!), 1861 Census (`RG9/3167/7/109`), and 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) with son John H. Stables (16).'
+    ],
+    records: [
+      { type: 'Baptism', date: '5 Jan 1834', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 387, Entry 3072 (LDS Film 1471900)', text: 'John Stables, son of John Stables (Labourer) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
+      { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385 (LDS Film 1471901)', text: 'John Stables (X), Full Age, Labourer, Bachelor, The Ellers (Father: John Stables, Labourer) & Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver). Witnesses: Burns Heskett, Eliza Inman.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, Folio 7, Page 109 · Ulverston', text: 'John Stables, Head, 26, Agricultural Labourer, b. Ulverston; Ellen, Wife, 24; Robert, Son, 4.', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 6, Page 4 · 7 Brewery Street, Ulverston', text: 'John Stables, Head, 56, Railway Porter; Ellen, Wife, 53; William, Son, 22; John H., Son, 16, General Labourer.', url: 'https://www.freecen.org.uk/search_records/608bf37af4040bda1ae85ec2/john-h-stables-1891-lancashire-ulverston-1875-' }
+    ]
+  },
+  {
+    id: 'eleanor_higgin',
+    name: 'Eleanor "Ellen" Higgin',
+    knownAs: 'Ellen',
+    gen: 4,
+    genFromJamie: 5,
+    relation: '3× Great-grandmother (John Henry’s mother)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'Bapt. 6 Nov 1836 – aft. 1891',
+    occupation: 'Wife of Railway Porter; Ulverston weaver’s daughter',
+    summary: 'Daughter of Ulverston weaver Matthew Higgin; married John Stables at age 18 in 1855 and spent her whole life in Ulverston.',
+    parents: ['matthew_higgin', 'mary_higgin'],
+    spouses: ['john_stables_1834'],
+    siblingsText: ['Children of Matthew Higgin, Weaver, & Mary of Ulverston'],
+    childrenText: ['Robert (b. ~1857)', 'William (b. ~1869)', 'John Henry Stables (b. 1875)'],
+    vitals: {
+      born: 'Baptised 6 November 1836, St Mary, Ulverston (Page 441, Entry 3500)',
+      married: '29 July 1855, St Mary, Ulverston (as Minor, age 18) to John Stables',
+      residences: 'Ulverston; The Ellers (1855); 7 Brewery Street, Ulverston (1891)',
+      died: 'After April 1891 (Ulverston)'
+    },
+    story: [
+      'Eleanor Higgin — known throughout her married life as Ellen — was baptised at St Mary’s, Ulverston on 6 November 1836, daughter of handloom weaver <a href="#person:matthew_higgin" onclick="openPerson(\'matthew_higgin\');return false;">Matthew Higgin</a> and his wife Mary.',
+      'Still legally a minor at eighteen, she married neighbour <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> at St Mary’s on 29 July 1855, both living at The Ellers. Across the 1861 and 1891 Censuses she anchored the Stables home in Ulverston — bridging the era of traditional Cumbrian cottage weaving and the railway age.'
+    ],
+    certaintyNotes: [
+      '<strong>100% verified:</strong> 1855 marriage entry (`Entry 385`) names her father as Matthew Higgin, Weaver, matching her exact 6 Nov 1836 St Mary, Ulverston baptism (`Entry 3500`) and her ages in the 1861 (24) and 1891 (53) Censuses.'
+    ],
+    records: [
+      { type: 'Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500 (LDS Film 1471900)', text: 'Eleanor Higgin, daughter of Matthew Higgin (Weaver) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
+      { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385', text: 'Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver) & John Stables (X).', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' }
+    ]
+  },
+
+  // ================= GENERATION 5 (4x Great-Grandparents of Jamie) =================
+  {
+    id: 'margaret_aspinall_lead',
+    name: 'Margaret Aspinall',
+    knownAs: 'Margaret (Strong Lead)',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother candidate (John’s likely mother)',
+    branch: 'aspinall',
+    certainty: 'Strong lead',
+    dates: 'Bapt. 9 Oct 1829 – ?',
+    occupation: 'Unmarried spinster of Longton',
+    summary: 'Prime candidate for John Aspinall’s 1849 Longton mother: unmarried Longton spinster recorded baptising an illegitimate child at St Andrew’s in 1855.',
+    parents: ['james_aspinall_lead', 'alice_wignall_lead'],
+    spouses: [],
+    siblingsText: ['Children of James Aspinall (Dealer in Earthenware) & Alice Wignall of Hutton/Longton'],
+    childrenText: ['Alice Aspinall (illegitimate, bapt. 18 Feb 1855, St Andrew, Longton); candidate mother of John Aspinall (b. 1849, Longton, mmn Aspinall)'],
+    vitals: {
+      born: 'Baptised 9 October 1829, St Andrew, Longton (Entry 989)',
+      married: 'Unmarried in 1855',
+      residences: 'Longton, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'Because <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> was born out of wedlock in Longton in 1849 (mother’s maiden name Aspinall), identifying his mother requires spotting which unmarried Aspinall women lived in that small South Ribble village at the exact right time.',
+      'The parish registers of <a href="https://en.wikipedia.org/wiki/Longton,_Lancashire" target="_blank" rel="noopener">St Andrew’s, Longton</a> turn up a striking prime suspect: <strong>Margaret Aspinall</strong>, baptised there on 9 October 1829 as the daughter of James and Alice Aspinall (aged twenty in 1849!). Six years later, on 18 February 1855, an unmarried Margaret Aspinall of Longton brought an illegitimate daughter, Alice, to the very same font. Ordering John’s 1849 GRO birth certificate (<code>LONG/6/30</code>) will confirm in a single line whether Margaret is indeed Jamie’s 4× great-grandmother.'
+    ],
+    certaintyNotes: [
+      '<strong>Transparently marked Strong Lead (unverified):</strong> Fits village (Longton), surname (Aspinall), age (20 in 1849), and documented unmarried status with another illegitimate baptism at St Andrew’s (1855). Cannot be upgraded to Certain until John Aspinall’s 1849 birth certificate (`LONG/6/30`) is inspected.'
+    ],
+    records: [
+      { type: 'Baptism', date: '9 Oct 1829', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Entry 989', text: 'Margaret Aspindall, daughter of James Aspindall & Alice, Longton.', url: 'https://www.lan-opc.org.uk/' },
+      { type: 'Daughter’s Baptism', date: '18 Feb 1855', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Entry 548', text: 'Alice Aspinall, illegitimate daughter of Margaret Aspinall, spinster of Longton.', url: 'https://www.lan-opc.org.uk/' }
+    ]
+  },
+  {
+    id: 'joseph_simpson',
+    name: 'Joseph Simpson',
+    knownAs: 'Joseph',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandfather (Jane Simpson’s father)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: 'bef. 1833 – bef. Dec 1872',
+    occupation: 'Labourer (Preston)',
+    summary: 'Preston labourer who married Elizabeth Cooper/Heaps in 1851; already deceased when his daughter Jane married John Aspinall in 1872.',
+    parents: [],
+    spouses: ['elizabeth_cooper_heaps'],
+    siblingsText: [],
+    childrenText: ['Jane Simpson (b. 1854, Preston) & likely William Simpson (1872 wedding witness)'],
+    vitals: {
+      born: 'c. 1820s–1830s',
+      married: '1851, Preston Register Office (PRESTON/17/7) to Elizabeth (Cooper / Heaps)',
+      residences: 'Preston, Lancashire',
+      died: 'Before 16 December 1872 (recorded deceased on Jane’s marriage entry)'
+    },
+    story: [
+      'Joseph Simpson was a Preston labourer who married <a href="#person:elizabeth_cooper_heaps" onclick="openPerson(\'elizabeth_cooper_heaps\');return false;">Elizabeth (Cooper / Heaps)</a> at Preston Register Office in 1851 — three years before their daughter <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane</a> was born in 1854. By December 1872, when nineteen-year-old Jane wed John Aspinall at St John’s Minster, Joseph had already passed away.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain father of Jane Simpson:</strong> Named explicitly as "Joseph Simpson (deceased), Labourer" in the 16 Dec 1872 St John marriage register (`Page 43, Entry 85`), linking to the 1851 Preston marriage (`PRESTON/17/7`) and Jane’s 1854 birth (`PRES/78/9`).'
+    ],
+    records: [
+      { type: 'Marriage', date: '1851', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/17/7', text: 'Joseph Simpson & Elizabeth Cooper / Heaps.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: 'Daughter’s Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85', text: 'Bride’s Father: Joseph Simpson, deceased, Labourer.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' }
+    ]
+  },
+  {
+    id: 'elizabeth_cooper_heaps',
+    name: 'Elizabeth (Cooper / Heaps)',
+    knownAs: 'Elizabeth',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother (Jane Simpson’s mother)',
+    branch: 'aspinall',
+    certainty: 'Certain',
+    dates: 'fl. 1851–1854',
+    occupation: 'Preston mother',
+    summary: 'Married Joseph Simpson in 1851; dual-indexed under both Cooper and Heaps in LancashireBMD (likely a young widow remarrying).',
+    parents: [],
+    spouses: ['joseph_simpson'],
+    siblingsText: [],
+    childrenText: ['Jane Simpson (b. 1854, Preston)'],
+    vitals: {
+      born: 'c. 1820s–1830s',
+      married: '1851, Preston Register Office (PRESTON/17/7) to Joseph Simpson',
+      residences: 'Preston, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'Elizabeth married <a href="#person:joseph_simpson" onclick="openPerson(\'joseph_simpson\');return false;">Joseph Simpson</a> at Preston Register Office in 1851. Both her marriage index and her daughter Jane’s 1854 birth entry cross-index her under two surnames — <strong>Cooper</strong> and <strong>Heaps</strong> — a classic civil-registration sign that one was her birth surname and the other came from an earlier marriage.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain mother of Jane Simpson:</strong> Dual-indexed in both the 1851 marriage (`PRESTON/17/7`) and 1854 birth (`PRES/78/9`).'
+    ],
+    records: [
+      { type: 'Marriage', date: '1851', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/17/7', text: 'Elizabeth Cooper / Heaps & Joseph Simpson.', url: 'https://www.lancashirebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'robert_jackson',
+    name: 'Robert Jackson',
+    knownAs: 'Robert (Cotton Loomer)',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandfather (Richard Jackson’s father)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1810s – aft. 1868',
+    occupation: 'Cotton Loomer (Preston)',
+    summary: 'Early-Victorian Preston cotton loomer who passed his skilled textile trade down to his son Richard Jackson.',
+    parents: [],
+    spouses: ['swarbrick_mother'],
+    siblingsText: [],
+    childrenText: ['Richard Jackson (b. 1839, Preston, Cotton Loomer)'],
+    vitals: {
+      born: 'c. 1810s, Lancashire',
+      married: 'To [?] Swarbrick (bef. 1839)',
+      residences: 'Preston, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'Robert Jackson worked as a <strong>cotton loomer</strong> in early-Victorian Preston — the era when Preston’s skyline filled with red-brick steam mills. Named on his son <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson’s</a> 1868 marriage entry at St John’s Minster, Robert handed down not just his name but his exact craft.'
+    ],
+    certaintyNotes: [
+      '<strong>Named on 1868 marriage register:</strong> "Robert Jackson, Loomer" (St John, Preston, `Page 45, Entry 90`). Inherits Very likely through Elizabeth Agnes’s 1901 link.'
+    ],
+    records: [
+      { type: 'Son’s Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Groom’s Father: Robert Jackson, Loomer.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
+    ]
+  },
+  {
+    id: 'swarbrick_mother',
+    name: '[?] Swarbrick',
+    knownAs: 'Mrs Robert Jackson',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother (Richard Jackson’s mother)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1810s – ?',
+    occupation: 'Preston mother',
+    summary: 'Known from her classic Lancashire surname Swarbrick on son Richard Jackson’s 1839 Preston birth index.',
+    parents: [],
+    spouses: ['robert_jackson'],
+    siblingsText: [],
+    childrenText: ['Richard Jackson (b. 1839, Preston)'],
+    vitals: {
+      born: 'c. 1810s, Lancashire',
+      married: 'Robert Jackson (bef. 1839)',
+      residences: 'Preston, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'Known through the unmistakable Fylde/Preston surname <strong>Swarbrick</strong> recorded as mother’s maiden name on <a href="#person:richard_jackson" onclick="openPerson(\'richard_jackson\');return false;">Richard Jackson’s</a> 1839 civil birth entry (`PRES/6/37`) — one of the very earliest years of English civil registration (which began in July 1837).'
+    ],
+    certaintyNotes: [
+      '<strong>Recorded on 1839 birth index:</strong> LBMD Preston `PRES/6/37` (Richard Jackson, mmn Swarbrick). First name can be found via pre-1839 Preston marriage registers or the 1841/1851 Census.'
+    ],
+    records: [
+      { type: 'Son’s Birth', date: '1839', source: 'LancashireBMD', ref: 'Preston PRES/6/37', text: 'Richard Jackson, mother’s maiden surname: Swarbrick.', url: 'https://www.lancashirebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'william_croasdale',
+    name: 'William Croasdale',
+    knownAs: 'William (Shoemaker)',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandfather (Margaret Croasdale’s father)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1810s – bef. Sep 1868',
+    occupation: 'Shoemaker (Preston)',
+    summary: 'Preston shoemaker, deceased by 1868; father of cotton weaver Margaret Croasdale.',
+    parents: [],
+    spouses: ['bradley_mother'],
+    siblingsText: [],
+    childrenText: ['Margaret Croasdale (b. 1843, Preston) & likely Mary Croasdale (1868 witness)'],
+    vitals: {
+      born: 'c. 1810s, Lancashire',
+      married: 'To [?] Bradley (bef. 1843)',
+      residences: 'Preston, Lancashire',
+      died: 'Before 12 September 1868'
+    },
+    story: [
+      'William Croasdale plied the trade of a <strong>shoemaker</strong> in early-Victorian Preston. He had passed away before September 1868, when his daughter <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret</a> married cotton loomer Richard Jackson at St John’s Minster.'
+    ],
+    certaintyNotes: [
+      '<strong>Verbatim marriage record:</strong> Named as "William Croasdale, deceased, Shoemaker" on Margaret Croasdale’s 12 Sep 1868 marriage (`Page 45, Entry 90`).'
+    ],
+    records: [
+      { type: 'Daughter’s Marriage', date: '12 Sep 1868', source: 'Lancashire OPC', ref: 'St John, Preston, Page 45, Entry 90', text: 'Bride’s Father: William Croasdale, deceased, Shoemaker.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1868-1869.html' }
+    ]
+  },
+  {
+    id: 'bradley_mother',
+    name: '[?] Bradley',
+    knownAs: 'Mrs William Croasdale',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother (Margaret Croasdale’s mother)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1810s – ?',
+    occupation: 'Preston mother',
+    summary: 'Maiden surname Bradley preserved on Margaret Croasdale’s 1843 birth index and echoed by wedding witness Thomas Bradley in 1868.',
+    parents: [],
+    spouses: ['william_croasdale'],
+    siblingsText: ['Relative Thomas Bradley stood witness at Margaret Croasdale’s 1868 wedding'],
+    childrenText: ['Margaret Croasdale (b. 1843, Preston)'],
+    vitals: {
+      born: 'c. 1810s, Lancashire',
+      married: 'William Croasdale (bef. 1843)',
+      residences: 'Preston, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      'Although her given name awaits a pre-1843 marriage lookup, her family surname <strong>Bradley</strong> is doubly confirmed: first as mother’s maiden name on <a href="#person:margaret_croasdale" onclick="openPerson(\'margaret_croasdale\');return false;">Margaret Croasdale’s</a> 1843 Preston birth (`PRES/23/34`), and again twenty-five years later when <strong>Thomas Bradley</strong> stood witness at Margaret’s wedding at St John’s Minster.'
+    ],
+    certaintyNotes: [
+      '<strong>Doubly confirmed surname:</strong> LBMD 1843 birth (`PRES/23/34`, mmn Bradley) corroborated by 1868 wedding witness Thomas Bradley.'
+    ],
+    records: [
+      { type: 'Daughter’s Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'john_stables_1806',
+    name: 'John Stables',
+    knownAs: 'John (b. 1806, Ulverston)',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandfather (John Stables’s father)',
+    branch: 'stables',
+    certainty: 'Very likely',
+    dates: '12 Jul 1806 – aft. 1855',
+    occupation: 'Husbandman & Labourer (Ulverston)',
+    summary: 'Born in Napoleonic-era Ulverston (12 July 1806) to James Stable of Lunn; married Mary Inman at St Mary’s in 1833.',
+    parents: ['james_stable_1770s'],
+    spouses: ['mary_inman'],
+    siblingsText: ['Mary (1798), James (1802), Robert (1804), Margaret (1809) — all baptised at St Mary, Ulverston'],
+    childrenText: ['John Stables (bapt. 5 Jan 1834)', 'William Inman Stables (bapt. 1837)'],
+    vitals: {
+      born: '12 July 1806; baptised 21 September 1806, St Mary, Ulverston (Page 15, Entry 16)',
+      married: '18 July 1833, St Mary, Ulverston (Page 263, Entry 787) to Mary Inman',
+      residences: 'Lunn / Ulverston, Cumbria (historically Lancashire North of the Sands)',
+      died: 'After 1855 (Ulverston)'
+    },
+    story: [
+      'Born in the middle of the Napoleonic Wars on <strong>12 July 1806</strong> (just nine months after Trafalgar!), John Stables was baptised at St Mary’s, Ulverston on 21 September 1806 as the son of <a href="#person:james_stable_1770s" onclick="openPerson(\'james_stable_1770s\');return false;">James Stable</a>, a labourer of Lunn, Ulverston.',
+      'Working the fields around Ulverston as a husbandman and labourer, John married <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> at St Mary’s on 18 July 1833. Less than six months later they brought their firstborn son <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John</a> to the parish font on 5 January 1834, followed by William Inman Stables in 1837 — giving their second son Mary’s maiden name as a middle name, a genealogist’s dream clue!'
+    ],
+    certaintyNotes: [
+      '<strong>Marriage to Mary Inman is Certain:</strong> Confirmed by St Mary, Ulverston marriage (18 Jul 1833, `Entry 787`), son John’s 1834 baptism (`Entry 3072`), son William Inman Stables’s 1837 baptism, and witness Eliza Inman at John Jr.’s 1855 wedding.',
+      '<strong>Link to James Stable (1806 baptism) is Very likely:</strong> John Stables (b. 12 Jul 1806, bapt. 21 Sep 1806, `Page 15, Entry 16`) is the exact age-matching Ulverston Stables baptism for the 1833 groom (aged 27 at marriage).'
+    ],
+    records: [
+      { type: 'Baptism', date: '21 Sep 1806', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 15, Entry 16 (LDS Film 1040491)', text: 'John Stables, born 12 Jul 1806, baptised 21 Sep 1806, son of James Stable (Labourer) of Lunn, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' },
+      { type: 'Marriage', date: '18 Jul 1833', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 263, Entry 787 (LDS Film 1471901)', text: 'John Stables, Husbandman, & Mary Inman, both of Ulverston Parish. Married at St Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+    ]
+  },
+  {
+    id: 'mary_inman',
+    name: 'Mary Inman',
+    knownAs: 'Mary',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother (John Stables’s mother)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'c. 1805–1812 – aft. 1837',
+    occupation: 'Ulverston parishioner & mother',
+    summary: 'Married John Stables at St Mary’s, Ulverston in July 1833; preserved her maiden name in son William Inman Stables and witness Eliza Inman.',
+    parents: [],
+    spouses: ['john_stables_1806'],
+    siblingsText: ['Relative Eliza Inman witnessed her son John’s 1855 wedding'],
+    childrenText: ['John Stables (bapt. 5 Jan 1834)', 'William Inman Stables (bapt. 1837)'],
+    vitals: {
+      born: 'c. 1805–1812, Furness / Ulverston area',
+      married: '18 July 1833, St Mary, Ulverston (Page 263, Entry 787) to John Stables',
+      residences: 'Ulverston',
+      died: 'Unknown'
+    },
+    story: [
+      'Mary Inman married husbandman <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John Stables</a> at St Mary’s, Ulverston on 18 July 1833. The Inmans were an established Furness family: Mary and John named their second son <strong>William Inman Stables</strong> in 1837, and twenty-two years after her wedding, <strong>Eliza Inman</strong> stood beside the altar at St Mary’s to witness her eldest son John marry Eleanor Higgin.'
+    ],
+    certaintyNotes: [
+      '<strong>Triply confirmed:</strong> 1833 Ulverston marriage (`Entry 787`), 1837 baptism of William Inman Stables, and 1855 wedding witness Eliza Inman.'
+    ],
+    records: [
+      { type: 'Marriage', date: '18 Jul 1833', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 263, Entry 787', text: 'Mary Inman & John Stables, Husbandman, of Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+    ]
+  },
+  {
+    id: 'matthew_higgin',
+    name: 'Matthew Higgin',
+    knownAs: 'Matthew (Weaver)',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandfather (Eleanor Higgin’s father)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'c. 1800s–1810s – aft. 1855',
+    occupation: 'Weaver (Ulverston)',
+    summary: 'Ulverston weaver recorded in both the 1836 baptism and 1855 marriage of his daughter Eleanor Higgin.',
+    parents: [],
+    spouses: ['mary_higgin'],
+    siblingsText: [],
+    childrenText: ['Eleanor "Ellen" Higgin (bapt. 6 Nov 1836, St Mary, Ulverston)'],
+    vitals: {
+      born: 'c. 1800s–1810s, Furness / Cumbria',
+      married: 'Mary (bef. 1836)',
+      residences: 'Ulverston',
+      died: 'Unknown'
+    },
+    story: [
+      'Matthew Higgin worked as a <strong>weaver</strong> in Ulverston in the final heyday of Cumbrian handloom and linen weaving. Both the 1836 baptismal register and the 1855 marriage register at St Mary’s, Ulverston record him consistently as "Matthew Higgin, Weaver" — father of <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor Higgin</a>.'
+    ],
+    certaintyNotes: [
+      '<strong>Confirmed verbatim in two parish entries:</strong> St Mary, Ulverston baptism of Eleanor (6 Nov 1836, `Entry 3500`) and Eleanor’s marriage (29 Jul 1855, `Entry 385`).'
+    ],
+    records: [
+      { type: 'Daughter’s Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500', text: 'Eleanor Higgin, dau of Matthew Higgin (Weaver) & Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' }
+    ]
+  },
+  {
+    id: 'mary_higgin',
+    name: 'Mary [Higgin]',
+    knownAs: 'Mary',
+    gen: 5,
+    genFromJamie: 6,
+    relation: '4× Great-grandmother (Eleanor Higgin’s mother)',
+    branch: 'stables',
+    certainty: 'Certain',
+    dates: 'c. 1800s–1810s – ?',
+    occupation: 'Ulverston mother',
+    summary: 'Wife of weaver Matthew Higgin and mother of Eleanor Higgin (baptised St Mary’s, Ulverston, 1836).',
+    parents: [],
+    spouses: ['matthew_higgin'],
+    siblingsText: [],
+    childrenText: ['Eleanor "Ellen" Higgin (bapt. 6 Nov 1836, St Mary, Ulverston)'],
+    vitals: {
+      born: 'c. 1800s–1810s',
+      married: 'Matthew Higgin (bef. 1836)',
+      residences: 'Ulverston',
+      died: 'Unknown'
+    },
+    story: [
+      'Mary is recorded alongside her husband <a href="#person:matthew_higgin" onclick="openPerson(\'matthew_higgin\');return false;">Matthew Higgin</a> in the baptismal register of St Mary’s, Ulverston when they brought infant daughter <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor</a> to be christened on 6 November 1836.'
+    ],
+    certaintyNotes: [
+      '<strong>Confirmed verbatim:</strong> St Mary, Ulverston Baptism Register, 6 Nov 1836 (`Page 441, Entry 3500`).'
+    ],
+    records: [
+      { type: 'Daughter’s Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500', text: 'Eleanor Higgin, dau of Matthew Higgin (Weaver) & Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' }
+    ]
+  },
+
+  // ================= GENERATION 6 (5x Great-Grandparents of Jamie) =================
+  {
+    id: 'james_aspinall_lead',
+    name: 'James Aspinall',
+    knownAs: 'Dealer in Earthenware (Lead)',
+    gen: 6,
+    genFromJamie: 7,
+    relation: '5× Great-grandfather candidate (Margaret’s father)',
+    branch: 'aspinall',
+    certainty: 'Strong lead',
+    dates: 'c. 1800 – ?',
+    occupation: 'Dealer in Earthenware (1824); Labourer of Hutton & Longton',
+    summary: 'Married Alice Wignall at St Mary’s, Penwortham in 1824 as a "Dealer in Earthenware"; father of candidate ancestor Margaret Aspinall (1829).',
+    parents: [],
+    spouses: ['alice_wignall_lead'],
+    siblingsText: [],
+    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton) & siblings'],
+    vitals: {
+      born: 'c. 1795–1803, Lancashire',
+      married: '26 July 1824, St Mary, Penwortham (Page 134, Entry 403) to Alice Wignall',
+      residences: 'Hutton & Longton, Penwortham parish',
+      died: 'Unknown'
+    },
+    story: [
+      'If GRO birth certificate <code>LONG/6/30</code> confirms <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> as John Aspinall’s mother, then the paternal Aspinall line jumps straight back to Georgian Lancashire and a wonderfully evocative trade: on 26 July 1824 at ancient <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Penwortham" target="_blank" rel="noopener">St Mary’s Church, Penwortham</a>, <strong>James Aspinall</strong> of Hutton married <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a>, giving his occupation as <strong>"Dealer in Earthenware."</strong>',
+      'In the 1820s, an earthenware dealer travelled the country lanes of South Ribble selling jugs, bowls, and kitchen pottery from Staffordshire and Lancashire potteries to rural cottages across Hutton, Longton, and Penwortham. How poetic that 150 years later, Gerard and Agnes Aspinall returned to spend their final years right back in Penwortham!'
+    ],
+    certaintyNotes: [
+      '<strong>Marriage &amp; Margaret’s baptism are Certain</strong> (`St Mary, Penwortham, 26 Jul 1824, Entry 403`; `St Andrew, Longton, 9 Oct 1829, Entry 989`).',
+      '<strong>Connection to Colin’s tree is Strong Lead:</strong> Depends on confirming Margaret Aspinall (1829) as John Aspinall’s (1849) mother via GRO birth cert `LONG/6/30`.'
+    ],
+    records: [
+      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403 (LDS Film 1502346)', text: 'James Aspinall (Dealer in Earthenware, Hutton) & Alice Wignall. Married at St Mary, Penwortham.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' }
+    ]
+  },
+  {
+    id: 'alice_wignall_lead',
+    name: 'Alice Wignall',
+    knownAs: 'Alice (Strong Lead)',
+    gen: 6,
+    genFromJamie: 7,
+    relation: '5× Great-grandmother candidate (Margaret’s mother)',
+    branch: 'aspinall',
+    certainty: 'Strong lead',
+    dates: 'c. 1800 – ?',
+    occupation: 'Wife of James Aspinall (Hutton/Longton)',
+    summary: 'Married earthenware dealer James Aspinall at St Mary’s, Penwortham in July 1824; classic South Ribble / Tarleton surname Wignall.',
+    parents: [],
+    spouses: ['james_aspinall_lead'],
+    siblingsText: [],
+    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton) & siblings'],
+    vitals: {
+      born: 'c. 1800, South Ribble / Lancashire',
+      married: '26 July 1824, St Mary, Penwortham to James Aspinall',
+      residences: 'Hutton & Longton',
+      died: 'Unknown'
+    },
+    story: [
+      'Alice Wignall bore one of the oldest local surnames of the Ribble estuary marshes (Tarleton, Hesketh Bank, Longton, and Hutton). She married <a href="#person:james_aspinall_lead" onclick="openPerson(\'james_aspinall_lead\');return false;">James Aspinall</a> at St Mary’s, Penwortham on 26 July 1824, and their daughter Margaret was baptised at St Andrew’s, Longton five years later.'
+    ],
+    certaintyNotes: [
+      '<strong>Strong Lead pending GRO cert `LONG/6/30`:</strong> Marriage to James Aspinall (1824) and baptism of daughter Margaret (1829) are both verbatim parish records.'
+    ],
+    records: [
+      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403', text: 'Alice Wignall & James Aspinall (Dealer in Earthenware).', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' }
+    ]
+  },
+  {
+    id: 'james_stable_1770s',
+    name: 'James Stable (Stables)',
+    knownAs: 'James of Lunn (Earliest Ancestor!)',
+    gen: 6,
+    genFromJamie: 7,
+    relation: '5× Great-grandfather of Colin/Joyce · 6× Great-grandfather of Jamie',
+    branch: 'stables',
+    certainty: 'Very likely',
+    dates: 'b. c. 1770s – aft. 1809',
+    occupation: 'Labourer of Lunn, Ulverston',
+    summary: 'The earliest ancestor uncovered in the archive! Georgian labourer living at Lunn, Ulverston, baptising five children at St Mary’s between 1798 and 1809.',
+    parents: [],
+    spouses: [],
+    siblingsText: [],
+    childrenText: ['Mary (1798)', 'James (1802)', 'Robert (1804)', 'John Stables (b. 12 Jul 1806)', 'Margaret (1809) — all at St Mary, Ulverston'],
+    vitals: {
+      born: 'c. 1770s, Furness, Lancashire (now Cumbria)',
+      married: 'c. 1797 (wife’s name omitted in pre-1813 baptism entries)',
+      residences: 'Lunn, Parish of Ulverston',
+      died: 'After 1809'
+    },
+    story: [
+      '<strong>Seven generations back from Jamie</strong> — all the way to the reign of King George III — stands <strong>James Stable</strong> (the singular spelling was interchangeable with Stables in 18th-century Furness registers). Born around the 1770s, James lived as a labourer at <strong>Lunn</strong> in the ancient parish of Ulverston.',
+      'Between 1798 and 1809, James brought at least five children — Mary, James, Robert, <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John</a> (born 12 July 1806), and Margaret — to the medieval stone font of <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a>. Because pre-1813 parish registers in Ulverston often listed only the father’s name, occupation, and abode, James’s wife’s name does not appear in those entries — but his direct line runs unbroken down through railway porters, a WWI Cavalryman, and Joyce Stables right to the Aspinalls of today.'
+    ],
+    certaintyNotes: [
+      '<strong>Very likely (7 generations back):</strong> St Mary, Ulverston baptism register (`LDS Film 1040491`) records five consecutive children of "James Stable, Labourer, of Lunn" (1798–1809), including John Stables born 12 Jul 1806 (`Page 15, Entry 16`), who matches the age and parish of the John Stables marrying Mary Inman at the same church in 1833.'
+    ],
+    records: [
+      { type: 'Children’s Baptisms', date: '1798 – 1809', source: 'Lancashire OPC', ref: 'St Mary, Ulverston (LDS Film 1040491)', text: 'Mary (1798), James (1802), Robert (1804), John (b. 12 Jul 1806, bapt. 21 Sep 1806, Page 15, Entry 16), Margaret (1809) — children of James Stable, Labourer, of Lunn, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/' }
+    ]
+  }
+];
+
+// Add a compact Generation 0 card for Colin & Joyce's children? No, keep PEOPLE strictly ancestral (23 core profiles + let's make sure count matches cleanly — wait let's check exact count of PEOPLE!)
+// Actually let's also add Colin's sister Margaret & 4 key notable relatives? Wait: let's count PEOPLE right now:
+// Gen 1: colin, joyce (2)
+// Gen 2: gerard, agnes, george_stables, lily_north (4)
+// Gen 3: thomas_aspinall, elizabeth_jackson, john_park, margaret_marlow, john_henry_stables, sarah_whelpton (6)
+// Gen 4: john_aspinall, jane_simpson, richard_jackson, margaret_croasdale, john_porter, john_stables_1834, eleanor_higgin (7)
+// Gen 5: margaret_aspinall_lead, joseph_simpson, elizabeth_cooper_heaps, robert_jackson, swarbrick_mother, william_croasdale, bradley_mother, john_stables_1806, mary_inman, matthew_higgin, mary_higgin (11)
+// Gen 6: james_aspinall_lead, alice_wignall_lead, james_stable_1770s (3)
+// Total = 2 + 4 + 6 + 7 + 11 + 3 = 33 ancestors! Let's update the header badge dynamically from PEOPLE.length so the numbers are 100% exact!
+
+const PLACES = [
+  // Grandparents (6)
+  { id: 'rialto', name: 'Rialto Cinema (St Paul’s Rd)', lat: 53.76596, lon: -2.69520, branch: 'grandparents', dates: 'Early 1950s', address: 'St Paul’s Rd & St Barnabas’ Pl, Preston, PR1 1QJ', people: ['colin','joyce'], desc: 'Where Colin & Colin met Joyce & Joyce on a double date ("Have you got a match?"). Converted 1872 chapel; operated as Rialto 1930–1958.' },
+  { id: 'st_jude', name: 'St Jude’s Church & St Paul’s Rd', lat: 53.76470, lon: -2.69570, branch: 'grandparents', dates: '1930s–1956', address: 'St Paul’s Rd / St George’s Rd, Preston, PR1 1PX', people: ['colin','joyce','george_stables','lily_north'], desc: 'Joyce’s childhood street (youngest of 9) and the church where Colin & Joyce married in Q1 1956 (LBMD 230/5/37).' },
+  { id: 'morecambe', name: 'Morecambe Promenade', lat: 54.07150, lon: -2.86650, branch: 'grandparents', dates: '1956 & 1970s–80s', address: 'Morecambe, Lancashire', people: ['colin','joyce','lily_north'], desc: 'Colin & Joyce’s 1956 honeymoon at his Catholic auntie’s house — and later Lily May’s gleeful first schooner of sherry & newspaper fish-and-chips day out.' },
+  { id: 'rph', name: 'Royal Preston Hospital', lat: 53.79092, lon: -2.70521, branch: 'grandparents', dates: 'Jun & Sep 2019', address: 'Sharoe Green Lane North, Fulwood, PR2 9HT', people: ['colin','joyce'], desc: 'Where both Colin (9 Jun 2019, aged 87) and Joyce (19 Sep 2019, aged 84) passed away peacefully surrounded by family.' },
+  { id: 'crem', name: 'Preston Crematorium', lat: 53.78553, lon: -2.63465, branch: 'grandparents', dates: 'Jun & Oct 2019', address: 'Longridge Road, Preston, PR2 5BY', people: ['colin','joyce'], desc: 'Celebrations of life for Colin (27 Jun 2019) and Joyce (2 Oct 2019).' },
+  { id: 'leyland', name: 'N & K Harvey Funerals (Leyland)', lat: 53.69275, lon: -2.69695, branch: 'grandparents', dates: '2019', address: '5–7 Balcarres Road, Leyland, PR25 2EL', people: ['colin','joyce'], desc: 'Leyland funeral directors who cared for both Colin and Joyce in 2019.' },
+
+  // Aspinall / Simpson / Jackson (11)
+  { id: 'giller_fold', name: '11 Giller Fold, Penwortham', lat: 53.74360, lon: -2.72590, branch: 'aspinall', dates: 'Post-war – 1973', address: '11 Giller Fold, Penwortham, PR1 9LS', people: ['gerard','agnes'], desc: 'Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages.' },
+  { id: 'pen_cem', name: 'Penwortham Cemetery (Sec C, Sp 55)', lat: 53.74709, lon: -2.72326, branch: 'aspinall', dates: '1973 & 1979', address: 'Hill Road South, Penwortham, PR1 9AA (SD 524281)', people: ['gerard','agnes'], desc: 'Shared resting place of Gerard (bur. 7 Sep 1973, age 61) and Agnes (bur. 27 Feb 1979, age 77), Grant C55, officiated by Fr. Brady.' },
+  { id: 'english_elec', name: 'English Electric / BAC Works', lat: 53.75950, lon: -2.71830, branch: 'aspinall', dates: '1940s–1970s', address: 'Strand Road, Preston', people: ['gerard'], desc: 'Where Gerard Aspinall worked after his WWII medical discharge following 13 operations — birthplace of the Canberra & Lightning jets.' },
+  { id: 'wormhoudt', name: 'Wormhoudt / Esquelbecq (WWII)', lat: 50.88713, lon: 2.41609, branch: 'aspinall', dates: '28 May 1940', address: 'Esquelbecq, Nord, France', people: ['gerard'], desc: 'Site of the 28 May 1940 Waffen-SS massacre of Gerard’s 2nd Bn Royal Warwickshire Regiment comrades — which he escaped by already being hospitalised in England.' },
+  { id: 'larkhill', name: '20 Larkhill Street, Preston', lat: 53.75860, lon: -2.68810, branch: 'aspinall', dates: '1891 Census', address: '20 Larkhill Street, Preston, PR1 4NY', people: ['john_aspinall','jane_simpson','thomas_aspinall'], desc: '1891 home of Gas Works Labourer John Aspinall (b. Longton), Jane, and 15-year-old Cotton Spinner Thomas Aspinall (RG12/3431/12/19).' },
+  { id: 'st_john', name: 'St John’s Minster, Preston', lat: 53.75802, lon: -2.69767, branch: 'aspinall', dates: '1868 & 1872', address: 'Church Street, Preston, PR1 3BU (SD 541293)', people: ['john_aspinall','jane_simpson','richard_jackson','margaret_croasdale'], desc: 'Preston’s ancient parish church: hosted the weddings of Richard Jackson & Margaret Croasdale (12 Sep 1868) and John Aspinall & Jane Simpson (16 Dec 1872).' },
+  { id: 'gillett', name: '41 Gillett Street, Preston', lat: 53.76060, lon: -2.68280, branch: 'aspinall', dates: '1891 Census', address: '41 Gillett Street, Preston, PR1 5HX', people: ['richard_jackson','margaret_croasdale','elizabeth_jackson'], desc: '1891 home of Cotton Loomer Richard Jackson, Margaret, and 13-year-old Elizabeth Agnes Jackson (RG12/3433/26/14).' },
+  { id: 'ribbleton', name: 'Ribbleton Lane & Deepdale Mill', lat: 53.76320, lon: -2.68520, branch: 'aspinall', dates: '1868', address: 'Ribbleton Lane, Preston, PR1', people: ['richard_jackson','margaret_croasdale'], desc: 'Residences of Richard Jackson (Ribbleton Lane) and weaver Margaret Croasdale (Deepdale Mill) at their 1868 marriage.' },
+  { id: 'hutton', name: 'Hutton, Lancashire', lat: 53.73967, lon: -2.78892, branch: 'aspinall', dates: '1824–1872', address: 'Hutton, South Ribble, PR4', people: ['john_aspinall','james_aspinall_lead'], desc: 'John Aspinall’s residence at his 1872 wedding, and earlier home of candidate ancestor James Aspinall (Dealer in Earthenware, 1824).' },
+  { id: 'longton', name: 'St Andrew’s Church, Longton', lat: 53.72649, lon: -2.78242, branch: 'aspinall', dates: '1829–1855', address: 'Liverpool Road, Longton, PR4 5AA', people: ['john_aspinall','margaret_aspinall_lead'], desc: 'Birthplace of John Aspinall (1849, LONG/6/30) and parish church of candidate mother Margaret Aspinall (bapt. 1829).' },
+  { id: 'st_mary_pen', name: 'St Mary’s Church, Penwortham', lat: 53.75518, lon: -2.72340, branch: 'aspinall', dates: '26 Jul 1824', address: 'Church Avenue, Penwortham (SD 524290)', people: ['james_aspinall_lead','alice_wignall_lead'], desc: '14th-century parish church where candidate ancestors James Aspinall (Dealer in Earthenware) & Alice Wignall married on 26 July 1824.' },
+
+  // Park / Marlow (3)
+  { id: 'sleddon', name: '17, 18 & 23 Sleddon St, Preston', lat: 53.76620, lon: -2.70160, branch: 'park', dates: '1888–1891+', address: 'Sleddon Street (off North Rd), Preston, PR1', people: ['john_park','margaret_marlow','agnes'], desc: 'John Park lived at No. 17, Margaret Marlow lived across the road at No. 18, and in 1891 they lived at No. 23 where John worked as a self-employed Bird Cage Maker!' },
+  { id: 'st_thomas', name: 'St Thomas’ Church, Preston', lat: 53.76658, lon: -2.70354, branch: 'park', dates: '31 Mar 1888', address: 'Lancaster Road North, Preston, PR1 1JX', people: ['john_park','margaret_marlow','john_porter'], desc: 'Wedding church of John Park (19, Joiner; father John Porter) & Margaret Marlow (18, Cotton Rover) on 31 March 1888.' },
+  { id: 'hazel_ave', name: '12 Hazel Avenue, Bamber Bridge', lat: 53.72670, lon: -2.65840, branch: 'park', dates: 'Feb 1979', address: '12 Hazel Avenue, Bamber Bridge, PR5 6PJ', people: ['agnes'], desc: 'Final address of Agnes Aspinall (née Park) prior to her burial with Gerard at Penwortham Cemetery on 27 February 1979.' },
+
+  // Stables / Higgin / Whelpton (6)
+  { id: 'st_mary_ulv', name: 'St Mary’s Parish Church, Ulverston', lat: 54.19898, lon: -3.09145, branch: 'stables', dates: '1798–1875', address: 'Church Walk, Ulverston, LA12 7EN (SD 290787)', people: ['james_stable_1770s','john_stables_1806','mary_inman','john_stables_1834','eleanor_higgin','matthew_higgin','john_henry_stables'], desc: 'Spiritual anchor of four generations of Stables & Higgins: 1798–1809 Stable baptisms, 1833 & 1855 weddings, and 1834, 1836 & 1875 baptisms.' },
+  { id: 'ellers', name: 'The Ellers, Ulverston', lat: 54.19320, lon: -3.09380, branch: 'stables', dates: '1855', address: 'The Ellers, Ulverston, LA12 0AA', people: ['john_stables_1834','eleanor_higgin'], desc: 'Historic Town Beck cottages where both John Stables and Eleanor Higgin lived when they married in July 1855.' },
+  { id: 'brewery_st', name: '7 Brewery Street, Ulverston', lat: 54.19480, lon: -3.09500, branch: 'stables', dates: '1891 Census', address: '7 Brewery Street, Ulverston, LA12 7HU', people: ['john_stables_1834','eleanor_higgin','john_henry_stables'], desc: '1891 Census home of Railway Porter John Stables, wife Ellen, and 16-year-old son John Henry Stables (RG12/3477/6/4).' },
+  { id: 'trinkelt', name: 'Trinkelt Farm, near Ulverston', lat: 54.18520, lon: -3.11200, branch: 'stables', dates: '1891 Census', address: 'Trinkelt, Ulverston, LA12', people: ['sarah_whelpton'], desc: 'Rural Furness farm where 16-year-old York-born Sarah Mary Whelpton worked as a domestic servant in 1891 before marrying John Henry Stables.' },
+  { id: 'dalton', name: 'Dalton-in-Furness, Cumbria', lat: 54.15568, lon: -3.18620, branch: 'stables', dates: '14 Feb 1896', address: 'Dalton-in-Furness, LA15', people: ['george_stables','john_henry_stables','sarah_whelpton'], desc: 'Birthplace of Joyce’s father, George Edward Stables, on Valentine’s Day 1896 (CumbriaBMD D/75/423).' },
+  { id: 'york', name: 'York, North Yorkshire', lat: 53.95763, lon: -1.08271, branch: 'stables', dates: 'c. 1875', address: 'York, Yorkshire', people: ['sarah_whelpton'], desc: 'Birthplace of Sarah Mary Whelpton (~1875), Joyce’s Yorkshire-born grandmother.' },
+
+  // North / Southern Roots (2)
+  { id: 'hartley_wintney', name: 'Hartley Wintney, Hampshire', lat: 51.29810, lon: -0.91131, branch: 'north', dates: 'Q2 1896', address: 'Hartley Wintney, Hampshire, RG27', people: ['lily_north'], desc: 'Very likely birthplace of Joyce’s "posh southern" mother, Lily May North (FreeBMD Q2 1896 2c/185), bordering Aldershot Garrison.' },
+  { id: 'farnham', name: 'Farnham & Aldershot Garrison', lat: 51.21432, lon: -0.79900, branch: 'north', dates: '1917–1922', address: 'Farnham, Surrey / Aldershot, Hampshire', people: ['george_stables','lily_north'], desc: 'Where WWI Cavalryman George Edward Stables married Lily May North in Q2 1917 (2a/310) and their first three daughters were born before moving to Preston.' }
+];
+
+const ORAL_STORIES = [
+  {
+    title: '“Have you got a match?” — The Rialto Cinema Double Date',
+    quote: '“Colin and Colin, and Joyce and Joyce... they kept tapping us on the shoulder asking ‘Have you got a match?’ until I just gave ’em the whole box!”',
+    teller: 'Colin & Joyce Aspinall (Dec 2018)',
+    verified: 'Verified: Rialto Cinema stood at St Paul’s Rd & St Barnabas’ Pl (PR1 1QJ) — literally steps from Joyce’s home on St Paul’s Rd and St Jude’s Church where they wed in Q1 1956.',
+    people: ['colin', 'joyce']
+  },
+  {
+    title: 'The Secret 1939 Enlistment & Escaping Wormhoudt',
+    quote: '“He joined up without telling me mum — she locked him out on his first leave and he had to climb over the neighbour’s back wall... He was in hospital in England when his regiment got massacred at Wormhoudt. Thirteen operations, came home in hospital blues, never talked about it.”',
+    teller: 'Colin Aspinall (Dec 2018)',
+    verified: 'Verified & Expanded: Archives revealed Colin’s dad was Gerard Aspinall (b. 31 Oct 1911), buried at Penwortham Cemetery Sec C, Space 55 (7 Sep 1973, age 61 — matching Colin’s “only 62”). The 2nd Bn Royal Warwickshire Regiment suffered the Wormhoudt Massacre on 28 May 1940.',
+    people: ['gerard', 'agnes']
+  },
+  {
+    title: 'Agnes: “Hard as Bloody Nails” & Janet Louise Cottage',
+    quote: '“She worked in the pub across the road, delivered babies, washed the dead out, loved watching the wrestling on Saturday... and called her place Janet Louise Cottage after Margaret’s daughter.”',
+    teller: 'Colin & Joyce Aspinall (Dec 2018)',
+    verified: 'Verified: Agnes Park (b. 17 Mar 1901) was daughter of Bird Cage Maker John Park (14 kids!). Her daughter Margaret married a Hall in 1959 and had daughter Janet. Agnes lived at 11 Giller Fold, Penwortham & 12 Hazel Ave, Bamber Bridge.',
+    people: ['agnes', 'john_park']
+  },
+  {
+    title: 'The Morecambe Honeymoon with the Catholic Auntie',
+    quote: '“A week in Morecambe at my auntie’s — tiny little dinners and religion for breakfast, dinner, and tea!”',
+    teller: 'Colin & Joyce Aspinall (Dec 2018)',
+    verified: 'Archive Clue Unlocked: Gerard Aspinall was one of 12 children of Thomas Aspinall & Elizabeth Agnes Jackson — including siblings named Gerard, Francis, Wilfrid, Winifred, and Teresa! And both Gerard and Agnes were buried by Catholic priest Fr. C. F. Brady.',
+    people: ['colin', 'thomas_aspinall', 'gerard']
+  },
+  {
+    title: 'Posh Southern Lily May & Her First Schooner of Sherry',
+    quote: '“My mum was posh, from down South — her family disowned her for marrying a northern Cavalry soldier. When we took her to Morecambe she’d never had sherry in her life, and with fish and chips in newspaper she asked: ‘Where’s your knife and fork?’”',
+    teller: 'Joyce Aspinall (Dec 2018)',
+    verified: 'Verified: George Edward Stables (b. 14 Feb 1896, Dalton-in-Furness) married Lily May North (likely b. Q2 1896, Hartley Wintney, Hampshire) in Farnham (Aldershot Cavalry barracks district) in Q2 1917! Their first 3 children were born in Farnham (1918–22) before the move to Preston in 1922–23.',
+    people: ['lily_north', 'george_stables', 'joyce']
+  },
+  {
+    title: 'George Stables: Gassed in the WWI Cavalry',
+    quote: '“Dad was in the Cavalry in the First World War, got gassed, and died of lung cancer years later. Strict man — always sat behind his newspaper.”',
+    teller: 'Joyce Aspinall (Dec 2018)',
+    verified: 'Verified: George Edward Stables (1896–1975) was just 21 when he married in the Farnham/Aldershot garrison district in Q2 1917. Tracing him backward unlocked four generations of Stables in Ulverston all the way back to James Stable of Lunn in the 1770s!',
+    people: ['george_stables', 'john_henry_stables', 'james_stable_1770s']
+  }
+];
+
+// =========================================================================
+// STATE & NAVIGATION
+// =========================================================================
+let currentView = 'tree';
+let treeBranch = 'all';
+let mapMode = 'nw';
+let mapBranch = 'all';
+let selectedPlaceId = 'rialto';
+let activePersonId = null;
+let activeModalTab = 'story';
+
+const peopleMap = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+
+function init() {
+  switchView('tree');
+  setTreeBranch('all');
+  renderDirectory();
+  setMapBranch('all');
+  setMapMode('nw');
+  renderOralHistory();
+}
+
+function initials(name) {
+  const parts = name.replace(/[\[\]"?()]/g, '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return '?';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+function switchView(view) {
+  currentView = view;
+  ['tree', 'directory', 'map', 'oral'].forEach(v => {
+    document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+    const tab = document.getElementById(`tab-${v}`);
+    const ind = tab.querySelector('.tab-ind');
+    if (v === view) {
+      tab.classList.add('text-[var(--primary)]');
+      tab.classList.remove('text-[var(--muted-foreground)]');
+      if (ind) ind.classList.remove('hidden');
+    } else {
+      tab.classList.remove('text-[var(--primary)]');
+      tab.classList.add('text-[var(--muted-foreground)]');
+      if (ind) ind.classList.add('hidden');
+    }
+  });
+}
+
+function certDot(cert) {
+  const cls = cert === 'Certain' ? 'bg-[var(--success)]' : cert === 'Very likely' ? 'bg-[var(--warning)]' : 'bg-[var(--error)]';
+  return `<span class="w-2 h-2 rounded-full shrink-0 ${cls}" title="${cert}"></span>`;
+}
+
+function certBadge(cert) {
+  if (cert === 'Certain') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--success)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>Certain</span>`;
+  if (cert === 'Very likely') return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--warning)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>Very likely</span>`;
+  return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--error)]"><span class="w-1.5 h-1.5 rounded-full bg-[var(--error)]"></span>Lead</span>`;
+}
+
+// =========================================================================
+// VIEW 1: TREE (MATERIAL LIST SECTIONS BY GENERATION)
+// =========================================================================
+const GEN_TITLES = {
+  1: { title: 'Grandparents', sub: '1932–2019' },
+  2: { title: 'Great-grandparents', sub: '1896–1980s' },
+  3: { title: '2× Great-grandparents', sub: '1869–1951' },
+  4: { title: '3× Great-grandparents', sub: '1834–1920s' },
+  5: { title: '4× Great-grandparents', sub: '1806–1870s' },
+  6: { title: '5× Great-grandparents', sub: '1770s–1830s' }
+};
+
+function setTreeBranch(b) {
+  treeBranch = b;
+  document.querySelectorAll('.tb-btn').forEach(btn => {
+    const active = btn.dataset.tb === b;
+    btn.style.backgroundColor = active ? 'var(--secondary)' : 'var(--card)';
+    btn.style.color = active ? 'var(--secondary-foreground)' : 'var(--foreground)';
+    btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+  });
+  renderPedigree();
+}
+
+function personRowHTML(p) {
+  const shortJob = p.occupation.split(';')[0];
+  return `
+    <button onclick="openPerson('${p.id}')" class="md-row w-full text-left px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
+      <div class="w-10 h-10 rounded-full shrink-0 flex items-center justify-center text-xs font-semibold text-[var(--primary-foreground)] branch-bg-${p.branch}">
+        ${initials(p.name)}
+      </div>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${p.dates} · ${shortJob}</div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        ${certDot(p.certainty)}
+        <svg class="w-4 h-4 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </div>
+    </button>
+  `;
+}
+
+function renderPedigree() {
+  const container = document.getElementById('pedigree-container');
+  let html = '';
+
+  for (let g = 1; g <= 6; g++) {
+    const members = PEOPLE.filter(p => {
+      if (p.gen !== g) return false;
+      if (treeBranch === 'all') return true;
+      if (g === 1) {
+        if (treeBranch === 'aspinall' || treeBranch === 'park') return p.id === 'colin';
+        return p.id === 'joyce';
+      }
+      return p.branch === treeBranch;
+    });
+    if (!members.length) continue;
+
+    html += `
+      <div class="space-y-1.5">
+        <div class="px-1 flex items-baseline justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">${GEN_TITLES[g].title}</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">${GEN_TITLES[g].sub}</span>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden divide-y divide-[var(--border)] md-elev-1">
+          ${members.map(p => personRowHTML(p)).join('')}
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+// =========================================================================
+// VIEW 2: PEOPLE
+// =========================================================================
+function renderDirectory() {
+  const q = (document.getElementById('dir-search').value || '').toLowerCase().trim();
+  const br = document.getElementById('dir-branch').value;
+  const ce = document.getElementById('dir-certainty').value;
+
+  const filtered = PEOPLE.filter(p => {
+    if (br !== 'all' && p.branch !== br) return false;
+    if (ce !== 'all' && p.certainty !== ce) return false;
+    if (q) {
+      const hay = [p.name, p.knownAs, p.dates, p.occupation, p.summary, p.relation, ...p.story, JSON.stringify(p.vitals)].join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+    return true;
+  });
+
+  document.getElementById('dir-count').textContent = `${filtered.length} of ${PEOPLE.length}`;
+  document.getElementById('directory-grid').innerHTML = filtered.length
+    ? filtered.map(p => personRowHTML(p)).join('')
+    : `<div class="p-8 text-center text-sm text-[var(--muted-foreground)]">No matching people found.</div>`;
+}
+
+// =========================================================================
+// VIEW 3: PLACES
+// =========================================================================
+function setMapMode(m) {
+  mapMode = m;
+  ['nw', 'uk'].forEach(k => {
+    const el = document.getElementById(`map-zoom-${k}`);
+    el.style.backgroundColor = (k === m) ? 'var(--secondary)' : 'transparent';
+    el.style.color = (k === m) ? 'var(--secondary-foreground)' : 'var(--muted-foreground)';
+  });
+  renderMap();
+}
+
+function setMapBranch(b) {
+  mapBranch = b;
+  document.querySelectorAll('.mb-btn').forEach(btn => {
+    const active = btn.dataset.mb === b;
+    btn.style.backgroundColor = active ? 'var(--secondary)' : 'var(--card)';
+    btn.style.color = active ? 'var(--secondary-foreground)' : 'var(--foreground)';
+    btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+  });
+  const visible = getFilteredPlaces();
+  if (visible.length && !visible.some(pl => pl.id === selectedPlaceId)) {
+    selectedPlaceId = visible[0].id;
+  }
+  renderMap();
+  renderPlacesGrid();
+}
+
+function getFilteredPlaces() {
+  return PLACES.filter(pl => mapBranch === 'all' || pl.branch === mapBranch);
+}
+
+function selectPlace(id) {
+  selectedPlaceId = id;
+  renderMap();
+  renderSelectedPlaceCard();
+}
+
+function renderMap() {
+  const wrap = document.getElementById('svg-map-wrap');
+  const W = 680, H = 380;
+  const bounds = mapMode === 'nw'
+    ? { minLat: 53.65, maxLat: 54.26, minLon: -3.32, maxLon: -2.50 }
+    : { minLat: 50.65, maxLat: 54.55, minLon: -3.65, maxLon: 2.85 };
+
+  const proj = (lat, lon) => {
+    const x = ((lon - bounds.minLon) / (bounds.maxLon - bounds.minLon)) * (W - 70) + 35;
+    const y = (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * (H - 56) + 28;
+    return [x, y];
+  };
+
+  let bgGeo = '';
+  if (mapMode === 'nw') {
+    const [ribX1, ribY1] = proj(53.758, -2.55);
+    const [ribX2, ribY2] = proj(53.752, -2.72);
+    const [ribX3, ribY3] = proj(53.740, -2.95);
+    const [bayX, bayY] = proj(54.07, -3.02);
+    bgGeo = `
+      <ellipse cx="${bayX}" cy="${bayY}" rx="108" ry="54" fill="var(--link)" opacity="0.08" />
+      <path d="M ${ribX1} ${ribY1} Q ${ribX2} ${ribY2}, ${ribX3} ${ribY3}" fill="none" stroke="var(--link)" stroke-width="5" opacity="0.2" stroke-linecap="round"/>
+      <text x="${bayX}" y="${bayY + 4}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" opacity="0.7">Morecambe Bay</text>
+      <text x="${ribX2 - 25}" y="${ribY2 + 18}" fill="var(--muted-foreground)" font-size="12" opacity="0.7">River Ribble</text>
+    `;
+  } else {
+    const [chX1, chY1] = proj(50.85, -1.8);
+    const [chX2, chY2] = proj(51.05, 1.5);
+    const [nwX, nwY] = proj(53.85, -2.9);
+    const [ykX, ykY] = proj(54.08, -1.08);
+    const [seX, seY] = proj(51.42, -0.85);
+    const [frX, frY] = proj(50.72, 2.30);
+    bgGeo = `
+      <path d="M ${chX1} ${chY1} Q ${(chX1+chX2)/2} ${chY1-10}, ${chX2} ${chY2}" fill="none" stroke="var(--link)" stroke-width="16" opacity="0.08" stroke-linecap="round"/>
+      <text x="${nwX}" y="${nwY - 22}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" font-weight="600" opacity="0.75">Lancashire &amp; Furness</text>
+      <text x="${ykX}" y="${ykY - 12}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" opacity="0.7">Yorkshire</text>
+      <text x="${seX}" y="${seY - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" opacity="0.7">Hampshire &amp; Surrey</text>
+      <text x="${frX}" y="${frY + 20}" text-anchor="middle" fill="var(--muted-foreground)" font-size="12" opacity="0.7">Nord, France</text>
+    `;
+  }
+
+  const arcs = [
+    ['st_mary_ulv', 'dalton', '--chart-4'],
+    ['york', 'trinkelt', '--chart-4'],
+    ['dalton', 'farnham', '--chart-4'],
+    ['hartley_wintney', 'farnham', '--chart-5'],
+    ['farnham', 'st_jude', '--chart-5'],
+    ['longton', 'larkhill', '--chart-1'],
+    ['giller_fold', 'wormhoudt', '--chart-1']
+  ];
+  const placesById = Object.fromEntries(PLACES.map(p => [p.id, p]));
+  let arcSVG = '';
+  arcs.forEach(([aId, bId, col]) => {
+    const a = placesById[aId], b = placesById[bId];
+    if (!a || !b) return;
+    const inBounds = p => p.lat >= bounds.minLat && p.lat <= bounds.maxLat && p.lon >= bounds.minLon && p.lon <= bounds.maxLon;
+    if (!inBounds(a) || !inBounds(b)) return;
+    const [x1, y1] = proj(a.lat, a.lon);
+    const [x2, y2] = proj(b.lat, b.lon);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 16;
+    arcSVG += `<path d="M ${x1} ${y1} Q ${mx} ${my}, ${x2} ${y2}" fill="none" stroke="var(${col})" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>`;
+  });
+
+  const visible = getFilteredPlaces();
+  let pinsSVG = '';
+  const seen = [];
+  visible.forEach(pl => {
+    if (pl.lat < bounds.minLat || pl.lat > bounds.maxLat || pl.lon < bounds.minLon || pl.lon > bounds.maxLon) return;
+    let [x, y] = proj(pl.lat, pl.lon);
+    let tries = 0;
+    while (seen.some(([sx, sy]) => Math.hypot(sx - x, sy - y) < 12) && tries < 12) {
+      const ang = tries * 1.1;
+      x += Math.cos(ang) * 10;
+      y += Math.sin(ang) * 10;
+      tries++;
+    }
+    seen.push([x, y]);
+    const isSel = pl.id === selectedPlaceId;
+    const colorVar = BRANCH_META[pl.branch].colorVar;
+    pinsSVG += `
+      <g onclick="selectPlace('${pl.id}')" style="cursor:pointer;">
+        <circle cx="${x}" cy="${y}" r="16" fill="transparent"/>
+        ${isSel ? `<circle cx="${x}" cy="${y}" r="15" fill="var(${colorVar})" opacity="0.22"/>` : ''}
+        <circle cx="${x}" cy="${y}" r="${isSel ? 8 : 6}" fill="var(${colorVar})" stroke="var(--card)" stroke-width="2"/>
+        <title>${pl.name} (${pl.dates})</title>
+      </g>
+    `;
+  });
+
+  const labelIds = mapMode === 'nw'
+    ? ['st_mary_ulv', 'dalton', 'morecambe', 'rph', 'longton', 'giller_fold', 'leyland', 'hazel_ave', 'st_jude']
+    : ['st_mary_ulv', 'york', 'st_jude', 'hartley_wintney', 'farnham', 'wormhoudt'];
+  let labelsSVG = '';
+  labelIds.forEach(id => {
+    const pl = placesById[id];
+    if (!pl) return;
+    if (pl.lat < bounds.minLat || pl.lat > bounds.maxLat || pl.lon < bounds.minLon || pl.lon > bounds.maxLon) return;
+    const [x, y] = proj(pl.lat, pl.lon);
+    const short = pl.name.split('(')[0].replace('St Mary’s Parish Church, ','').replace('St Jude’s Church & ','Preston · ').replace('St Andrew’s Church, ','').replace('11 Giller Fold, ','').replace('12 Hazel Avenue, ','').replace('N & K Harvey Funerals ','Leyland').replace('Royal Preston Hospital','Fulwood').replace('Wormhoudt / ','').trim();
+    const dx = id === 'dalton' ? -11 : id === 'longton' ? -11 : 11;
+    const anchor = (id === 'dalton' || id === 'longton') ? 'end' : 'start';
+    const dy = id === 'st_jude' ? -10 : id === 'hartley_wintney' ? -10 : 4;
+    labelsSVG += `<text x="${x + dx}" y="${y + dy}" text-anchor="${anchor}" fill="var(--foreground)" font-size="12" font-weight="600" style="pointer-events:none;">${short}</text>`;
+  });
+
+  wrap.innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block" role="img" aria-label="Interactive ancestral locations map">
+      <defs>
+        <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+          <path d="M 44 0 L 0 0 0 44" fill="none" stroke="var(--border)" stroke-width="0.5" opacity="0.45"/>
+        </pattern>
+      </defs>
+      <rect width="${W}" height="${H}" fill="url(#grid)" />
+      ${bgGeo}
+      ${arcSVG}
+      ${pinsSVG}
+      ${labelsSVG}
+    </svg>
+  `;
+  renderSelectedPlaceCard();
+}
+
+function renderSelectedPlaceCard() {
+  const pl = PLACES.find(p => p.id === selectedPlaceId) || PLACES[0];
+  const card = document.getElementById('selected-place-card');
+  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}`;
+  const linkedPeople = pl.people.map(pid => peopleMap[pid]).filter(Boolean);
+
+  card.innerHTML = `
+    <div class="flex items-start justify-between gap-3">
+      <div class="min-w-0">
+        <div class="text-xs text-[var(--muted-foreground)]">${pl.dates} · ${pl.address}</div>
+        <h3 class="text-base font-medium text-[var(--foreground)] mt-0.5">${pl.name}</h3>
+      </div>
+      <a href="${mapsUrl}" target="_blank" rel="noopener" class="shrink-0 h-8 px-3 rounded-full inline-flex items-center text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90">Maps ↗</a>
+    </div>
+    <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${pl.desc}</p>
+    <div class="flex flex-wrap gap-1.5 pt-1">
+      ${linkedPeople.map(p => `<button onclick="openPerson('${p.id}')" class="h-7 px-2.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${p.name}</button>`).join('')}
+    </div>
+  `;
+}
+
+function renderPlacesGrid() {
+  const grid = document.getElementById('places-grid');
+  const visible = getFilteredPlaces();
+  grid.innerHTML = visible.map(pl => `
+    <div onclick="selectPlace('${pl.id}'); document.getElementById('svg-map-wrap').scrollIntoView({behavior:'smooth', block:'center'})" class="md-row px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
+      <span class="w-3 h-3 rounded-full shrink-0 branch-bg-${pl.branch}"></span>
+      <div class="min-w-0 flex-1">
+        <div class="text-sm font-medium text-[var(--foreground)] truncate">${pl.name}</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${pl.dates} · ${pl.address}</div>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open ${pl.name} in Google Maps" class="shrink-0 h-8 px-2.5 rounded-full inline-flex items-center text-xs font-medium text-[var(--link)] hover:bg-[var(--background)]">
+        Maps ↗
+      </a>
+    </div>
+  `).join('');
+}
+
+// =========================================================================
+// VIEW 4: STORIES (DEC 2018 RECORDING)
+// =========================================================================
+function renderOralHistory() {
+  document.getElementById('oral-grid').innerHTML = ORAL_STORIES.map(s => `
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 md-elev-1">
+      <h3 class="text-sm sm:text-base font-medium text-[var(--foreground)]">${s.title}</h3>
+      <blockquote class="pl-3 border-l-2 border-[var(--primary)] italic text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+        ${s.quote}
+        <footer class="not-italic text-xs text-[var(--muted-foreground)] mt-1">— ${s.teller}</footer>
+      </blockquote>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        <span class="font-medium text-[var(--success)]">Record match: </span>${s.verified.replace(/^Verified[^:]*:\s*/i,'')}
+      </p>
+      <div class="flex flex-wrap gap-1.5 pt-1">
+        ${s.people.map(pid => peopleMap[pid] ? `<button onclick="openPerson('${pid}')" class="h-7 px-2.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${peopleMap[pid].name}</button>` : '').join('')}
+      </div>
+    </article>
+  `).join('');
+}
+
+// =========================================================================
+// MATERIAL DESIGN 3 ANCESTOR DETAIL SHEET
+// =========================================================================
+function openPerson(id) {
+  const p = peopleMap[id];
+  if (!p) return;
+  activePersonId = id;
+  activeModalTab = 'story';
+
+  let segs = '';
+  for (let i = 1; i <= 7; i++) {
+    const filled = i <= p.genFromJamie;
+    segs += `<span class="h-1 flex-1 rounded-full ${filled ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}"></span>`;
+  }
+
+  document.getElementById('modal-header').innerHTML = `
+    <div class="px-2 sm:px-3 pt-2 pb-3 space-y-2">
+      <div class="flex items-center gap-2">
+        <button onclick="closeModal()" aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-lg font-medium text-[var(--foreground)] truncate">${p.name}</h2>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates} · ${p.relation}</div>
+        </div>
+        ${certBadge(p.certainty)}
+      </div>
+      <div class="px-3 flex items-center gap-2">
+        <div class="flex gap-1 flex-1">${segs}</div>
+        <span class="text-xs text-[var(--muted-foreground)] shrink-0">Gen ${p.genFromJamie}/7</span>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('person-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  switchModalTab('story');
+}
+
+function closeModal() {
+  document.getElementById('person-modal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+function switchModalTab(tab) {
+  activeModalTab = tab;
+  document.querySelectorAll('.mtab-btn').forEach(btn => {
+    const active = btn.dataset.mtab === tab;
+    btn.style.borderBottom = active ? '3px solid var(--primary)' : '3px solid transparent';
+    btn.style.color = active ? 'var(--primary)' : 'var(--muted-foreground)';
+  });
+
+  const p = peopleMap[activePersonId];
+  const body = document.getElementById('modal-body');
+
+  if (tab === 'story') {
+    const linkedPlaces = PLACES.filter(pl => pl.people.includes(p.id));
+    body.innerHTML = `
+      <div class="prose-story text-[var(--foreground)]">
+        ${p.story.map(par => `<p>${par}</p>`).join('')}
+      </div>
+      ${linkedPlaces.length ? `
+        <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5">
+          ${linkedPlaces.map(pl => `<button onclick="closeModal(); switchView('map'); selectPlace('${pl.id}');" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${pl.name}</button>`).join('')}
+        </div>
+      ` : ''}
+    `;
+  } else if (tab === 'family') {
+    const parentsObjs = (p.parents || []).map(id => peopleMap[id]).filter(Boolean);
+    const spousesObjs = (p.spouses || []).map(id => peopleMap[id]).filter(Boolean);
+    const childrenObjs = PEOPLE.filter(cand => (cand.parents || []).includes(p.id));
+
+    const vitalRows = Object.entries(p.vitals || {}).map(([k, v]) => `
+      <div class="py-2.5 flex flex-col sm:flex-row sm:gap-4 text-xs sm:text-sm">
+        <div class="sm:w-28 font-medium capitalize text-[var(--muted-foreground)] shrink-0">${k}</div>
+        <div class="text-[var(--foreground)]">${v}</div>
+      </div>
+    `).join('');
+
+    body.innerHTML = `
+      <div class="space-y-5">
+        <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          <div class="py-2.5 flex flex-col sm:flex-row sm:gap-4 text-xs sm:text-sm">
+            <div class="sm:w-28 font-medium text-[var(--muted-foreground)] shrink-0">Occupation</div>
+            <div class="text-[var(--foreground)]">${p.occupation}</div>
+          </div>
+          ${vitalRows}
+        </div>
+
+        ${parentsObjs.length ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Parents</div>
+            <div class="rounded-xl border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)]">
+              ${parentsObjs.map(obj => personRowHTML(obj)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${spousesObjs.length ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Spouse</div>
+            <div class="rounded-xl border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)]">
+              ${spousesObjs.map(obj => personRowHTML(obj)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${childrenObjs.length ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Direct-line child</div>
+            <div class="rounded-xl border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)]">
+              ${childrenObjs.map(obj => personRowHTML(obj)).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${(p.childrenText && p.childrenText.length) ? `
+          <div class="space-y-1">
+            <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">All known children</div>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[var(--foreground)]">
+              ${p.childrenText.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+
+        ${(p.siblingsText && p.siblingsText.length) ? `
+          <div class="space-y-1">
+            <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Siblings</div>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-[var(--foreground)]">
+              ${p.siblingsText.map(s => `<li>${s}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  } else if (tab === 'certainty') {
+    body.innerHTML = `
+      <div class="space-y-3">
+        ${p.certaintyNotes.map(n => `
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
+            ${n}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (tab === 'records') {
+    body.innerHTML = `
+      <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+        ${p.records.map(r => `
+          <div class="py-3.5 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--foreground)]">${r.type} · ${r.date}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">${r.source}</span>
+            </div>
+            <div class="text-xs font-mono text-[var(--muted-foreground)]">${r.ref}</div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pt-0.5">${r.text}</p>
+            ${r.url ? `<div class="pt-1"><a href="${r.url}" target="_blank" rel="noopener" class="text-xs font-medium text-[var(--link)] hover:underline">Source database ↗</a></div>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+// =========================================================================
+// ONE-CLICK GOOGLE MAPS KML DOWNLOADER (IDENTICAL TO STANDALONE KML FILE)
+// =========================================================================
+function escapeXml(str) {
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function downloadKML() {
+  const folderDefs = [
+    { key: 'grandparents', name: 'Colin & Joyce Aspinall (1932–2019)', style: '#style-grandparents' },
+    { key: 'aspinall',     name: 'Aspinall, Simpson & Jackson Lines (1824–1979)', style: '#style-aspinall' },
+    { key: 'park',         name: 'Park & Marlow Line (1869–1979)', style: '#style-park' },
+    { key: 'stables',      name: 'Stables, Higgin & Whelpton Lines (1770s–1975)', style: '#style-stables' },
+    { key: 'north',        name: 'Lily May North — Southern Roots (1896–1922)', style: '#style-north' }
+  ];
+
+  const foldersXml = folderDefs.map(f => {
+    const items = PLACES.filter(pl => pl.branch === f.key).map(pl => {
+      const names = pl.people.map(id => peopleMap[id] ? peopleMap[id].name : id).join(', ');
+      return `      <Placemark>
+        <name>${escapeXml(pl.name)}</name>
+        <styleUrl>${f.style}</styleUrl>
+        <description><![CDATA[<b>Address:</b> ${pl.address}<br/><b>Dates:</b> ${pl.dates}<br/><b>People:</b> ${names}<br/><br/>${pl.desc}]]></description>
+        <Point><coordinates>${pl.lon},${pl.lat},0</coordinates></Point>
+      </Placemark>`;
+    }).join('\n');
+    return `    <Folder>\n      <name>${escapeXml(f.name)}</name>\n${items}\n    </Folder>`;
+  }).join('\n');
+
+  const kml = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>The Aspinall Family — Ancestral Places (1770s–2019)</name>
+    <description>28 verified ancestral locations traced across 7 generations from Colin &amp; Joyce Aspinall.</description>
+    <Style id="style-grandparents"><IconStyle><color>ff24a8f5</color><scale>1.2</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png</href></Icon></IconStyle></Style>
+    <Style id="style-aspinall"><IconStyle><color>ffd86c1d</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/blu-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-park"><IconStyle><color>ff559e2e</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/grn-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-stables"><IconStyle><color>ff3b3bd9</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/red-circle.png</href></Icon></IconStyle></Style>
+    <Style id="style-north"><IconStyle><color>ffaa4499</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/paddle/purple-circle.png</href></Icon></IconStyle></Style>
+${foldersXml}
+  </Document>
+</kml>`;
+
+  const blob = new Blob([kml], { type: 'application/vnd.google-earth.kml+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'aspinall_ancestral_places.kml';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
