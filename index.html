@@ -300,18 +300,18 @@ const PEOPLE = [
     certainty: 'Certain',
     dates: 'b. 22 Dec 1986',
     occupation: 'Aspinall & Stables family archive root',
-    summary: 'Born 22 December 1986, son of Joseph Colin Aspinall and Jennie Thomas; brother of William and Heather Aspinall. Recorded the December 2018 interview with Nan and Grandad.',
-    parents: ['colin_jr', 'jennie_thomas'],
+    summary: 'Born 22 December 1986, son of Joseph Colin Aspinall; brother of William and Heather Aspinall. Recorded the December 2018 interview with Nan and Grandad.',
+    parents: ['colin_jr'],
     spouses: [],
     siblingsText: ['William Aspinall', 'Heather Aspinall'],
     childrenText: [],
     vitals: {
       born: '22 December 1986',
-      parents: 'Joseph Colin Aspinall (b. 3 Sep 1960) & Jennie Thomas',
+      parents: 'Joseph Colin Aspinall (b. 3 Sep 1960)',
       siblings: 'William Aspinall & Heather Aspinall'
     },
     story: [
-      'Jamie Aspinall was born on 22 December 1986 to <a href="#person:colin_jr" onclick="openPerson(\'colin_jr\');return false;">Joseph Colin Aspinall</a> and <a href="#person:jennie_thomas" onclick="openPerson(\'jennie_thomas\');return false;">Jennie Thomas</a>, alongside siblings William and Heather Aspinall.',
+      'Jamie Aspinall was born on 22 December 1986 to <a href="#person:colin_jr" onclick="openPerson(\'colin_jr\');return false;">Joseph Colin Aspinall</a>, alongside siblings William and Heather Aspinall.',
       'In December 2018, Jamie sat down and recorded a thirty-minute conversation with his paternal grandparents <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Colin</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce Aspinall</a> — preserving the stories, voices, and family clues that launched this nine-generation archive.'
     ],
     certaintyNotes: [
@@ -322,7 +322,7 @@ const PEOPLE = [
     ]
   },
 
-  // ================= GENERATION 2 (Parents) =================
+  // ================= GENERATION 2 (Father) =================
   {
     id: 'colin_jr',
     name: 'Joseph Colin Aspinall',
@@ -332,57 +332,29 @@ const PEOPLE = [
     branch: 'grandparents',
     certainty: 'Certain',
     dates: 'b. 3 Sep 1960',
-    occupation: 'Son of Colin & Joyce Aspinall',
-    summary: 'Born 3 September 1960, sharing his father’s full name Joseph Colin Aspinall; married Jennie Thomas and father of Jamie, William, and Heather Aspinall.',
+    occupation: 'Eldest son of Colin & Joyce Aspinall',
+    summary: 'Born at home in Preston in the early hours of 3 September 1960; eldest son of Colin & Joyce, Lily May’s "pride and joy," and father of Jamie, William, and Heather.',
     parents: ['colin', 'joyce'],
-    spouses: ['jennie_thomas'],
+    spouses: [],
     siblingsText: ['Christine Aspinall', 'Hazel Aspinall', 'Steven Aspinall', 'Duncan Aspinall'],
     childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall', 'Heather Aspinall'],
     vitals: {
-      born: '3 September 1960',
-      married: 'Jennie Thomas',
-      parents: 'Joseph Colin Aspinall (1932–2019) & Marion Joyce Stables (1934–2019)'
-    },
-    story: [
-      'Born on 3 September 1960, <strong>Joseph Colin Aspinall</strong> was the elder son of <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Joseph Colin Aspinall</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Marion Joyce Stables</a> — carrying his father’s full name alongside his four siblings Christine, Hazel, Steven, and Duncan.',
-      'During his university years in the early 1980s, he visited his southern great-grandmother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May Stables (née North)</a> in Preston. He married <a href="#person:jennie_thomas" onclick="openPerson(\'jennie_thomas\');return false;">Jennie Thomas</a>, and together they raised Jamie, William, and Heather Aspinall.'
-    ],
-    certaintyNotes: [
-      '<strong>Confirmed by family details &amp; 2019 obituaries:</strong> Named in both Colin and Joyce Aspinall’s 2019 obituaries; exact birth date and marriage to Jennie Thomas provided directly by Jamie Aspinall.'
-    ],
-    records: [
-      { type: 'Family Record', date: '3 Sep 1960', source: 'Family Information', ref: 'Direct family details', text: 'Joseph Colin Aspinall, born 3 September 1960; married Jennie Thomas; children Jamie (b. 22 Dec 1986), William, and Heather Aspinall.' },
-      { type: 'Parents’ Obituaries', date: 'Jun & Sep 2019', source: 'Family Notice / Lancashire Post', ref: 'Colin & Joyce Aspinall Obituaries', text: 'Named among the five children of Colin and Joyce Aspinall: Christine, Colin, Hazel, Steven, and Duncan.' }
-    ]
-  },
-  {
-    id: 'jennie_thomas',
-    name: 'Jennie Thomas',
-    knownAs: 'Jennie',
-    gen: 2,
-    relation: 'Mother',
-    branch: 'grandparents',
-    certainty: 'Certain',
-    dates: '',
-    occupation: 'Married Joseph Colin Aspinall',
-    summary: 'Mother of Jamie, William, and Heather Aspinall; married Joseph Colin Aspinall (b. 1960). Maternal Thomas line not yet researched in this archive.',
-    parents: [],
-    spouses: ['colin_jr'],
-    siblingsText: [],
-    childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall', 'Heather Aspinall'],
-    vitals: {
-      married: 'Joseph Colin Aspinall (b. 3 Sep 1960)',
+      born: '3 September 1960, Preston (born at home in the early hours of the morning)',
+      parents: 'Joseph Colin Aspinall (1932–2019) & Marion Joyce Stables (1934–2019)',
       children: 'Jamie Aspinall (b. 22 Dec 1986), William Aspinall & Heather Aspinall'
     },
     story: [
-      '<strong>Jennie Thomas</strong> married <a href="#person:colin_jr" onclick="openPerson(\'colin_jr\');return false;">Joseph Colin Aspinall</a> and is the mother of <a href="#person:jamie" onclick="openPerson(\'jamie\');return false;">Jamie</a>, William, and Heather Aspinall.',
-      'This archive has so far focused on the paternal Aspinall and Stables branches; Jennie’s Thomas ancestry is ready to be explored whenever you’d like to dig into your maternal side.'
+      'Born at home in Preston in the early hours of 3 September 1960, <strong>Joseph Colin Aspinall</strong> was the eldest son of <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Colin</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce Aspinall</a> — sharing his father’s full name alongside his four siblings Christine, Hazel, Steven, and Duncan. As daylight broke that morning, his father walked out to tell both grandmothers: Joyce’s mother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> was already outside scrubbing her doorstep and promised to get changed and come straight round, while his paternal grandmother <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a> waited a full month before sneaking a look when neighbour Dolly was wheeling his pram outside.',
+      'Growing up in Lancashire, he spent weekends with his dad helping tend his grandmother Agnes’s long back garden and vegetable plot in Penwortham after <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard</a> died in 1976.',
+      'During his university years in the late 1970s and early 1980s, whenever he came home to Preston he made a point of going to sit and talk with his southern great-grandmother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> in her care home — where, as Joyce recalled fondly in 2018, he was her <em>"pride and joy"</em> and always left with a treat. He went on to raise <a href="#person:jamie" onclick="openPerson(\'jamie\');return false;">Jamie</a>, William, and Heather Aspinall.'
     ],
     certaintyNotes: [
-      '<strong>Direct family details:</strong> Provided directly by Jamie Aspinall.'
+      '<strong>Confirmed by family details, 2018 interview &amp; 2019 obituaries:</strong> Exact birth date and children confirmed by Jamie Aspinall; early-morning home birth, Penwortham gardening, and university visits to Lily May recalled directly by Colin and Joyce in December 2018.'
     ],
     records: [
-      { type: 'Family Record', date: 'Direct', source: 'Family Information', ref: 'Direct family details', text: 'Jennie Thomas, married Joseph Colin Aspinall (b. 3 Sep 1960); mother of Jamie, William, and Heather Aspinall.' }
+      { type: 'Family Record', date: '3 Sep 1960', source: 'Family Information', ref: 'Direct family details', text: 'Joseph Colin Aspinall, born 3 September 1960; father of Jamie (b. 22 Dec 1986), William, and Heather Aspinall.' },
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad (15:42, 18:33, 28:42)', text: 'Colin & Joyce recall his early-morning home birth in Preston (with Lily May scrubbing her doorstep), helping dig Agnes’s Penwortham garden, and visiting Lily May during university.' },
+      { type: 'Parents’ Obituaries', date: 'Jun & Sep 2019', source: 'Family Notice / Lancashire Post', ref: 'Colin & Joyce Aspinall Obituaries', text: 'Named among the five children of Colin and Joyce Aspinall: Christine, Colin, Hazel, Steven, and Duncan.' }
     ]
   },
 
@@ -404,7 +376,7 @@ const PEOPLE = [
     siblingsText: ['Margaret Aspinall (b. Q2 1936, Preston; m. Hall 1959)'],
     childrenText: [
       'Christine Aspinall',
-      'Joseph Colin Aspinall (b. 3 Sep 1960; m. Jennie Thomas)',
+      'Joseph Colin Aspinall (b. 3 Sep 1960)',
       'Hazel Aspinall',
       'Steven Aspinall',
       'Duncan Aspinall'
@@ -460,7 +432,7 @@ const PEOPLE = [
     ],
     childrenText: [
       'Christine Aspinall',
-      'Joseph Colin Aspinall (b. 3 Sep 1960; m. Jennie Thomas)',
+      'Joseph Colin Aspinall (b. 3 Sep 1960)',
       'Hazel Aspinall',
       'Steven Aspinall',
       'Duncan Aspinall'
@@ -1896,7 +1868,7 @@ function certBadge(cert) {
 const MAX_GEN = 9;
 const GEN_TITLES = {
   1: { title: 'You', short: 'Gen 1 · You', seg: 'You', sub: '1986' },
-  2: { title: 'Parents', short: 'Gen 2 · Parents', seg: 'Parents', sub: '1960' },
+  2: { title: 'Father', short: 'Gen 2 · Father', seg: 'Father', sub: '1960' },
   3: { title: 'Grandparents', short: 'Gen 3 · Grandparents', seg: 'Grand', sub: '1932–2019' },
   4: { title: 'Great-grandparents', short: 'Gen 4 · Great-grandparents', seg: 'Great', sub: '1896–1980s' },
   5: { title: '2× Great-grandparents', short: 'Gen 5 · 2× Great', seg: '2× Great', sub: '1869–1951' },
@@ -1909,7 +1881,6 @@ const GEN_TITLES = {
 const SEG_NAMES = {
   jamie: 'Jamie',
   colin_jr: 'Colin Jr.',
-  jennie_thomas: 'Jennie',
   colin: 'Colin',
   joyce: 'Joyce',
   gerard: 'Gerard',
