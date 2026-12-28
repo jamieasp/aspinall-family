@@ -1502,6 +1502,9 @@ const ORAL_STORIES = [
     quote: '“Colin and Colin, and Joyce and Joyce... they kept tapping us on the shoulder asking ‘Have you got a match?’ until I just gave ’em the whole box!”',
     teller: 'Colin & Joyce Aspinall (Dec 2018)',
     verified: 'Verified: Rialto Cinema stood at St Paul’s Rd & St Barnabas’ Pl (PR1 1QJ) — literally steps from Joyce’s home on St Paul’s Rd and St Jude’s Church where they wed in Q1 1956.',
+    clips: [
+      { id: 'clip-rialto', label: 'The Rialto double date', src: 'audio/01-rialto-match.mp3', duration: '1:07' }
+    ],
     people: ['colin', 'joyce']
   },
   {
@@ -1509,6 +1512,10 @@ const ORAL_STORIES = [
     quote: '“He joined up without telling me mum — she locked him out on his first leave and he had to climb over the neighbour’s back wall... He was in hospital in England when his regiment got massacred at Wormhoudt. Thirteen operations, came home in hospital blues, never talked about it.”',
     teller: 'Colin Aspinall (Dec 2018)',
     verified: 'Verified & Expanded: Archives revealed Colin’s dad was Gerard Aspinall (b. 31 Oct 1911), buried at Penwortham Cemetery Sec C, Space 55 (7 Sep 1973, age 61 — matching Colin’s “only 62”). The 2nd Bn Royal Warwickshire Regiment suffered the Wormhoudt Massacre on 28 May 1940.',
+    clips: [
+      { id: 'clip-enlist', label: 'Volunteering & climbing the back wall', src: 'audio/02a-gerard-enlistment.mp3', duration: '1:11' },
+      { id: 'clip-wormhoudt', label: '13 operations & escaping Wormhoudt', src: 'audio/02b-gerard-wormhoudt.mp3', duration: '0:52' }
+    ],
     people: ['gerard', 'agnes']
   },
   {
@@ -1516,6 +1523,10 @@ const ORAL_STORIES = [
     quote: '“She worked in the pub across the road, delivered babies, washed the dead out, loved watching the wrestling on Saturday... and called her place Janet Louise Cottage after Margaret’s daughter.”',
     teller: 'Colin & Joyce Aspinall (Dec 2018)',
     verified: 'Verified: Agnes Park (b. 17 Mar 1901) was daughter of Bird Cage Maker John Park (14 kids!). Her daughter Margaret married a Hall in 1959 and had daughter Janet. Agnes lived at 11 Giller Fold, Penwortham & 12 Hazel Ave, Bamber Bridge.',
+    clips: [
+      { id: 'clip-wrestling', label: 'Janet Louise Cottage & Saturday wrestling', src: 'audio/03a-agnes-wrestling.mp3', duration: '0:23' },
+      { id: 'clip-windows', label: '“Put your bloody windows through” & “Hard as bloody nails”', src: 'audio/03b-agnes-windows.mp3', duration: '0:35' }
+    ],
     people: ['agnes', 'john_park']
   },
   {
@@ -1523,6 +1534,9 @@ const ORAL_STORIES = [
     quote: '“A week in Morecambe at my auntie’s — tiny little dinners and religion for breakfast, dinner, and tea!”',
     teller: 'Colin & Joyce Aspinall (Dec 2018)',
     verified: 'Archival context: Gerard Aspinall was one of 12 children of Thomas Aspinall & Elizabeth Agnes Jackson — including siblings named Gerard, Francis, Wilfrid, Winifred, and Teresa — and both Gerard and Agnes were buried by Catholic priest Fr. C. F. Brady.',
+    clips: [
+      { id: 'clip-honeymoon', label: 'Morecambe honeymoon & religion all day', src: 'audio/04-morecambe-honeymoon.mp3', duration: '0:50' }
+    ],
     people: ['colin', 'thomas_aspinall', 'gerard']
   },
   {
@@ -1530,6 +1544,10 @@ const ORAL_STORIES = [
     quote: '“My mum was posh, from down South — her family disowned her for marrying a northern Cavalry soldier. When we took her to Morecambe she’d never had sherry in her life, and with fish and chips in newspaper she asked: ‘Where’s your knife and fork?’”',
     teller: 'Joyce Aspinall (Dec 2018)',
     verified: 'Verified: George Edward Stables (b. 14 Feb 1896, Dalton-in-Furness) married Lily May North (likely b. Q2 1896, Hartley Wintney, Hampshire) in Farnham (Aldershot Cavalry barracks district) in Q2 1917. Their first 3 children were born in Farnham (1918–22) before the move to Preston in 1922–23.',
+    clips: [
+      { id: 'clip-sherry', label: 'A schooner of sherry in Morecambe', src: 'audio/05a-lily-sherry.mp3', duration: '0:21' },
+      { id: 'clip-fishchips', label: '“Where’s your knife and fork?” & posh southern mum', src: 'audio/05b-lily-fish-chips.mp3', duration: '0:42' }
+    ],
     people: ['lily_north', 'george_stables', 'joyce']
   },
   {
@@ -1537,28 +1555,78 @@ const ORAL_STORIES = [
     quote: '“Dad was in the Cavalry in the First World War, got gassed, and died of lung cancer years later. Strict man — always sat behind his newspaper.”',
     teller: 'Joyce Aspinall (Dec 2018)',
     verified: 'Verified: George Edward Stables (1896–1975) was 21 when he married in the Farnham/Aldershot garrison district in Q2 1917. Tracing him backward connects four generations of Stables in Ulverston to James Stable of Lunn in the 1770s.',
+    clips: [
+      { id: 'clip-newspaper', label: 'Asking George behind his newspaper', src: 'audio/06a-george-newspaper.mp3', duration: '0:23' },
+      { id: 'clip-gassed', label: 'Gassed during the First World War', src: 'audio/06b-george-gassed.mp3', duration: '0:14' }
+    ],
     people: ['george_stables', 'john_henry_stables', 'james_stable_1770s']
   }
 ];
 
 // =========================================================================
-// STATE & NAVIGATION
+// STATE & NAVIGATION (WITH OS-BACK / HISTORY API SUPPORT)
 // =========================================================================
+const AUDIO_BASE = '';
+const VIEW_HASH = { tree: 'tree', directory: 'people', map: 'places', oral: 'stories' };
+const HASH_VIEW = { tree: 'tree', people: 'directory', places: 'map', stories: 'oral' };
+
 let currentView = 'tree';
 let treeBranch = 'all';
 let mapBranch = 'all';
 let selectedPlaceId = 'rialto';
 let activePersonId = null;
 let activeModalTab = 'story';
+let historyDepth = 0;
 
 const peopleMap = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
 
+function parseLocationHash() {
+  const h = (location.hash || '').replace(/^#/, '');
+  if (h.startsWith('person/')) {
+    const pid = h.slice(7);
+    if (peopleMap[pid]) return { view: currentView || 'tree', personId: pid };
+  }
+  if (HASH_VIEW[h]) return { view: HASH_VIEW[h], personId: null };
+  return { view: 'tree', personId: null };
+}
+
+function pushNavState(view, personId) {
+  const hash = personId ? `#person/${personId}` : `#${VIEW_HASH[view] || 'tree'}`;
+  try {
+    history.pushState({ view, personId: personId || null }, '', hash);
+    historyDepth++;
+  } catch (e) {}
+}
+
+function applyNavState(state) {
+  const view = (state && state.view && VIEW_HASH[state.view]) ? state.view : 'tree';
+  const personId = (state && state.personId && peopleMap[state.personId]) ? state.personId : null;
+  switchView(view, { skipHistory: true });
+  if (personId) {
+    openPerson(personId, { skipHistory: true });
+  } else {
+    hideModal();
+  }
+}
+
+window.addEventListener('popstate', e => {
+  if (historyDepth > 0) historyDepth--;
+  const st = (e.state && e.state.view) ? e.state : parseLocationHash();
+  applyNavState(st);
+});
+
 function init() {
-  switchView('tree');
   setTreeBranch('all');
   renderDirectory();
   setMapBranch('all');
   renderOralHistory();
+
+  const initial = parseLocationHash();
+  const hash = initial.personId ? `#person/${initial.personId}` : `#${VIEW_HASH[initial.view] || 'tree'}`;
+  try {
+    history.replaceState({ view: initial.view, personId: initial.personId }, '', hash);
+  } catch (e) {}
+  applyNavState(initial);
 }
 
 function initials(name) {
@@ -1568,7 +1636,9 @@ function initials(name) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function switchView(view) {
+function switchView(view, opts) {
+  const skipHistory = opts && opts.skipHistory;
+  const changed = view !== currentView || Boolean(activePersonId);
   currentView = view;
   ['tree', 'directory', 'map', 'oral'].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
@@ -1584,6 +1654,11 @@ function switchView(view) {
       if (ind) ind.classList.add('hidden');
     }
   });
+  if (!skipHistory) {
+    if (activePersonId) hideModal();
+    if (changed) pushNavState(view, null);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 function certDot(cert) {
@@ -1761,32 +1836,119 @@ function renderPlacesGrid() {
 }
 
 // =========================================================================
-// VIEW 4: STORIES (DEC 2018 RECORDING)
+// VIEW 4: STORIES (DEC 2018 RECORDING + AUDIO SNIPPETS)
 // =========================================================================
+const PLAY_ICON = '<svg class="w-4 h-4 translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const PAUSE_ICON = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+let currentAudioId = null;
+
+function formatAudioTime(sec) {
+  if (!isFinite(sec) || sec < 0) return '0:00';
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function toggleClip(clipId) {
+  const audio = document.getElementById(`audio-${clipId}`);
+  if (!audio) return;
+  if (currentAudioId && currentAudioId !== clipId) {
+    const prev = document.getElementById(`audio-${currentAudioId}`);
+    if (prev) prev.pause();
+  }
+  if (audio.paused) {
+    currentAudioId = clipId;
+    audio.play().catch(() => {});
+  } else {
+    audio.pause();
+  }
+}
+
+function seekClip(clipId, val) {
+  const audio = document.getElementById(`audio-${clipId}`);
+  if (!audio || !isFinite(audio.duration) || audio.duration <= 0) return;
+  audio.currentTime = (Number(val) / 100) * audio.duration;
+}
+
+function bindAudioEvents() {
+  ORAL_STORIES.forEach(s => (s.clips || []).forEach(c => {
+    const audio = document.getElementById(`audio-${c.id}`);
+    const btn = document.getElementById(`btn-${c.id}`);
+    const range = document.getElementById(`range-${c.id}`);
+    const timeEl = document.getElementById(`time-${c.id}`);
+    if (!audio || !btn || !range || !timeEl) return;
+
+    audio.addEventListener('play', () => {
+      btn.innerHTML = PAUSE_ICON;
+      btn.setAttribute('aria-label', `Pause ${c.label}`);
+    });
+    audio.addEventListener('pause', () => {
+      btn.innerHTML = PLAY_ICON;
+      btn.setAttribute('aria-label', `Play ${c.label}`);
+      if (currentAudioId === c.id) currentAudioId = null;
+    });
+    audio.addEventListener('ended', () => {
+      btn.innerHTML = PLAY_ICON;
+      range.value = 0;
+      timeEl.textContent = `0:00 / ${c.duration}`;
+      if (currentAudioId === c.id) currentAudioId = null;
+    });
+    audio.addEventListener('timeupdate', () => {
+      const dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
+      if (dur > 0) {
+        range.value = Math.round((audio.currentTime / dur) * 100);
+        timeEl.textContent = `${formatAudioTime(audio.currentTime)} / ${formatAudioTime(dur)}`;
+      }
+    });
+  }));
+}
+
 function renderOralHistory() {
   document.getElementById('oral-grid').innerHTML = ORAL_STORIES.map(s => `
-    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 md-elev-1">
+    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 md-elev-1">
       <h3 class="text-sm sm:text-base font-medium text-[var(--foreground)]">${s.title}</h3>
       <blockquote class="pl-3 border-l-2 border-[var(--primary)] italic text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
         ${s.quote}
         <footer class="not-italic text-xs text-[var(--muted-foreground)] mt-1">— ${s.teller}</footer>
       </blockquote>
+      ${(s.clips && s.clips.length) ? `
+        <div class="space-y-2">
+          ${s.clips.map(c => `
+            <div class="flex items-center gap-3 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <button id="btn-${c.id}" onclick="toggleClip('${c.id}')" aria-label="Play ${c.label}" class="w-9 h-9 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 hover:opacity-90 active:opacity-75 cursor-pointer">
+                ${PLAY_ICON}
+              </button>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-2 text-xs">
+                  <span class="font-medium text-[var(--foreground)] truncate">${c.label}</span>
+                  <span id="time-${c.id}" class="text-[var(--muted-foreground)] tabular-nums shrink-0">0:00 / ${c.duration}</span>
+                </div>
+                <input id="range-${c.id}" type="range" min="0" max="100" value="0" oninput="seekClip('${c.id}', this.value)" aria-label="Seek ${c.label}" class="w-full h-1.5 cursor-pointer accent-[var(--primary)] block" />
+              </div>
+              <audio id="audio-${c.id}" preload="none" src="${AUDIO_BASE}${c.src}"></audio>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
       <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-        <span class="font-medium text-[var(--success)]">Record match: </span>${s.verified.replace(/^Verified[^:]*:\s*/i,'')}
+        <span class="font-medium text-[var(--success)]">Record match: </span>${s.verified.replace(/^(Verified[^:]*|Archival context):\s*/i,'')}
       </p>
-      <div class="flex flex-wrap gap-1.5 pt-1">
+      <div class="flex flex-wrap gap-1.5 pt-0.5">
         ${s.people.map(pid => peopleMap[pid] ? `<button onclick="openPerson('${pid}')" class="h-7 px-2.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${peopleMap[pid].name}</button>` : '').join('')}
       </div>
     </article>
   `).join('');
+  bindAudioEvents();
 }
 
 // =========================================================================
 // MATERIAL DESIGN 3 ANCESTOR DETAIL SHEET
 // =========================================================================
-function openPerson(id) {
+function openPerson(id, opts) {
   const p = peopleMap[id];
   if (!p) return;
+  const skipHistory = opts && opts.skipHistory;
+  const prevId = activePersonId;
   activePersonId = id;
   activeModalTab = 'story';
 
@@ -1818,11 +1980,33 @@ function openPerson(id) {
   document.getElementById('person-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   switchModalTab('story');
+
+  if (!skipHistory && id !== prevId) {
+    pushNavState(currentView, id);
+  }
+}
+
+function hideModal() {
+  activePersonId = null;
+  document.getElementById('person-modal').classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
 function closeModal() {
-  document.getElementById('person-modal').classList.add('hidden');
-  document.body.style.overflow = '';
+  if (!activePersonId) return;
+  if (historyDepth > 0 && history.state && history.state.personId) {
+    history.back();
+  } else {
+    hideModal();
+    try {
+      history.replaceState({ view: currentView, personId: null }, '', `#${VIEW_HASH[currentView] || 'tree'}`);
+    } catch (e) {}
+  }
+}
+
+function jumpToPlace(placeId) {
+  switchView('map');
+  selectPlace(placeId);
 }
 
 document.addEventListener('keydown', e => {
@@ -1848,7 +2032,7 @@ function switchModalTab(tab) {
       </div>
       ${linkedPlaces.length ? `
         <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5">
-          ${linkedPlaces.map(pl => `<button onclick="closeModal(); switchView('map'); selectPlace('${pl.id}');" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${pl.name}</button>`).join('')}
+          ${linkedPlaces.map(pl => `<button onclick="jumpToPlace('${pl.id}')" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${pl.name}</button>`).join('')}
         </div>
       ` : ''}
     `;
