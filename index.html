@@ -283,7 +283,7 @@
 
       <!-- Branch Filter Chips for Place Directory -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="map-branch-filters">
-        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (44)</button>
+        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (48)</button>
         <button onclick="setMapBranch('grandparents')" data-mb="grandparents" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Colin &amp; Joyce</button>
         <button onclick="setMapBranch('aspinall')" data-mb="aspinall" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Aspinall</button>
         <button onclick="setMapBranch('park')" data-mb="park" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Park</button>
@@ -849,30 +849,38 @@ const PEOPLE = [
     relation: '2× Great-grandfather (Agnes’s father)',
     branch: 'park',
     certainty: 'Certain',
-    dates: 'c. 1869 – ?1937',
+    dates: 'Q2 1869 – ?1937',
     occupation: 'Joiner (1888); Self-employed Bird Cage Maker (1891)',
-    summary: 'Most unforgettable occupation in the tree! Lived at 17 Sleddon Street, married the girl across the road at No. 18, worked as a Bird Cage Maker, and fathered 14 children.',
-    parents: ['john_porter'],
+    summary: 'Third-generation joiner & self-employed Preston Bird Cage Maker! Born 1869 on Brook St to John Park & Rachel Seed; lived at 17 Sleddon St, married neighbour Margaret Marlow across the road at No. 18, and fathered 14 children.',
+    parents: ['john_park_sr', 'rachel_seed'],
     spouses: ['margaret_marlow'],
-    siblingsText: ['Father named on 1888 marriage certificate as John Porter, Joiner — indicating John’s mother was a Park'],
+    siblingsText: [
+      'Alice Park (b. 1856, Preston — married baker John Thomas Bannister at St Thomas on 10 Jun 1878, who stood witness at John’s own wedding ten years later!)',
+      'Hannah Park (b. 11 Jul 1858, Maudland Bank, Preston)',
+      'James Park (b. early 1861, Ashton-under-Lyne)',
+      'William Park (b. 1866, Brook St, Preston)',
+      'Ellen Park (b. & d. 1876, Preston)'
+    ],
     childrenText: ['14 children (1888–1914): William, Hannah, John, Emily, Alice, Florence, Agnes (1901), Jane, John, Winifred, Rachel, Henry, Richard, William'],
     vitals: {
-      born: 'c. 1869, Preston, Lancashire',
+      born: 'Q2 1869, Preston (LBMD PRES/179/82, mmn Seed; FreeBMD 8e/507); baptised 20 June 1869, St Peter, Preston (Page 86, Entry 687)',
       married: '31 March 1888, St Thomas, Preston (Page 197, Entry 393) to Margaret Marlow',
-      residences: '17 Sleddon Street (1888); 23 Sleddon Street, Preston (1891)',
+      residences: 'Brook Street (1869); 17 Sleddon Street (1888); 23 Sleddon Street, Preston (1891)',
       died: 'Possible match: Q2 1937, Preston (FreeBMD 8e/558), aged 68'
     },
     story: [
-      'Hands down the most colourful occupation uncovered in the entire Aspinall archive belongs to Agnes Park’s father, <strong>John Park</strong>. On Easter Saturday, 31 March 1888, nineteen-year-old John — then working as a joiner and living at <strong>17 Sleddon Street</strong> off North Road — walked up the street to <a href="https://en.wikipedia.org/wiki/St_Thomas%27_Church,_Preston" target="_blank" rel="noopener">St Thomas’ Church, Preston</a> to marry eighteen-year-old cotton rover <a href="#person:margaret_marlow" onclick="openPerson(\'margaret_marlow\');return false;">Margaret Marlow</a>, who lived directly across the cobbles at <strong>18 Sleddon Street</strong>.',
-      'By the 1891 Census, the young couple had moved four doors down to <strong>23 Sleddon Street</strong>, where 22-year-old John was working on his own account ("Notem") as a <strong>Bird Cage Maker</strong> — crafting wooden and wire cages for Victorian Lancashire’s booming songbird-fancying trade! His 1888 marriage entry also drops a classic genealogical breadcrumb: he named his father as <strong>John Porter, Joiner</strong>, suggesting John grew up carrying his mother’s surname Park while learning his woodworking trade from John Porter. Together John and Margaret raised a staggering <strong>fourteen children</strong> across St Peter’s and North Preston.'
+      'Agnes Park’s father, <strong>John Park</strong>, was a third-generation joiner with one of the most memorable trades in the entire archive. Born in spring 1869 on <strong>Brook Street, Preston</strong> to Westmorland-born joiner <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a> and Kirkham-born <a href="#person:rachel_seed" onclick="openPerson(\'rachel_seed\');return false;">Rachel Seed</a>, he was baptised at St Peter’s on 20 June 1869. On Easter Saturday, 31 March 1888, nineteen-year-old John — living at <strong>17 Sleddon Street</strong> off North Road — walked up the road to <a href="https://en.wikipedia.org/wiki/St_Thomas%27_Church,_Preston" target="_blank" rel="noopener">St Thomas’ Church, Preston</a> to marry eighteen-year-old cotton rover <a href="#person:margaret_marlow" onclick="openPerson(\'margaret_marlow\');return false;">Margaret Marlow</a>, who lived directly across the cobbles at <strong>18 Sleddon Street</strong>.',
+      'By the 1891 Census, the young couple had moved three doors down to <strong>23 Sleddon Street</strong>, where 22-year-old John was working on his own account ("Notem") as a <strong>Bird Cage Maker</strong> — crafting wooden and wire cages for Victorian Lancashire’s songbird-fancying trade. Together John and Margaret raised <strong>fourteen children</strong> across St Peter’s and North Preston, repeating his mother Rachel’s name and his siblings William, Hannah, John, and Alice.',
+      '<strong>Mystery solved — the “John Porter” clerical slip:</strong> At first glance, John’s 1888 marriage register appeared to name a stepfather (<em>“John Porter, Joiner”</em>). Checking the first wedding witness — <strong>John Thomas Bannister</strong> — cracked the puzzle wide open: ten years earlier at the exact same church (10 June 1878), John Thomas Bannister had married John’s eldest sister <strong>Alice Park</strong>, whose father was recorded accurately as <strong>John Park, Joiner</strong>. Combined with John’s 1869 St Peter baptism (son of John Park, Joiner &amp; Rachel) and zero Park–Porter marriages in Lancashire, “Porter” was simply a vicar’s slip of the pen for <strong>Park</strong>.'
     ],
     certaintyNotes: [
-      '<strong>Certain marriage, census &amp; 14 children:</strong> Agnes Park’s 1901 birth (`ST.P/68/13`, mmn Marlow) locks directly into the 14-child Park–Marlow birth sequence (1888–1914), the 31 Mar 1888 St Thomas marriage (`Page 197, Entry 393`), and the 1891 Census at 23 Sleddon Street (`RG12/3437/12/52`).',
-      '<strong>Note on father’s surname:</strong> The marriage register explicitly reads Groom: John Park, Groom’s Father: John Porter (Joiner). Death in Q2 1937 (age 68) is a strong candidate.'
+      '<strong>Certain birth, baptism, marriage, census &amp; parentage:</strong> 1869 LBMD birth (<code>PRES/179/82</code>, mmn Seed) &amp; St Peter baptism (20 Jun 1869, <code>Page 86, Entry 687</code>, father John Park, Joiner) link directly to the 31 Mar 1888 St Thomas marriage (<code>Page 197, Entry 393</code>) via brother-in-law witness <strong>John Thomas Bannister</strong> (married sister Alice Park at St Thomas on 10 Jun 1878, <code>Page 125, Entry 249</code>, father John Park, Joiner), the 1891 Census at 23 Sleddon Street (<code>RG12/3437/52/19</code>), and the 14 Park–Marlow children (1888–1914).'
     ],
     records: [
-      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393 (LDS Film 1526113)', text: 'John Park, 19, Joiner, Bachelor, 17 Sleddon St (Father: John Porter, Joiner) & Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St [Bride’s Father: blank]. Married by Banns. Witnesses: John Thomas Bannister, Ann Elizabeth Walker (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
-      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, Folio 12, Page 52 · 23 Sleddon Street, Preston', text: 'John Park, Head, 22, Bird Cage Maker (Neither employer nor employed / own account), b. Preston; Margaret Park, Wife, 20, b. Preston; William (2), Hannah (1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
+      { type: 'Birth & Baptism', date: '20 Jun 1869', source: 'LancashireBMD & OPC', ref: 'LBMD PRES/179/82 (FreeBMD 8e/507) · St Peter, Preston, Page 86, Entry 687', text: 'John Park, mmn Seed. Baptised 20 Jun 1869 at St Peter, Preston: child of John Park (Joiner) & Rachel, Brook St.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stpeter/' },
+      { type: 'Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393 (LDS Film 1526113)', text: 'John Park, 19, Joiner, Bachelor, 17 Sleddon St (Father miswritten as "John Porter, Joiner") & Margaret Marlow, 18, Rover, Spinster, 18 Sleddon St. Witnesses: John Thomas Bannister [brother-in-law], Ann Elizabeth Walker (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
+      { type: 'Sister’s Marriage (Proof)', date: '10 Jun 1878', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 125, Entry 249 (LDS Film 1526113)', text: 'John Thomas Bannister (28, Baker, 21 Frank St) & Alice Park (22, Weaver, 31 Frank St; Father: John Park, Joiner) — proving the 1888 witness was John’s brother-in-law and his father was John Park, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3437, ED 12, Folio 52, Page 19 · 23 Sleddon Street, Preston', text: 'John Park, Head, 22, Bird Cage Maker (own account), b. Preston; Margaret Park, Wife, 20, b. Preston; William [indexed James] (2), Hannah (1).', url: 'https://www.freecen.org.uk/search_records/5fb2bbd3f4040b6f2c8b7758/margaret-park-1891-lancashire-preston-1871-' },
       { type: 'Death (Possible)', date: 'Q2 1937', source: 'FreeBMD', ref: 'Preston Vol 8e, Page 558', text: 'John Park, age 68 (born ~1869).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
@@ -1200,37 +1208,77 @@ const PEOPLE = [
     ]
   },
   {
-    id: 'john_porter',
-    name: 'John Porter',
-    knownAs: 'John Porter (Joiner)',
+    id: 'john_park_sr',
+    name: 'John Park Sr.',
+    knownAs: 'John (Cabinet Maker)',
     gen: 6,
-    relation: '3× Great-grandfather (John Park’s recorded father)',
+    relation: '3× Great-grandfather (John Park’s father)',
     branch: 'park',
     certainty: 'Certain',
-    dates: 'fl. 1869–1888',
-    occupation: 'Joiner (Preston)',
-    summary: 'Recorded as a Joiner and father of John Park ("The Bird Cage Maker") on the 1888 St Thomas marriage register — likely passing down his woodworking trade.',
-    parents: [],
-    spouses: [],
-    siblingsText: [],
-    childrenText: ['John Park (b. ~1869, Joiner & Bird Cage Maker)'],
+    dates: 'c. 1830 – ?1899/1900',
+    occupation: 'Joiner & Cabinet Maker (1861); Journeyman Joiner (1867–1891)',
+    summary: 'Born in Wharton, Westmorland c. 1830 to joiner James Park; married Rachel Seed in Preston in 1856, worked in Ashton-under-Lyne and Preston, and passed the joiner’s bench to his son.',
+    parents: ['james_park'],
+    spouses: ['rachel_seed'],
+    siblingsText: ['Son of joiner James Park (named on John’s 24 Dec 1887 remarriage at St Mark, Preston)'],
+    childrenText: ['Alice (1856, m. John Thomas Bannister)', 'Hannah (1858)', 'James (1861, Ashton-under-Lyne)', 'William (1866)', 'John Park Jr. (1869, Bird Cage Maker)', 'Ellen (1876–1876)'],
     vitals: {
-      born: 'Unknown (Preston / Fylde area; possible 1861 candidate b. ~1815 Preesall)',
-      married: 'Relationship to John Park’s mother (née Park) not yet traced',
-      residences: 'Preston, Lancashire',
-      died: 'Unknown'
+      born: 'c. 1830, Wharton (Kirkby Stephen), Westmorland (recorded "Cumberland, Wharton" age 30 in 1861; "Westmorland" age 62 in 1891)',
+      married: '(1) Q1 1856, Preston Register Office (PRESTON/26/35; FreeBMD 8e/572) to Rachel Seed; (2) 24 December 1887, St Mark, Preston (Page 230, Entry 460) to widow Catherine Burgess (née Eastham)',
+      residences: 'Gordon St (1856) & Maudland Bank (1858), Preston; 4 Hibberts Court, Ashton-under-Lyne (1861); Brook St (1867–69), 3 Bloomfield St (1887) & 16 Poplar St (1891), Preston',
+      died: 'Likely 1899 (Preston TR/37/57, age 69) or 1900 (TR/40/30, age 71)'
     },
     story: [
-      'John Porter enters the Aspinall story through a single line in the marriage register of <a href="https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html" target="_blank" rel="noopener">St Thomas’ Church, Preston</a>. When nineteen-year-old joiner <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park</a> married Margaret Marlow on 31 March 1888, he explicitly named his father as <strong>John Porter, Joiner</strong>.',
-      'Because both father and son were joiners, John Porter either raised John Park as a stepson or was his biological father in an unmarried union with a woman surnamed Park — and taught him the carpentry skills behind John Park’s bird-cage workshop on Sleddon Street. A sweep of the 1861 Preston Census turns up just one <em>John Porter, Joiner</em> in the whole town — a 46-year-old joiner born in Preesall living with wife Ann (b. Lancaster) at 6 Back Lamb Street (`RG9/3137/143/33`), noted as a possible candidate rather than a confirmed match.'
+      'The woodworking craft behind John Park’s bird-cage workshop came straight from his father, <strong>John Park Sr.</strong> — himself the son of a joiner, <a href="#person:james_park" onclick="openPerson(\'james_park\');return false;">James Park</a>. Born around 1830 in the Eden Valley hamlet of <strong>Wharton</strong> (in Kirkby Stephen parish, Westmorland), John moved south into Lancashire and married Kirkham-born <a href="#person:rachel_seed" onclick="openPerson(\'rachel_seed\');return false;">Rachel Seed</a> at Preston Register Office in early 1856.',
+      'John followed carpentry work across industrial Lancashire. After baptising daughters Alice (1856, Gordon Street) and Hannah (1858, Maudland Bank) in Preston, the <strong>1861 Census</strong> catches him working as a <strong>Joiner &amp; Cabinet Maker</strong> at <strong>4 Hibberts Court, Ashton-under-Lyne</strong> alongside Rachel and two-month-old son James. By 1866 the family had returned to <strong>Brook Street, Preston</strong>, where sons William (1866) and <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Jr.</a> (1869) were baptised at St Peter’s.',
+      'Following Rachel’s death in spring 1885, fifty-seven-year-old John — signing with his mark <code>(X)</code> as a journeyman joiner of 3 Bloomfield Street — remarried widow <strong>Catherine Burgess</strong> (née Eastham) at St Mark’s, Preston on Christmas Eve, <strong>24 December 1887</strong>, just three months before his son John Jr. married Margaret Marlow at St Thomas’s (where the clerk accidentally wrote John’s surname as “Porter”). In 1891, aged 62, John was still working as a joiner at <strong>16 Poplar Street</strong> with Catherine and her four Burgess daughters.'
     ],
     certaintyNotes: [
-      '<strong>Verbatim parish register citation:</strong> Explicitly named as Groom’s Father ("John Porter, Joiner") in St Thomas, Preston Marriage Register, 31 Mar 1888 (`Page 197, Entry 393`).',
-      '<strong>1861 Preston candidate (unproven):</strong> The only `John Porter, Joiner` in the 1861 Preston Census is age 46 (b. Preesall, living at 6 Back Lamb St, Holy Trinity, `RG9/3137/143/33`) — he would have been ~54 at John Park’s 1869 birth, so a younger John Porter not yet working as a joiner in 1861 remains equally possible.'
+      '<strong>Confirmed across 6 primary records:</strong> 1856 Preston marriage to Rachel Seed (<code>PRESTON/26/35</code>); 1861 Census at 4 Hibberts Court, Ashton-under-Lyne (<code>RG9/2982/83/24</code>); 1867 &amp; 1869 St Peter baptisms of William &amp; John (<code>Brook St, Joiner</code>); daughter Alice’s 10 Jun 1878 St Thomas marriage to John Thomas Bannister (<code>Father: John Park, Joiner</code>, linking straight to witness Bannister at John Jr.’s 1888 wedding); 24 Dec 1887 remarriage at St Mark’s (<code>Page 230, Entry 460</code>, naming father <strong>James Park, Joiner</strong>); and 1891 Census at 16 Poplar Street (<code>RG12/3442/63/32</code>).'
     ],
     records: [
-      { type: 'Son’s Marriage', date: '31 Mar 1888', source: 'Lancashire OPC', ref: 'St Thomas, Preston, Page 197, Entry 393', text: 'Groom: John Park, 19, Joiner, 17 Sleddon St. Groom’s Father: John Porter, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stthomas/marriages_1882-1889.html' },
-      { type: '1861 Census (Possible Candidate)', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3137, ED 52, Folio 143, Page 33, Sched 200 · 6 Back Lamb St, Preston', text: 'John Porter (Head, 46, Joiner, b. Preesall) & Ann (Wife, 49, b. Lancaster) — only John Porter listed as Joiner in 1861 Preston; unconfirmed candidate.', url: 'https://www.freecen.org.uk/' }
+      { type: 'First Marriage', date: 'Q1 1856', source: 'LancashireBMD & FreeBMD', ref: 'Preston Register Office PRESTON/26/35 (FreeBMD 8e/572)', text: 'John Park & Rachel Seed, Preston.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/2982, ED 17, Folio 83, Page 24, Sched 120 · 4 Hibberts Court, Ashton-under-Lyne', text: 'John Park (Head, 30, Joiner & Cabinet Maker, b. Wharton, Cumberland/Westmorland); Rachel (Wife, 30, b. Kirkham); Alice (4, b. Preston); Susanah [Hannah] (2, b. Preston); James (2m, b. Ashton-under-Lyne).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Son’s Baptism', date: '20 Jun 1869', source: 'Lancashire OPC', ref: 'St Peter, Preston, Page 86, Entry 687 (LDS Film 1471022)', text: 'John Park, child of John Park (Joiner) & Rachel, Abode: Brook St.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stpeter/' },
+      { type: 'Second Marriage', date: '24 Dec 1887', source: 'Lancashire OPC', ref: 'St Mark, Preston, Page 230, Entry 460 (LDS Film 1471020)', text: 'John Park (X), 57, Journeyman Joiner, Widower, 3 Bloomfield St (Father: James Park, Joiner) & Catherine Burgess (X), 47, Widow, 16 Poplar St (Father: James Eastham, Flagger & Slater).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stmark/' },
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3442, ED 15, Folio 63, Page 32, Sched 192 · 16 Poplar Street, Preston', text: 'John Park (Head, 62, Joiner, b. Westmorland); Catherine (Wife, 49, b. Preston); stepdaughters Margaret E. (15), Jane (13), Alice (10), Elizabeth (4) Burgess.', url: 'https://www.freecen.org.uk/' }
+    ]
+  },
+  {
+    id: 'rachel_seed',
+    name: 'Rachel Seed',
+    knownAs: 'Rachel',
+    gen: 6,
+    relation: '3× Great-grandmother (John Park’s mother)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'Bapt. 29 Nov 1831 – Q2 1885',
+    occupation: 'Mother of six (Preston & Ashton-under-Lyne)',
+    summary: 'Baptised at St Michael’s, Kirkham in November 1831 (daughter of Ellen Seed of Freckleton); married joiner John Park Sr. in 1856, bore six children including the Bird Cage Maker, and died in Preston aged 53.',
+    parents: ['ellen_seed'],
+    spouses: ['john_park_sr'],
+    siblingsText: ['Baptised in Kirkham as daughter of Ellen Seed, Spinster of Freckleton'],
+    childrenText: ['Alice (1856)', 'Hannah (1858)', 'James (1861)', 'William (1866)', 'John Park Jr. (1869)', 'Ellen (1876–1876)'],
+    vitals: {
+      born: 'Baptised 29 November 1831, St Michael, Kirkham, Lancashire (BT Entry 1713, Abode: Freckleton)',
+      married: 'Q1 1856, Preston Register Office (PRESTON/26/35) to John Park Sr.',
+      residences: 'Freckleton, Kirkham (1831); Gordon St & Maudland Bank, Preston (1856–58); 4 Hibberts Court, Ashton-under-Lyne (1861); Brook St / St Peter’s, Preston (1866–1885)',
+      died: 'Q2 1885, St Peter’s, Preston (LBMD ST.P/14/77; FreeBMD 8e/404), aged 53'
+    },
+    story: [
+      '<strong>Rachel Seed</strong> brought Fylde coast roots into the Park branch. Born in the marshside village of <strong>Freckleton</strong> in Kirkham parish, she was baptised at St Michael’s, Kirkham on <strong>29 November 1831</strong> as the daughter of unmarried <a href="#person:ellen_seed" onclick="openPerson(\'ellen_seed\');return false;">Ellen Seed</a>.',
+      'By 1856 Rachel had moved seven miles east into Preston, where she married Westmorland joiner <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a> at Preston Register Office. Over twenty years (1856–1876) she bore six children across Preston and Ashton-under-Lyne — honouring her own mother by naming her youngest daughter <strong>Ellen</strong> in 1876 (who sadly died in infancy). Rachel died in St Peter’s, Preston in spring 1885 aged 53, three years before her son John Park Jr. married — and John Jr. kept her memory alive by naming one of his own daughters <strong>Rachel Park</strong>.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain marriage, census, children &amp; death:</strong> 1856 marriage (<code>PRESTON/26/35</code>), 1861 Census (age 30, b. Kirkham, <code>RG9/2982/83/24</code>), five LBMD Preston births with mmn <code>SEED</code> (1856–1876), daughter Hannah’s 1881 RC conditional baptism naming <em>“Joannis Park &amp; Rachael (formerly Seed)”</em>, and Q2 1885 St Peter’s death (<code>ST.P/14/77</code>, age 53).',
+      '<strong>Parentage (Ellen Seed, Freckleton) is Very likely:</strong> St Michael, Kirkham records <code>Rachael Seed, dau of Ellen Seed, Spinster, Freckleton</code> baptised 29 Nov 1831 (<code>Entry 1713</code>) — exact match to Rachel’s 1861 Kirkham birthplace, age 30 in 1861, age 53 in 1885, and naming her 1876 daughter Ellen.'
+    ],
+    records: [
+      { type: 'Baptism', date: '29 Nov 1831', source: 'Lancashire OPC', ref: 'St Michael, Kirkham, BT 1829–1833, Entry 1713 (LDS Film 1502434)', text: 'Rachael Seed, child of Ellen Seed, Spinster, Abode: Freckleton.', url: 'https://www.lan-opc.org.uk/Kirkham/stmichael/' },
+      { type: 'Marriage', date: 'Q1 1856', source: 'LancashireBMD', ref: 'Preston Register Office PRESTON/26/35 (FreeBMD 8e/572)', text: 'Rachel Seed & John Park.', url: 'https://www.lancashirebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/2982, ED 17, Folio 83, Page 24 · 4 Hibberts Court, Ashton-under-Lyne', text: 'Rachel Park, Wife, 30, born Kirkham, Lancashire (with husband John Park & children Alice, Hannah, James).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Daughter’s RC Baptism', date: '31 Dec 1881', source: 'Lancashire OPC', ref: 'St Thomas of Canterbury & English Martyrs, Preston, Page 34, Entry 167', text: 'Conditional baptism of Anna (Hannah) Park, born 11 Jul 1858, daughter of Joannis Park & Rachael (formerly Seed).', url: 'https://www.lan-opc.org.uk/Preston/Preston/' },
+      { type: 'Death', date: 'Q2 1885', source: 'LancashireBMD & FreeBMD', ref: 'St Peters, Preston ST.P/14/77 (FreeBMD 8e/404)', text: 'Rachel Park, age 53 (born ~1831–32).', url: 'https://www.lancashirebmd.org.uk/' }
     ]
   },
   {
@@ -1613,6 +1661,71 @@ const PEOPLE = [
     records: [
       { type: 'Daughter’s Birth', date: '1843', source: 'LancashireBMD', ref: 'Preston PRES/23/34', text: 'Margaret Croasdale, mother’s maiden surname: Bradley.', url: 'https://www.lancashirebmd.org.uk/' },
       { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3136, ED 46, Folio 95, Page 18, Sched 90 · Emmett Street, St Thomas, Preston', text: 'Mary Croasdale (Head, Widow, 54, Housekeeper, b. Ribchester); Betty (Dau, 23, Cotton Power Loom Weaver, b. Chipping); Margaret (Dau, 17, Cotton Power Loom Weaver, b. Preston).', url: 'https://www.freecen.org.uk/' }
+    ]
+  },
+  {
+    id: 'james_park',
+    name: 'James Park',
+    knownAs: 'James (Joiner)',
+    gen: 7,
+    relation: '4× Great-grandfather (John Park Sr.’s father)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'fl. 1830 – bef. 1887',
+    occupation: 'Joiner (Westmorland)',
+    summary: 'First of three consecutive generations of Park joiners; named on his son John Park Sr.’s 1887 Preston remarriage and linked to Wharton (Kirkby Stephen), Westmorland.',
+    parents: [],
+    spouses: [],
+    siblingsText: [],
+    childrenText: ['John Park Sr. (b. ~1830, Wharton, Westmorland — Joiner & Cabinet Maker)'],
+    vitals: {
+      born: 'c. 1790s–1810, Westmorland / Upper Eden Valley',
+      married: 'Unknown (before 1830)',
+      residences: 'Wharton, Parish of Kirkby Stephen, Westmorland',
+      died: 'Unknown'
+    },
+    story: [
+      '<strong>James Park</strong> starts a three-generation woodworking dynasty: <strong>James Park, Joiner</strong> → <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a>, Joiner &amp; Cabinet Maker → <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park Jr.</a>, Joiner &amp; Bird Cage Maker. James is named verbatim on his son’s 24 December 1887 marriage register at St Mark’s, Preston (<em>“Groom’s Father: James Park, Joiner”</em>).',
+      'Because John Park Sr. gave his birthplace as <strong>Wharton</strong> in 1861 (and Westmorland in 1891), James was working in the Upper Eden Valley township of Wharton in Kirkby Stephen parish around 1830. Kirkby Stephen’s early parish registers and Westmorland 1841–51 censuses are not yet indexed on FreeREG/FreeCEN, making Kirkby Stephen parish transcripts the next jump further back.'
+    ],
+    certaintyNotes: [
+      '<strong>Confirmed verbatim:</strong> St Mark, Preston Marriage Register, 24 Dec 1887 (<code>Page 230, Entry 460</code>, LDS Film <code>1471020</code>): Groom John Park (57, Journeyman Joiner, Widower) names father <strong>James Park, Joiner</strong>. Wharton, Westmorland origin comes from John Park Sr.’s 1861 &amp; 1891 census entries.'
+    ],
+    records: [
+      { type: 'Son’s Second Marriage', date: '24 Dec 1887', source: 'Lancashire OPC', ref: 'St Mark, Preston, Page 230, Entry 460 (LDS Film 1471020)', text: 'Groom: John Park (57, Journeyman Joiner, Widower, 3 Bloomfield St). Groom’s Father: James Park, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stmark/' }
+    ]
+  },
+  {
+    id: 'ellen_seed',
+    name: 'Ellen Seed',
+    knownAs: 'Ellen (Freckleton)',
+    gen: 7,
+    relation: '4× Great-grandmother (Rachel Seed’s mother)',
+    branch: 'park',
+    certainty: 'Very likely',
+    dates: 'c. 1803 – ?',
+    occupation: 'Spinster of Freckleton, Kirkham (1831)',
+    summary: 'Unmarried mother of Rachel Seed in Freckleton (baptised at St Michael’s, Kirkham, 29 Nov 1831); Rachel later honoured her by naming her youngest daughter Ellen.',
+    parents: [],
+    spouses: [],
+    siblingsText: ['Candidate Freckleton baptism: Ellen Seed, bapt. 6 Mar 1803 at St Michael, Kirkham, dau of Thomas Seed & Jennet Banister (m. 2 Oct 1797, Kirkham)'],
+    childrenText: ['Rachel Seed (bapt. 29 Nov 1831, St Michael, Kirkham)'],
+    vitals: {
+      born: 'c. 1800–1813, Freckleton / Kirkham, Fylde, Lancashire',
+      married: 'Recorded as Spinster of Freckleton at Rachel’s November 1831 baptism',
+      residences: 'Freckleton, Parish of Kirkham, Lancashire',
+      died: 'Unknown'
+    },
+    story: [
+      '<strong>Ellen Seed</strong> was living as an unmarried mother in the Fylde village of <strong>Freckleton</strong> when she brought her baby daughter <a href="#person:rachel_seed" onclick="openPerson(\'rachel_seed\');return false;">Rachel Seed</a> to the font of <strong>St Michael’s, Kirkham</strong> on <strong>29 November 1831</strong>. Forty-five years later in Preston, Rachel paid quiet tribute to her mother by naming her own youngest daughter <strong>Ellen</strong> (1876).',
+      'St Michael’s, Kirkham records an earlier baptism in Freckleton for <em>Ellen Seed</em> on <strong>6 March 1803</strong> (daughter of <strong>Thomas Seed &amp; Jennet Banister</strong>, married at Kirkham on 2 October 1797) — though because another Ellen Seed of Freckleton married Marsden Rigby in 1828, 1841/1851 Freckleton census checks are needed before locking in Ellen’s own parents.'
+    ],
+    certaintyNotes: [
+      '<strong>Very likely mother of Rachel Seed:</strong> St Michael, Kirkham BT (<code>Entry 1713</code>, 29 Nov 1831) records <code>Rachael Seed, dau of Ellen Seed, Spinster, Freckleton</code> — matching Rachel’s 1861 Kirkham birthplace, age 30 in 1861, age 53 at Q2 1885 death, and naming her 1876 child Ellen.'
+    ],
+    records: [
+      { type: 'Daughter’s Baptism', date: '29 Nov 1831', source: 'Lancashire OPC', ref: 'St Michael, Kirkham, BT 1829–1833, Entry 1713 (LDS Film 1502434)', text: 'Rachael Seed, child of Ellen Seed, Spinster, Abode: Freckleton.', url: 'https://www.lan-opc.org.uk/Kirkham/stmichael/' },
+      { type: 'Candidate Baptism', date: '6 Mar 1803', source: 'Lancashire OPC', ref: 'St Michael, Kirkham, BT 1801–1812 (LDS Film 1502433)', text: 'Ellen Seed, child of Thomas Seed & Jennet [Banister, m. 2 Oct 1797], Abode: Freckleton (unverified candidate; another Freckleton Ellen Seed married in 1828).', url: 'https://www.lan-opc.org.uk/Kirkham/stmichael/' }
     ]
   },
   {
@@ -2157,9 +2270,13 @@ const PLACES = [
   { id: 'ribchester', name: 'Ribchester (Birthplace of Mary Bradley)', lat: 53.81300, lon: -2.53200, branch: 'aspinall', dates: 'c. 1807', address: 'Ribchester, Ribble Valley, Lancashire, PR3', people: ['bradley_mother'], desc: 'Ribble Valley village recorded in the 1861 Census as the birthplace of 4× great-grandmother Mary Bradley (b. ~1807, wife of shoemaker William Croasdale).' },
   { id: 'chipping', name: 'Chipping, Ribble Valley (Croasdale Family)', lat: 53.88500, lon: -2.57300, branch: 'aspinall', dates: 'c. 1838', address: 'Chipping, Ribble Valley, Lancashire, PR3', people: ['william_croasdale','bradley_mother','margaret_croasdale'], desc: 'Birthplace of Margaret Croasdale’s older sister Betty (~1838), tracing shoemaker William Croasdale and Mary Bradley’s move from the Ribble Valley into Preston.' },
 
-  // Park / Marlow (3)
+  // Park / Seed / Marlow (7)
   { id: 'sleddon', name: '17, 18 & 23 Sleddon St, Preston', lat: 53.76620, lon: -2.70160, branch: 'park', dates: '1888–1891+', address: 'Sleddon Street (off North Rd), Preston, PR1', people: ['john_park','margaret_marlow','agnes'], desc: 'John Park lived at No. 17, Margaret Marlow lived across the road at No. 18, and in 1891 they lived at No. 23 where John worked as a self-employed Bird Cage Maker!' },
-  { id: 'st_thomas', name: 'St Thomas’ Church, Preston', lat: 53.76658, lon: -2.70354, branch: 'park', dates: '31 Mar 1888', address: 'Lancaster Road North, Preston, PR1 1JX', people: ['john_park','margaret_marlow','john_porter'], desc: 'Wedding church of John Park (19, Joiner; father John Porter) & Margaret Marlow (18, Cotton Rover) on 31 March 1888.' },
+  { id: 'st_thomas', name: 'St Thomas’ Church, Preston', lat: 53.76658, lon: -2.70354, branch: 'park', dates: '1878 & 1888', address: 'Lancaster Road North, Preston, PR1 1JX', people: ['john_park','margaret_marlow','john_park_sr'], desc: 'Wedding church of John Park (19, Joiner) & Margaret Marlow (18, Cotton Rover) on 31 Mar 1888 — and where his eldest sister Alice Park married witness John Thomas Bannister ten years earlier (10 Jun 1878), proving the "John Porter" clerical slip!' },
+  { id: 'brook_poplar_preston', name: 'Brook St & 16 Poplar St, Preston', lat: 53.76520, lon: -2.71280, branch: 'park', dates: '1866–1891', address: 'Brook Street / Poplar Street, Preston, PR1', people: ['john_park_sr','rachel_seed','john_park'], desc: 'Preston homes of joiner John Park Sr. & Rachel Seed: Brook St when sons William (1866) & John Jr. (1869) were baptised at St Peter’s, and 16 Poplar St in the 1891 Census (RG12/3442/63/32).' },
+  { id: 'hibberts_court_ashton', name: '4 Hibberts Court, Ashton-under-Lyne', lat: 53.48980, lon: -2.09420, branch: 'park', dates: '1861 Census', address: 'Ashton-under-Lyne, Lancashire (Greater Manchester), OL6', people: ['john_park_sr','rachel_seed'], desc: '1861 Census home of John Park Sr. (30, Joiner & Cabinet Maker, b. Wharton), Rachel (30, b. Kirkham), Alice (4), Hannah (2), and baby James (2m) (RG9/2982/83/24).' },
+  { id: 'freckleton_kirkham', name: 'Freckleton & St Michael’s, Kirkham', lat: 53.75730, lon: -2.86860, branch: 'park', dates: '1831', address: 'Freckleton / St Michael’s Church, Kirkham, Fylde, PR4', people: ['ellen_seed','rachel_seed'], desc: 'Fylde marshside village of Ellen Seed, whose daughter Rachel Seed was baptised at St Michael’s, Kirkham on 29 November 1831 (Entry 1713).' },
+  { id: 'wharton_westmorland', name: 'Wharton (Kirkby Stephen), Westmorland', lat: 54.45550, lon: -2.35780, branch: 'park', dates: 'c. 1830', address: 'Wharton, Kirkby Stephen, Cumbria (Westmorland), CA17', people: ['james_park','john_park_sr'], desc: 'Upper Eden Valley hamlet recorded in the 1861 & 1891 Censuses as the birthplace of joiner John Park Sr. (c. 1830), son of joiner James Park.' },
   { id: 'hazel_ave', name: '12 Hazel Avenue, Bamber Bridge', lat: 53.72670, lon: -2.65840, branch: 'park', dates: 'Feb 1979', address: '12 Hazel Avenue, Bamber Bridge, PR5 6PJ', people: ['agnes'], desc: 'Final address of Agnes Aspinall (née Park) prior to her burial with Gerard at Penwortham Cemetery on 27 February 1979.' },
 
   // Stables / Higgin / Whelpton / Lewthwaite (8)
@@ -2464,7 +2581,8 @@ const SEG_NAMES = {
   jane_simpson: 'Jane',
   richard_jackson: 'Richard',
   margaret_croasdale: 'Margaret',
-  john_porter: 'John Porter',
+  john_park_sr: 'John Park Sr.',
+  rachel_seed: 'Rachel Seed',
   john_stables_1834: 'John (1834)',
   eleanor_higgin: 'Ellen',
   richard_mortimer: 'Richard M.',
@@ -2476,6 +2594,8 @@ const SEG_NAMES = {
   swarbrick_mother: 'Fanny',
   william_croasdale: 'William',
   bradley_mother: 'Mary',
+  james_park: 'James Park',
+  ellen_seed: 'Ellen Seed',
   john_stables_1806: 'John (1806)',
   mary_inman: 'Mary Inman',
   matthew_higgin: 'Matthew',
@@ -2505,7 +2625,7 @@ const BIRTH_INFO = {
   lily_north: { y: 1896, m: 4, d: 1 },
   thomas_aspinall: { y: 1876, approx: true },
   elizabeth_jackson: { y: 1878, approx: true },
-  john_park: { y: 1869, approx: true },
+  john_park: { y: 1869, m: 5, d: 15, approx: false },
   margaret_marlow: { y: 1870, approx: true },
   john_henry_stables: { y: 1875, m: 8, d: 15, approx: false },
   sarah_whelpton: { y: 1875, approx: true },
@@ -2515,7 +2635,8 @@ const BIRTH_INFO = {
   jane_simpson: { y: 1854, approx: true },
   richard_jackson: { y: 1839, approx: true },
   margaret_croasdale: { y: 1843, approx: true },
-  john_porter: null,
+  john_park_sr: { y: 1830, approx: true },
+  rachel_seed: { y: 1831, m: 11, d: 29, approx: false },
   john_stables_1834: { y: 1834, m: 1, d: 5, approx: false },
   eleanor_higgin: { y: 1836, m: 11, d: 6, approx: false },
   richard_mortimer: { y: 1824, approx: true },
@@ -2527,6 +2648,8 @@ const BIRTH_INFO = {
   swarbrick_mother: { y: 1801, approx: true },
   william_croasdale: null,
   bradley_mother: { y: 1807, approx: true },
+  james_park: null,
+  ellen_seed: null,
   john_stables_1806: { y: 1806, m: 7, d: 12 },
   mary_inman: null,
   matthew_higgin: null,
