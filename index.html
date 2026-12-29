@@ -2677,7 +2677,9 @@ function initials(name) {
 function switchView(view, opts) {
   const skipHistory = opts && opts.skipHistory;
   const skipMapFit = opts && opts.skipMapFit;
-  const changed = view !== currentView || Boolean(activePersonId);
+  const forceTreeRender = opts && opts.forceTreeRender;
+  const viewChanged = view !== currentView;
+  const changed = viewChanged || Boolean(activePersonId);
   if (view !== 'tree' && treeFullscreen) toggleTreeFullscreen();
   currentView = view;
 
@@ -2705,11 +2707,16 @@ function switchView(view, opts) {
     }
   });
   if (view === 'tree') {
-    renderTreeExplorer();
-    requestAnimationFrame(() => fitTree(treeMode === 'fan' || treeBranch !== 'all' || treeFocusId !== 'jamie'));
+    const stage = document.getElementById('tree-stage');
+    const treeRendered = stage && stage.childElementCount > 0;
+    if (viewChanged || !treeRendered || forceTreeRender) {
+      renderTreeExplorer();
+      requestAnimationFrame(() => fitTree(treeMode === 'fan' || treeBranch !== 'all' || treeFocusId !== 'jamie'));
+    }
   }
   if (view === 'map') {
-    requestAnimationFrame(() => renderInteractivePlacesMap(!skipMapFit));
+    const shouldFitMap = !skipMapFit && (viewChanged || !leafletMap);
+    requestAnimationFrame(() => renderInteractivePlacesMap(shouldFitMap));
   }
   if (!skipHistory) {
     if (activePersonId) hideModal();
@@ -3008,7 +3015,7 @@ function showInTree(id) {
   if (treeBranch !== 'all' && !subtreeMatchesBranch(id, treeBranch)) {
     setTreeBranch('all');
   }
-  switchView('tree');
+  switchView('tree', { forceTreeRender: true });
   requestAnimationFrame(() => fitTree(true));
 }
 
@@ -3796,9 +3803,8 @@ function avatarHTML(p, sizeClass = 'w-10 h-10') {
 
 function personHasImagery(p) {
   if (p.avatar) return true;
-  if ((p.docScans || []).some(id => DOC_SCANS[id])) return true;
-  if ((p.records || []).some(r => r.docScan && DOC_SCANS[r.docScan])) return true;
-  if (PLACES.some(pl => (pl.people || []).includes(p.id) && PLACE_PHOTOS[pl.id])) return true;
+  if ((p.docScans || []).some(id => DOC_SCANS[id] && !DOC_SCANS[id].modernPlace)) return true;
+  if ((p.records || []).some(r => r.docScan && DOC_SCANS[r.docScan] && !DOC_SCANS[r.docScan].modernPlace)) return true;
   return false;
 }
 
