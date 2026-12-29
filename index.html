@@ -283,7 +283,7 @@
 
       <!-- Branch Filter Chips for Place Directory -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="map-branch-filters">
-        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (39)</button>
+        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (44)</button>
         <button onclick="setMapBranch('grandparents')" data-mb="grandparents" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Colin &amp; Joyce</button>
         <button onclick="setMapBranch('aspinall')" data-mb="aspinall" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Aspinall</button>
         <button onclick="setMapBranch('park')" data-mb="park" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Park</button>
@@ -306,20 +306,30 @@
     <!-- Collapsible Next Certificates (tucked quietly at bottom) -->
     <details id="brick-walls-footer" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 md-elev-1">
       <summary class="text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
-        Open brick walls (4 GRO certificates)
+        GRO certificates (2 solved · 3 open brick walls)
       </summary>
       <div class="mt-3 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
-        <div class="pt-2 border-t border-[var(--border)]">
-          <div class="font-medium text-[var(--foreground)]">John Aspinall — Birth (1849, Longton)</div>
-          <div>Checks whether Margaret Aspinall (b. 1829) was John’s mother. <span class="font-mono text-[var(--link)]">LONG/6/30</span></div>
+        <div class="pt-2 border-t border-[var(--border)] flex items-start justify-between gap-2">
+          <div>
+            <div class="font-medium text-[var(--success)]">✓ Solved: John Aspinall — Birth (15 Feb 1849, Longton)</div>
+            <div>Confirmed mother <strong>Margaret Aspinall</strong> &amp; informant <strong>Margaret Wignall, Occupier</strong>. <span class="font-mono">LONG/6/30</span></div>
+          </div>
+          <button onclick="openDocLightbox('john_1849')" class="shrink-0 h-7 px-2.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">View scan</button>
+        </div>
+        <div class="pt-2 border-t border-[var(--border)] flex items-start justify-between gap-2">
+          <div>
+            <div class="font-medium text-[var(--success)]">✓ Solved: Lily May North — Birth (1 Apr 1896, Farnborough)</div>
+            <div>Confirmed parents <strong>James North</strong> (Farm Labourer) &amp; <strong>Frances Mortimer</strong> — unlocking 3 Wiltshire generations back to 1799. <span class="font-mono">Vol 2c, p. 185</span></div>
+          </div>
+          <button onclick="openDocLightbox('lily_1896')" class="shrink-0 h-7 px-2.5 rounded-full text-[11px] font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">View scan</button>
         </div>
         <div class="pt-2 border-t border-[var(--border)]">
-          <div class="font-medium text-[var(--foreground)]">Lily May North — Birth (Q2 1896, Hartley Wintney)</div>
-          <div>Names her southern parents. <span class="font-mono text-[var(--link)]">Vol 2c, p. 185</span></div>
+          <div class="font-medium text-[var(--foreground)]">James North &amp; Frances Mortimer — Marriage (Q1 1887, Devizes)</div>
+          <div>Gives James North’s exact age &amp; father in Wiltshire (Patney vs. Chirton). <span class="font-mono text-[var(--link)]">Vol 5a, p. 131</span></div>
         </div>
         <div class="pt-2 border-t border-[var(--border)]">
           <div class="font-medium text-[var(--foreground)]">George Stables &amp; Lily North — Marriage (Q2 1917, Farnham)</div>
-          <div>Gives George’s Cavalry regiment &amp; Lily’s father. <span class="font-mono text-[var(--link)]">Vol 2a, p. 310</span></div>
+          <div>Gives George’s exact WWI Cavalry regiment. <span class="font-mono text-[var(--link)]">Vol 2a, p. 310</span></div>
         </div>
         <div class="pt-2 border-t border-[var(--border)]">
           <div class="font-medium text-[var(--foreground)]">John Henry Stables &amp; Sarah Mary Whelpton — Marriage (Q2 1895, Ulverston)</div>
@@ -349,6 +359,26 @@
     </div>
   </div>
 
+  <!-- PRIMARY DOCUMENT IMAGE LIGHTBOX -->
+  <div id="doc-lightbox" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-2 sm:p-6" style="background: rgba(0,0,0,0.78);" onclick="if(event.target===this) closeDocLightbox()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden md-elev-2">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h3 id="doc-lb-title" class="text-sm sm:text-base font-medium text-[var(--foreground)] truncate"></h3>
+          <div id="doc-lb-ref" class="text-xs text-[var(--muted-foreground)] font-mono truncate"></div>
+        </div>
+        <button onclick="closeDocLightbox()" aria-label="Close document" class="w-9 h-9 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-xl shrink-0">×</button>
+      </div>
+      <div class="overflow-auto p-3 sm:p-4 space-y-4 bg-[var(--background)]">
+        <div class="bg-white rounded-xl border border-[var(--border)] p-2 overflow-x-auto">
+          <img id="doc-lb-img" src="" alt="" class="min-w-[820px] w-full h-auto block" />
+          <div class="text-[11px] text-[#5f6368] mt-1.5 px-1">Scroll horizontally on mobile to inspect every handwritten column at full resolution.</div>
+        </div>
+        <div id="doc-lb-trans" class="bg-[var(--card)] rounded-xl border border-[var(--border)] p-3.5 text-xs sm:text-sm space-y-1.5"></div>
+      </div>
+    </div>
+  </div>
+
 <script>
 // =========================================================================
 // VERIFIED ASPINALL & STABLES ARCHIVE DATA (PRIMARY SOURCES + ORAL HISTORY)
@@ -356,10 +386,48 @@
 
 const BRANCH_META = {
   grandparents: { label: 'Immediate Family & Grandparents', colorVar: '--chart-3', hex: '#d97706' },
-  aspinall:     { label: 'Aspinall · Simpson · Jackson', colorVar: '--chart-1', hex: '#2563eb' },
+  aspinall:     { label: 'Aspinall · Wignall · Simpson · Jackson', colorVar: '--chart-1', hex: '#2563eb' },
   park:         { label: 'Park · Marlow', colorVar: '--chart-2', hex: '#16a34a' },
   stables:      { label: 'Stables · Higgin · Whelpton', colorVar: '--chart-4', hex: '#dc2626' },
-  north:        { label: 'North (Hampshire)', colorVar: '--chart-5', hex: '#9333ea' }
+  north:        { label: 'North · Mortimer · Fennell (Hampshire & Wiltshire)', colorVar: '--chart-5', hex: '#9333ea' }
+};
+
+const DOC_SCANS = {
+  john_1849: {
+    id: 'john_1849',
+    title: 'John Aspinall — Original 1849 GRO Birth Register Entry',
+    ref: 'Entry 148 · Sub-district of Longton, Preston · GRO Q1 1849 Vol 21, p. 613 (LONG/6/30)',
+    src: 'images/john-aspinall-1849-birth.jpg',
+    caption: 'Original handwritten register entry proving Margaret Aspinall was John’s mother and that he was born in the Longton house of Margaret Wignall (Occupier).',
+    fields: [
+      ['Entry No.', '148'],
+      ['When & where born', 'Fifteenth February 1849 · Longton'],
+      ['Name & sex', 'John · Boy'],
+      ['Father', '(Blank — illegitimate birth)'],
+      ['Mother', 'Margaret Aspinall'],
+      ['Informant', 'The mark of X Margaret Wignall, Occupier, Longton'],
+      ['When registered', 'Twentieth March 1849'],
+      ['Registrar', 'Thomas Burnett, Registrar']
+    ]
+  },
+  lily_1896: {
+    id: 'lily_1896',
+    title: 'Lily May North — Original 1896 GRO Birth Register Entry',
+    ref: 'Entry 406 · Farnborough U.D., Hartley Wintney · GRO Q2 1896 Vol 2c, p. 185',
+    src: 'images/lily-may-north-1896-birth.jpg',
+    caption: 'Original handwritten register entry proving Lily May North was born 1 April 1896 on Sycamore Road, Farnborough to Farm Labourer James North and Frances North formerly Mortimer.',
+    fields: [
+      ['Entry No.', '406'],
+      ['When & where born', 'First April 1896 · Sycamore Road, Farnborough U.D.'],
+      ['Name & sex', 'Lily May · Girl'],
+      ['Father', 'James North'],
+      ['Mother', 'Frances North formerly Mortimer'],
+      ['Father’s occupation', 'Farm Labourer'],
+      ['Informant', 'James North, Father, Sycamore Road, Farnborough'],
+      ['When registered', 'Eleventh May 1896'],
+      ['Registrar', 'H. J. Joyce, Registrar']
+    ]
+  }
 };
 
 const PEOPLE = [
@@ -663,38 +731,35 @@ const PEOPLE = [
     gen: 4,
     relation: 'Great-grandmother (Joyce’s mother)',
     branch: 'north',
-    certainty: 'Very likely',
-    dates: 'Q2 1896 – 1984+',
-    occupation: 'Mother of nine; "posh" southern lady who moved to Preston',
-    summary: 'Joyce’s adored southern mother, disowned by her family for marrying a northern WWI Cavalryman; wore hat & gloves to the end and loved her Morecambe sherry trip.',
-    parents: [],
+    certainty: 'Certain',
+    dates: '1 Apr 1896 – 1984+',
+    occupation: 'Mother of nine; refined Hampshire-born matriarch in Preston',
+    summary: 'Born 1 April 1896 on Sycamore Road, Farnborough to Wiltshire-born farm labourer James North & Frances Mortimer; married a northern Cavalryman in 1917 and wore hat & gloves to the end.',
+    parents: ['james_north', 'frances_mortimer'],
     spouses: ['george_stables'],
-    siblingsText: ['Parents not yet confirmed in free archives — 1901/1911 Hampshire censuses are 0% transcribed on FreeCEN; the £3 GRO digital birth image (Hartley Wintney Q2 1896, 2c/185) will name both parents immediately'],
-    childrenText: ['9 children (1918–1934): Lily M., Edith I., Dorothy J[oan], Frances R., Irene M[adge], George E. "Teddy", Ronald W., Dennis V., Marion Joyce'],
+    siblingsText: ['Parents James North & Frances Mortimer married Q1 1887 in Devizes, Wiltshire (nine years before Lily’s birth) — likely older Wiltshire-born sisters'],
+    childrenText: ['9 children (1918–1934): Lily M., Edith I., Dorothy J[oan], Frances R. (named after her own mother Frances!), Irene M[adge], George E. "Teddy", Ronald W., Dennis V., Marion Joyce'],
+    docScans: ['lily_1896'],
     vitals: {
-      born: 'Very likely Q2 1896, Hartley Wintney, Hampshire (FreeBMD 2c/185 — unique match across London & 10 southern counties)',
+      born: '1 April 1896, Sycamore Road, Farnborough U.D., Hampshire (GRO Entry 406; FreeBMD Q2 1896 Hartley Wintney 2c/185)',
       married: 'Q2 1917, Farnham, Surrey (FreeBMD 2a/310) to George Edward Stables',
-      residences: 'Hartley Wintney / Farnham area (to 1922); St Paul’s Road, Preston; Preston care home (1980s)',
+      residences: 'Sycamore Road, Farnborough (1896); Farnham area (to 1922); St Paul’s Road, Preston (1923–80s); Preston care home',
       died: '1984 or later, Preston (absent from complete Preston/South Ribble death indexes through Q4 1983; visited by grandson Colin Jr. c. 1979–82)'
     },
     story: [
-      'Every Lancashire family has a romantic outlier, and for the Stables line it was <strong>Lily May North</strong>. In December 2018, Joyce spoke of her mother with unmistakable love and pride: she was <em>"posh, from down South,"</em> and had been disowned by her own family when she married <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward Stables</a>, a northern Cavalryman stationed near Aldershot and Farnham in 1917.',
-      'The civil indexes bear out her southern roots with remarkable precision: across all of London and ten southern counties (1892–1899), there is only <strong>one</strong> Lily May North — born Q2 1896 in <strong>Hartley Wintney, Hampshire</strong> (Vol 2c, p. 185), a leafy district directly bordering Aldershot Garrison and Farnham, with no childhood death recorded — and only one Lily M. North marriage in Hampshire, Surrey, or Berkshire (Farnham Q2 1917, Vol 2a, p. 310). After five years in Surrey, she packed up three young daughters and moved north to working-class Preston, where she raised nine children on St Paul’s Road — still keeping girls’ and boys’ washing strictly separate and scrubbing her own doorstep even on the morning her grandson Colin Jr. was born in September 1960.',
-      'Even in her late eighties in a Preston care home (living into at least 1984, aged 87+), Lily insisted on wearing her hat and gloves just to sit in the garden, sang louder than anyone else during <em>Songs of Praise</em>, and called the numbers at bingo. One of Colin and Joyce’s favourite memories was driving her out to <strong>Morecambe</strong>, where she delighted in trying her very first schooner of sherry and puzzled cheerfully over newspaper-wrapped fish and chips: <em>"Where’s your knife and fork?"</em>'
+      'Every Lancashire family has a romantic outlier, and for the Stables line it was <strong>Lily May North</strong>. In December 2018, Joyce remembered her mother as <em>“posh, from down South”</em> — a lady with a gentle southern voice who had been cut off by her family when she married <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward Stables</a>, a northern WWI Cavalryman stationed near Aldershot in 1917.',
+      'Her original <strong>1896 GRO Birth Register entry</strong> (Entry 406, Farnborough U.D.) adds a wonderfully human twist: Lily May was born on April Fool’s Day, <strong>1 April 1896</strong>, on <strong>Sycamore Road, Farnborough</strong> (right next door to Aldershot Garrison) — the daughter not of southern aristocracy, but of <a href="#person:james_north" onclick="openPerson(\'james_north\');return false;">James North</a>, a literate <strong>Farm Labourer</strong>, and <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances Mortimer</a> (aged 38 when Lily was born!), who had married in Devizes, Wiltshire in 1887. To northern industrial Preston ears, her refined southern Hampshire speech and Victorian manners sounded unmistakably “posh” — and Lily quietly honoured her mother by naming her own fourth daughter <strong>Frances</strong> in 1923.',
+      'After five years in Surrey, Lily packed up three young daughters and moved north to working-class Preston, where she raised nine children on St Paul’s Road — keeping girls’ and boys’ washing strictly separate and scrubbing her own doorstep even on the morning her grandson Colin Jr. was born in September 1960. Even in her late eighties in a Preston care home (living into at least 1984, aged 87+), Lily insisted on wearing her hat and gloves just to sit in the garden, sang louder than anyone else during <em>Songs of Praise</em>, and called the numbers at bingo. One of Colin and Joyce’s favourite memories was driving her out to <strong>Morecambe</strong>, where she delighted in trying her very first schooner of sherry and puzzled cheerfully over newspaper-wrapped fish and chips: <em>“Where’s your knife and fork?”</em>'
     ],
     certaintyNotes: [
-      '<strong>Marriage &amp; children are Certain:</strong> FreeBMD Q2 1917 Farnham (<code>2a/310</code>) and all nine Stables–North births (1918–1934).',
-      '<strong>Birthplace is Very likely (unique southern match):</strong> FreeBMD lists only one <em>Lily May North</em> born across London, Surrey, Sussex, Kent, Hampshire, Berkshire, Middlesex, Herts, Bucks, and Oxon (1892–1899): Q2 1896 in Hartley Wintney, Hampshire (<code>2c/185</code>), with no childhood death (1896–1917) and the exact same birth year as George (Feb 1896).',
-      '<strong>Why her parents are currently a free-archive brick wall:</strong> FreeCEN has 0% transcription coverage for Hampshire &amp; Surrey in 1901 and 1911 (when Lily was 4 and 14), and FreeREG has no 1890s–1917 registers for Hartley Wintney or Farnham. A full sweep of the 1891 FreeCEN Hartley Wintney census (<code>RG12/953–956</code>) mapped every resident <em>North</em> household in the district — mostly village tradespeople and agricultural workers (a carpenter, gardener, maltster, publican, and young farm servant <em>Leonard Alfred North</em>, who married locally in Q4 1895 <code>2c/411</code> six months before Lily’s birth). Either Lily belonged to one of those established Hampshire families or to a middle-class/military family who moved into booming Fleet/Farnborough between 1891 and 1896.',
-      '<strong>Fastest next step (£3 instant unlock):</strong> Ordering the £3 GRO digital birth image for <code>Lily May North | Q2 1896 | Hartley Wintney | 2c/185</code> on <a href="https://www.gro.gov.uk/gro/content/" target="_blank" rel="noopener">gro.gov.uk</a> (or the 1917 Farnham marriage cert <code>2a/310</code>) will immediately name her father, mother’s maiden name, and father’s occupation — unlocking her southern tree straight back into the 1891 census.',
+      '<strong>100% Confirmed by Original 1896 GRO Birth Image:</strong> Digital register scan (<code>Entry 406, Farnborough U.D., Hartley Wintney 2c/185</code>) proves exact birth 1 Apr 1896 on Sycamore Road, Farnborough, to <strong>James North</strong> (Farm Labourer) and <strong>Frances North formerly Mortimer</strong> — independently confirmed by Lily naming her 4th daughter <em>Frances R. Stables</em> (1923) and by her unique Q2 1917 Farnham marriage (<code>2a/310</code>) to George Edward Stables.',
       '<strong>Death window (1984+):</strong> FreeBMD’s Preston &amp; South Ribble death index is complete through Q4 1983 with no entry for Lily May Stables, and UK Probate Search (1984–1992) lists no estate — confirming she lived to at least age 87–88 (1984 or later).'
     ],
     records: [
-      { type: 'Birth (Unique Southern Match)', date: 'Q2 1896', source: 'FreeBMD', ref: 'Hartley Wintney, Hampshire Vol 2c, Page 185', text: 'Lily May North, Apr–Jun 1896. Only Lily May North born across London & 10 southern counties (1892–1899); no childhood death (1896–1917).', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Original GRO Birth Entry', date: '1 Apr 1896', source: 'GRO Digital Image', ref: 'Entry 406 · Farnborough U.D., Hartley Wintney Vol 2c, p. 185', text: 'Born 1 April 1896, Sycamore Road, Farnborough U.D.: Lily May (Girl), dau of James North (Farm Labourer) & Frances North formerly Mortimer. Registered 11 May 1896 by H. J. Joyce, Registrar.', docScan: 'lily_1896' },
       { type: 'Marriage', date: 'Q2 1917', source: 'FreeBMD', ref: 'Farnham Vol 2a, Page 310', text: 'Lily M. North & George E. Stables — only Lily M. North marriage in Hampshire, Surrey, or Berkshire (1910–1925).', url: 'https://www.freebmd.org.uk/' },
-      { type: '1891 District Survey', date: 'Apr 1891', source: 'FreeCEN', ref: 'Hartley Wintney District (RG12/953–956)', text: 'All 18 resident North entries in Hartley Wintney district surveyed (Odiham, Rotherwick, Heckfield, Cove, Crondall, Farnborough): tradesmen & village labourers including candidate groom Leonard Alfred North (m. Q4 1895, 2c/411; probate d. 1 Sep 1961 Basingstoke, £493 17s. 2d.).', url: 'https://www.freecen.org.uk/' },
       { type: 'Death & Probate Check', date: '1984+', source: 'FreeBMD & UK Probate Search', ref: 'Preston & South Ribble / HMCTS Probate 1984–1992', text: 'Absent from complete Preston/South Ribble death indexes through Q4 1983 (confirming death 1984 or later, aged 87+); no probated estate recorded 1984–1992.', url: 'https://probatesearch.service.gov.uk/' },
-      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad', text: 'Described by Joyce as "posh, from down South", disowned for marrying a northern Cavalry soldier; always wore hat and gloves; kept boys’ and girls’ washing separate; scrubbed her doorstep on the morning Colin Jr. was born (Sep 1960); Morecambe sherry & fish-and-chips outing.' }
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad', text: 'Described by Joyce as "posh, from down South", disowned for marrying a northern Cavalry soldier; always wore hat and gloves; kept boys’ and girls’ washing separate; scrubbed her doorstep on the morning Colin Jr. was born (Sep 1960); Morecambe sherry & fish-and-chips outing; Songs of Praise & calling bingo.' }
     ]
   },
 
@@ -913,6 +978,79 @@ const PEOPLE = [
       { type: 'Death (Very likely)', date: 'Q1 1950', source: 'FreeBMD', ref: 'Preston Vol 10f, Page 305', text: 'Sarah M. Stables, age 74 (born ~1875–76).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
+  {
+    id: 'james_north',
+    name: 'James North',
+    knownAs: 'James',
+    gen: 5,
+    relation: '2× Great-grandfather (Lily May’s father)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'c. 1850s – aft. 1896',
+    occupation: 'Farm Labourer (Sycamore Road, Farnborough, 1896)',
+    summary: 'Literate farm labourer who married Frances Mortimer in Devizes, Wiltshire in early 1887 before settling on Sycamore Road, Farnborough, where Lily May was born in 1896.',
+    parents: [],
+    spouses: ['frances_mortimer'],
+    siblingsText: ['Likely Wiltshire-born (leading Devizes-district candidates in Patney b. 1852 and Chirton b. ~1848); the Q1 1887 Devizes marriage cert (5a/131) will name his exact age and father'],
+    childrenText: ['Lily May North (b. 1 Apr 1896, Sycamore Road, Farnborough) & likely older Wiltshire-born children (1887–1895)'],
+    docScans: ['lily_1896'],
+    vitals: {
+      born: 'c. 1850s, Wiltshire / Hampshire (exact year pending Q1 1887 marriage certificate)',
+      married: 'Q1 1887, Devizes, Wiltshire (FreeBMD Vol 5a, p. 131) to Frances Mortimer',
+      residences: 'Devizes area, Wiltshire (1887); Sycamore Road, Farnborough U.D., Hampshire (1896)',
+      died: 'After May 1896'
+    },
+    story: [
+      'Unlocked directly by <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May North’s</a> original 1896 GRO Birth Register entry, <strong>James North</strong> was a <strong>Farm Labourer</strong> living on <strong>Sycamore Road, Farnborough</strong> when Lily May was born on 1 April 1896 — signing his own name cleanly in cursive as informant on 11 May 1896.',
+      'Nine years earlier, in the winter of 1887, James married <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances Mortimer</a> in <strong>Devizes, Wiltshire</strong> (the sole James North + Frances Mortimer marriage across all of England &amp; Wales from 1870 to 1896), before moving east from the Vale of Pewsey into Farnborough right beside Aldershot Garrison.'
+    ],
+    certaintyNotes: [
+      '<strong>100% Confirmed by 1896 GRO Birth Entry &amp; unique 1887 marriage:</strong> Named verbatim as father (<em>James North, Farm Labourer, Sycamore Road, Farnborough</em>) on Lily May’s 1 Apr 1896 birth entry (<code>Entry 406</code>), matching the unique England &amp; Wales marriage <code>Q1 1887 Devizes 5a/131</code> (James North &amp; Frances Mortimer).',
+      '<strong>Brick wall above James:</strong> Two strong Devizes-district candidates appear in 1851–71 censuses (Patney b. 1852 &amp; Chirton b. ~1848), while 1891 Devizes/Pewsey and 1901–11 Hampshire censuses are not on FreeCEN. Ordering marriage cert <code>Q1 1887 Devizes 5a/131</code> will give his exact age and father’s name.'
+    ],
+    records: [
+      { type: 'Marriage', date: 'Q1 1887', source: 'FreeBMD', ref: 'Devizes, Wiltshire Vol 5a, Page 131', text: 'James North & Frances Mortimer — only James North + Frances Mortimer marriage in England & Wales (1870–1896).', url: 'https://www.freebmd.org.uk/cgi/search.pl?start=1887&end=1887&sq=1&eq=1&type=Marriages&vol=5a&pgno=131' },
+      { type: 'Daughter’s GRO Birth Entry', date: '1 Apr 1896', source: 'GRO Digital Image', ref: 'Entry 406 · Farnborough U.D., Hartley Wintney 2c/185', text: 'Father: James North, Farm Labourer, Sycamore Road, Farnborough (signed as informant 11 May 1896).', docScan: 'lily_1896' }
+    ]
+  },
+  {
+    id: 'frances_mortimer',
+    name: 'Frances Mortimer',
+    knownAs: 'Frances',
+    gen: 5,
+    relation: '2× Great-grandmother (Lily May’s mother)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'Q1 1858 – Q2 1931',
+    occupation: 'Wiltshire farm labourer’s daughter; wife of James North',
+    summary: 'Born in Woodborough, Wiltshire in early 1858; married James North in Devizes in 1887, bore Lily May in Farnborough at age 38, and died in Farnham in 1931 aged 73.',
+    parents: ['richard_mortimer', 'jane_fennell'],
+    spouses: ['james_north'],
+    siblingsText: ['Amy Mortimer (b. ~1850, Beechingstoke)', 'Christiana Mortimer (b. ~1853, Woodborough)', 'Richard Blissett Mortimer (b. ~1855, Woodborough)', 'Alfred Mortimer (b. ~1864, Woodborough)'],
+    childrenText: ['Lily May North (b. 1 Apr 1896, Farnborough — who named her own 4th daughter Frances R. Stables in 1923!) & likely older siblings'],
+    docScans: ['lily_1896'],
+    vitals: {
+      born: 'Q1 1858, Woodborough, Pewsey district, Wiltshire (FreeBMD Vol 5a, p. 159)',
+      married: 'Q1 1887, Devizes, Wiltshire (FreeBMD Vol 5a, p. 131) to James North',
+      residences: 'Honeystreet, Woodborough (1861); Woodborough Hurst (1871); Sycamore Road, Farnborough (1896); Farnham area (to 1931)',
+      died: 'Q2 1931, Farnham district, Surrey (FreeBMD Vol 2a, p. 187), aged 73'
+    },
+    story: [
+      '<strong>Frances Mortimer</strong> was born in early 1858 in the Vale of Pewsey village of <strong>Woodborough, Wiltshire</strong>, the fourth child of agricultural labourer <a href="#person:richard_mortimer" onclick="openPerson(\'richard_mortimer\');return false;">Richard Mortimer</a> and <a href="#person:jane_fennell" onclick="openPerson(\'jane_fennell\');return false;">Jane Fennell</a>. She grew up along the Kennet &amp; Avon Canal at <strong>Honeystreet</strong> (age 3 in 1861) and <strong>Woodborough Hurst</strong> (still a scholar at age 13 in 1871), right beside her grandfather <a href="#person:david_mortimer" onclick="openPerson(\'david_mortimer\');return false;">David Mortimer</a>, keeper of the Woodborough Sands Toll Gate.',
+      'In Q1 1887, aged 29, Frances married <a href="#person:james_north" onclick="openPerson(\'james_north\');return false;">James North</a> in neighbouring Devizes. By April 1896 the couple had moved east to <strong>Sycamore Road, Farnborough</strong>, where 38-year-old Frances gave birth to <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May North</a>. Though family lore recalled a rift after Lily married northern soldier George Stables in 1917, Lily honoured her mother by naming her own fourth daughter <strong>Frances</strong> in 1923. Frances lived out her days in the Farnham district, dying in Q2 1931 aged 73.'
+    ],
+    certaintyNotes: [
+      '<strong>100% Confirmed across 5 linked primary records:</strong> Lily May’s 1 Apr 1896 GRO entry names mother <em>Frances North formerly Mortimer</em> → unique marriage <code>Q1 1887 Devizes 5a/131</code> → exact birth <code>Q1 1858 Pewsey 5a/159</code> → 1861 &amp; 1871 Woodborough censuses (ages 3 &amp; 13) → death <code>Q2 1931 Farnham 2a/187</code> (age 73 → b. 1858).'
+    ],
+    records: [
+      { type: 'Birth', date: 'Q1 1858', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 5a, Page 159', text: 'Frances Mortimer, registered Jan–Mar 1858, Pewsey district.', url: 'https://www.freebmd.org.uk/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/1307, ED 9, Folio 122, Page 1 · Honeystreet, Woodborough, Wilts', text: 'Frances Mortimer, Dau, age 3, born Woodborough (in household of Richard 37, Ag Lab, & Jane 34, with Amy 11, Christiana 8, Richard Blissett 6).', url: 'https://www.freecen.org.uk/search_records/66083246f493fd5e77737d6d/frances-mortimer-1861-wiltshire-woodborough-1858-' },
+      { type: '1871 Census', date: '2 Apr 1871', source: 'FreeCEN', ref: 'RG10/1939, ED 9, Folio 35, Page 11 · Woodborough Hurst, Wilts', text: 'Frances Mortimer, Dau, age 13, Scholar, born Woodborough (with Richard 47, Jane 43, Richard B. 16, Alfred 7).', url: 'https://www.freecen.org.uk/search_records/5906a8c9e9379091b119a6e3/frances-mortimer-1871-wiltshire-netheravon-1858-' },
+      { type: 'Marriage', date: 'Q1 1887', source: 'FreeBMD', ref: 'Devizes, Wiltshire Vol 5a, Page 131', text: 'Frances Mortimer & James North.', url: 'https://www.freebmd.org.uk/cgi/search.pl?start=1887&end=1887&sq=1&eq=1&type=Marriages&vol=5a&pgno=131' },
+      { type: 'Daughter’s GRO Birth Entry', date: '1 Apr 1896', source: 'GRO Digital Image', ref: 'Entry 406 · Farnborough U.D., Hartley Wintney 2c/185', text: 'Mother: Frances North formerly Mortimer (Sycamore Road, Farnborough).', docScan: 'lily_1896' },
+      { type: 'Death', date: 'Q2 1931', source: 'FreeBMD', ref: 'Farnham, Surrey Vol 2a, Page 187', text: 'Frances North, age 73 (1931 − 73 = 1858).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
 
   // ================= GENERATION 6 (3x Great-Grandparents of Jamie) =================
   {
@@ -923,32 +1061,33 @@ const PEOPLE = [
     relation: '3× Great-grandfather (Thomas’s father)',
     branch: 'aspinall',
     certainty: 'Certain',
-    dates: '1849 – ?1905 / 1924',
+    dates: '15 Feb 1849 – ?1905 / 1924',
     occupation: 'House Servant at age 12 (1861); Labourer of Hutton (1872); Gas Works Labourer, Preston (1891)',
-    summary: 'Born in Longton in 1849 to an unmarried Aspinall mother; working at age 12 as a house servant on Back Lane, Longton in 1861 before moving to Hutton and industrial Preston.',
+    summary: 'Born 15 February 1849 in Longton to 19-year-old Margaret Aspinall in the cottage of Margaret Wignall; house servant at age 12 before becoming a Preston gas works labourer.',
     parents: ['margaret_aspinall_lead'],
     spouses: ['jane_simpson'],
-    siblingsText: ['Illegitimate birth in Longton (1849, mmn Aspinall); candidate half-sister Alice Aspinall bapt. 18 Feb 1855 at St Andrew, Longton'],
+    siblingsText: ['Half-sister Alice Aspinall (illegitimate, bapt. 18 Feb 1855 at St Andrew, Longton, on the exact day elderly Margaret Wignall was buried there)'],
     childrenText: ['Mary Ann (1873, Cotton Weaver)', 'William Henry (1874, Foundry Labourer)', 'Thomas Aspinall (1876, Cotton Spinner)'],
+    docScans: ['john_1849'],
     vitals: {
-      born: '1849, Longton, Lancashire (LBMD LONG/6/30, mmn Aspinall)',
+      born: '15 February 1849, Longton, Lancashire (GRO Entry 148, Preston Vol 21, p. 613 / LBMD LONG/6/30; reg. 20 Mar 1849)',
       married: '16 December 1872, St John, Preston (Page 43, Entry 85) to Jane Simpson',
-      residences: 'Back Lane, Longton (1861); Hutton (1872); 20 Larkhill Street, Preston (1891)',
+      residences: 'Longton (1849); Back Lane, Longton (1861); Hutton (1872); 20 Larkhill Street, Preston (1891)',
       died: 'Possible matches: Q1 1905 Preston (8e/384, age 52) or Q2 1924 Preston (8e/664, age 70)'
     },
     story: [
-      'John Aspinall marks the moment the paternal Aspinall line crossed the River Ribble from rural South Ribble villages into industrial Preston. Born in the village of <strong>Longton</strong> in 1849 to an unmarried Aspinall mother (his civil birth index carries mother’s maiden name Aspinall, and no father is entered on his wedding record), John had already left his mother’s home by childhood. In the <strong>1861 Census</strong> — recorded under the phonetic spelling <em>John Aspenwall</em> — twelve-year-old John was lodging and working as a <strong>house servant</strong> on <strong>Back Lane, Longton</strong> in the household of 70-year-old widowed housekeeper Mary Cooke (b. Leyland) and her family.',
+      'John Aspinall marks the moment the paternal Aspinall line crossed the River Ribble from rural South Ribble villages into industrial Preston. His original <strong>1849 GRO Birth Register entry</strong> (Entry 148, Longton sub-district) reveals his exact birthday and family circumstances: born on <strong>15 February 1849 in Longton</strong> to nineteen-year-old unmarried <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> (with the father’s column left blank), in the house of <a href="#person:margaret_robinson" onclick="openPerson(\'margaret_robinson\');return false;">Margaret Wignall</a> (<em>“Occupier, Longton”</em>) — his maternal great-grandmother — who registered the birth with her mark <code>(X)</code> on 20 March 1849.',
+      'Elderly Margaret Wignall died in February 1855 when John was six years old, and by the <strong>1861 Census</strong> — recorded under the phonetic spelling <em>John Aspenwall</em> — twelve-year-old John was lodging and working as a <strong>house servant</strong> on <strong>Back Lane, Longton</strong> in the household of 70-year-old widowed housekeeper Mary Cooke (b. Leyland) and her family.',
       'By twenty-two he was working as a labourer in neighbouring <strong>Hutton</strong>. On 16 December 1872 — signing the register with his mark <code>(X)</code> — John married nineteen-year-old Preston weaver <a href="#person:jane_simpson" onclick="openPerson(\'jane_simpson\');return false;">Jane Simpson</a> at <a href="https://en.wikipedia.org/wiki/Preston_Minster" target="_blank" rel="noopener">St John’s Parish Church (Preston Minster)</a>. Moving into Preston’s working-class streets, John took on heavy industrial work as a <strong>Gas Works Labourer</strong> while living at <strong>20 Larkhill Street</strong>, watching his three children step into Preston’s cotton mills and iron foundries.'
     ],
     certaintyNotes: [
-      '<strong>Certain link to Thomas (1876), 1861 Longton &amp; 1849 birth:</strong> Proven by the 1861 Census at Back Lane, Longton (`RG9/3124/49/17`, John Aspenwall, age 12, House Servant, b. Longton), the verbatim 16 Dec 1872 St John marriage (`Page 43, Entry 85`), the 1891 Census at 20 Larkhill Street (`RG12/3431/12/19`, Gas Works Labourer, b. Longton), and the unique 1849 Longton birth (`LONG/6/30`, mmn Aspinall).',
-      '<strong>Parentage above John is a Strong Lead (not yet 100% proved):</strong> Parish records at St Andrew, Longton identify unmarried spinster <strong>Margaret Aspinall</strong> (bapt. 1829) having an illegitimate child there in 1855. No James, Alice, or Margaret Aspinall remained in Longton/Hutton by the 1861 Census. Ordering John’s 1849 birth cert (`LONG/6/30`) from GRO will confirm or rule out Margaret directly.'
+      '<strong>100% Confirmed by Original 1849 GRO Birth Image, 1861 &amp; 1891 Censuses, and 1872 Marriage:</strong> The GRO digital scan (<code>Entry 148, LONG/6/30</code>) proves verbatim that John was born 15 Feb 1849 in Longton to <strong>Margaret Aspinall</strong> (father blank) in the house of <strong>Margaret Wignall, Occupier</strong> — directly linking Margaret Aspinall back to her parents James Aspinall &amp; Alice Wignall and resolving the longstanding Aspinall brick wall.'
     ],
     records: [
-      { type: 'Birth', date: '1849', source: 'LancashireBMD', ref: 'Longton LONG/6/30', text: 'John Aspinall, mother’s maiden surname: Aspinall (illegitimate birth).', url: 'https://www.lancashirebmd.org.uk/' },
-      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3124, ED 3, Folio 49, Page 17, Sched 82 · Back Lane, Longton', text: 'John Aspenwall, Lodger, Male, age 12, House Servant, born Longton, Lancashire — in the household of Mary Cooke (Head, Widow, 70, Housekeeper, b. Leyland), Anne (45), Jinny (32), Ellen (22), William Worsley (16), Thomas Cooke (8), John Higham (4), Ellen Higham (1).', url: 'https://www.freecen.org.uk/' },
+      { type: 'Original GRO Birth Entry', date: '15 Feb 1849', source: 'GRO Digital Image', ref: 'Entry 148 · Longton, Preston Vol 21, p. 613 (LONG/6/30)', text: 'Born 15 Feb 1849, Longton: John (Boy), father blank, mother Margaret Aspinall. Informant: The mark of X Margaret Wignall, Occupier, Longton. Registered 20 Mar 1849 by Thomas Burnett, Registrar.', docScan: 'john_1849' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3124, ED 3, Folio 49, Page 17, Sched 82 · Back Lane, Longton', text: 'John Aspenwall, Lodger, Male, age 12, House Servant, born Longton, Lancashire — in the household of Mary Cooke (Head, Widow, 70, Housekeeper, b. Leyland), Anne (45), Jinny (32), Ellen (22), William Worsley (16), Thomas Cooke (8), John Higham (4), Ellen Higham (1).', url: 'https://www.freecen.org.uk/search_records/59037158e9379091b1cbecfe/john-aspenwall-1861-lancashire-longton-1849-' },
       { type: 'Marriage', date: '16 Dec 1872', source: 'Lancashire OPC', ref: 'St John, Preston, Page 43, Entry 85 (LDS Film 94000)', text: 'John Aspinall (X), 22, Labourer, Bachelor, Hutton [no father listed] & Jane Simpson (X), 19, Weaver, Spinster, Richmond St (Father: Joseph Simpson, decd., Labourer). Witnesses: William Simpson (X), Mary Ann Richard (X).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/marriages_1872-1873.html' },
-      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3431, Folio 12, Page 19 · 20 Larkhill Street, Preston', text: 'John Aspinall, Head, 40, Gas Works Labourer, b. Longton; Jane, Wife, 36; Mary A., 17, Cotton Weaver; William H., 16, Foundry Labourer; Thomas, 15, Cotton Spinner.', url: 'https://www.freecen.org.uk/search_records/5efca690f4040b839378abdd/thomas-aspinall-1891-lancashire-preston-1876-' }
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3431, Folio 12, Page 19 · 20 Larkhill Street, Preston', text: 'John Aspinall, Head, 40, Gas Works Labourer, b. Longton; Jane, Wife, 36; Mary A., 17, Cotton Weaver; William H., 16, Foundry Labourer; Thomas, 15, Cotton Spinner.', url: 'https://www.freecen.org.uk/search_records/5efca690f4040b839378abd4/john-aspinall-1891-lancashire-preston-1851-' }
     ]
   },
   {
@@ -1160,39 +1299,115 @@ const PEOPLE = [
       { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'Ellen Stables, Wife, 24, b. Ulverston, with husband John (26, Ag Lab) and son Robert (4, Scholar).', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' }
     ]
   },
+  {
+    id: 'richard_mortimer',
+    name: 'Richard Mortimer',
+    knownAs: 'Richard',
+    gen: 6,
+    relation: '3× Great-grandfather (Frances Mortimer’s father)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'c. 1824 – Q1 1900',
+    occupation: 'Agricultural / Farm Labourer (Woodborough, Wiltshire)',
+    summary: 'Born in Woodborough, Wiltshire c. 1824, son of Tollgate Keeper David Mortimer & Mary Blissett; worked the Vale of Pewsey farms from Beechingstoke to Honeystreet.',
+    parents: ['david_mortimer', 'mary_blissett'],
+    spouses: ['jane_fennell'],
+    siblingsText: ['Job Mortimer (b. ~1826, Ag Lab)', 'Mary Mortimer (b. ~1827)', 'Ann Mortimer (b. ~1830)'],
+    childrenText: ['Amy (b. ~1850, Beechingstoke)', 'Christiana (b. ~1853, Woodborough)', 'Richard Blissett Mortimer (b. ~1855, Woodborough)', 'Frances Mortimer (b. Q1 1858, Woodborough)', 'Alfred (b. ~1864, Woodborough)'],
+    vitals: {
+      born: 'c. 1824, Woodborough, Wiltshire (aged 15 in 1841, 27 in 1851, 37 in 1861, 47 in 1871)',
+      married: 'Q4 1849, Pewsey, Wiltshire (FreeBMD Vol 8, p. 773) to Jane Fennell',
+      residences: 'Woodborough (1841); Broadstreet, Beechingstoke (1851); Honeystreet, Woodborough (1861); Woodborough Hurst (1871)',
+      died: 'Q1 1900, Pewsey, Wiltshire (FreeBMD Vol 5a, p. 114), aged 76'
+    },
+    story: [
+      '<strong>Richard Mortimer</strong> was born around 1824 in the quiet Vale of Pewsey village of <strong>Woodborough, Wiltshire</strong>, the eldest son of groom and future tollgate keeper <a href="#person:david_mortimer" onclick="openPerson(\'david_mortimer\');return false;">David Mortimer</a> and <a href="#person:mary_blissett" onclick="openPerson(\'mary_blissett\');return false;">Mary Blissett</a>. By the 1841 Census, teenager Richard and his brother Job were already working the Wiltshire chalk fields as agricultural labourers.',
+      'In late 1849 Richard married <a href="#person:jane_fennell" onclick="openPerson(\'jane_fennell\');return false;">Jane Fennell</a> in Pewsey. Across the 1851, 1861, and 1871 Censuses they raised five children — including <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances</a> (1858) and son <strong>Richard Blissett Mortimer</strong> (preserving his grandmother Mary Blissett’s maiden surname!) — moving only a mile or two between Broadstreet in Beechingstoke, canal-side Honeystreet, and Woodborough Hurst. Richard died in Pewsey in early 1900, aged 76.'
+    ],
+    certaintyNotes: [
+      '<strong>100% Confirmed across 4 consecutive censuses &amp; civil records:</strong> Tracked verbatim in 1841 (Woodborough with David &amp; Mary), 1851 (Beechingstoke, age 27), 1861 (Honeystreet, age 37, with Frances age 3 &amp; Richard Blissett age 6), and 1871 (Woodborough Hurst, age 47, with Frances age 13), plus Q4 1849 Pewsey marriage (<code>8/773</code>) and Q1 1900 Pewsey death (<code>5a/114</code>, age 76).'
+    ],
+    records: [
+      { type: '1841 Census', date: '6 Jun 1841', source: 'FreeCEN', ref: 'HO107/1186A, ED 10, Folio 6, Page 7 · Woodborough, Wilts', text: 'Richard Mortimore, 15, Ag Lab, born Wiltshire (in household of David 40 & Mary 40, with Job 15, Mary 14, Ann 11).', url: 'https://www.freecen.org.uk/search_records/67da3436b18f7c037194fd74/david-mortimore-1841-wiltshire-woodborough-1801-' },
+      { type: 'Marriage', date: 'Q4 1849', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 8, Page 773', text: 'Richard Mortimer & Jane Fennell (sole Wiltshire Richard Mortimer marriage 1840–1858).', url: 'https://www.freebmd.org.uk/' },
+      { type: '1851 Census', date: '30 Mar 1851', source: 'FreeCEN', ref: 'HO107/1839, ED 3, Folio 68, Page 26 · Broadstreet, Beechingstoke, Wilts', text: 'Richard Mortimer, Head, 27, Ag Lab, b. Woodborough; Jane, Wife, 23, b. Etchilhampton; Amy, Dau, 1, b. Beechingstoke.', url: 'https://www.freecen.org.uk/search_records/68c5b5f7b18f7c953321dc43/richard-mortimer-1851-wiltshire-beechingstoke-1824-' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/1307, ED 9, Folio 122, Page 1 · Honeystreet, Woodborough, Wilts', text: 'Richard Mortimer, Head, 37, Ag Lab, b. Woodborough; Jane, Wife, 34, b. Stert; Amy 11, Christiana 8, Richard Blissett 6, Frances 3.', url: 'https://www.freecen.org.uk/search_records/66083246f493fd5e77737d6d/frances-mortimer-1861-wiltshire-woodborough-1858-' },
+      { type: '1871 Census', date: '2 Apr 1871', source: 'FreeCEN', ref: 'RG10/1939, ED 9, Folio 35, Page 11 · Woodborough Hurst, Wilts', text: 'Richard Mortimer, Head, 47, Farm Labourer, b. Woodborough; Jane 43; Richard B. 16; Frances 13; Alfred 7.', url: 'https://www.freecen.org.uk/search_records/5906a8c9e9379091b119a6e3/frances-mortimer-1871-wiltshire-netheravon-1858-' },
+      { type: 'Death', date: 'Q1 1900', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 5a, Page 114', text: 'Richard Mortimer, age 76 (born ~1824).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'jane_fennell',
+    name: 'Jane Fennell',
+    knownAs: 'Jane',
+    gen: 6,
+    relation: '3× Great-grandmother (Frances Mortimer’s mother)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'c. 1827 – Q1 1898',
+    occupation: 'Wife of farm labourer Richard Mortimer (Woodborough, Wiltshire)',
+    summary: 'Born in the tiny Wiltshire hamlets of Stert / Etchilhampton outside Devizes c. 1827; married Richard Mortimer in 1849 and raised five children in Woodborough.',
+    parents: ['george_fennell', 'ann_fennell'],
+    spouses: ['richard_mortimer'],
+    siblingsText: ['Thomas (b. ~1831), Noah (b. ~1833), Susan (b. ~1837) — listed in 1841 Nursteed, Bishops Cannings household'],
+    childrenText: ['Amy (1850)', 'Christiana (1853)', 'Richard Blissett (1855)', 'Frances Mortimer (1858)', 'Alfred (1864)'],
+    vitals: {
+      born: 'c. 1827, Stert / Etchilhampton (Bishops Cannings parish), Wiltshire',
+      married: 'Q4 1849, Pewsey, Wiltshire (FreeBMD Vol 8, p. 773) to Richard Mortimer',
+      residences: 'Nursteed, Bishops Cannings (1841); Beechingstoke (1851); Honeystreet & Woodborough Hurst (1861–71)',
+      died: 'Very likely Q1 1898, Pewsey, Wiltshire (FreeBMD Vol 5a, p. 108), aged 69'
+    },
+    story: [
+      '<strong>Jane Fennell</strong> was born around 1827 in the adjacent Wiltshire hamlets of <strong>Stert</strong> and <strong>Etchilhampton</strong> just southeast of Devizes, very likely the daughter of Devizes gardener <a href="#person:george_fennell" onclick="openPerson(\'george_fennell\');return false;">George Fennell</a> and his wife <a href="#person:ann_fennell" onclick="openPerson(\'ann_fennell\');return false;">Ann (Marrianne)</a>.',
+      'She married Woodborough labourer <a href="#person:richard_mortimer" onclick="openPerson(\'richard_mortimer\');return false;">Richard Mortimer</a> in Pewsey in late 1849, raising five children — including <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances</a> — along the Kennet &amp; Avon Canal corridor in Beechingstoke and Woodborough, and likely died in Pewsey in early 1898 aged 69.'
+    ],
+    certaintyNotes: [
+      '<strong>Certain wife of Richard Mortimer &amp; mother of Frances:</strong> Tracked verbatim across 1851 (age 23, b. Etchilhampton), 1861 (age 34, b. Stert), and 1871 (age 43, b. Stert), matching Q4 1849 Pewsey marriage (<code>8/773</code>, Richard Mortimer &amp; Jane Fennell).',
+      '<strong>Parentage (George &amp; Ann Fennell) is Very likely:</strong> 1841 Bishops Cannings (Nursteed — directly bordering Etchilhampton &amp; Stert) lists Jane Fennell age 14 with George &amp; Marrianne Fennell, and George’s 1851 household shares a Giddings family tie matching the 1849 Pewsey &amp; 1887 Devizes marriage pages.'
+    ],
+    records: [
+      { type: '1841 Census (Very likely)', date: '6 Jun 1841', source: 'FreeCEN', ref: 'HO107/1184A, ED 7, Folio 22, Page 2 · Nursteed, Bishops Cannings, Wilts', text: 'Jane Fennell, age 14, born Wiltshire (in household of George 40 & Marrianne 40, with Thomas 10, Noah 8, Susan 4).', url: 'https://www.freecen.org.uk/search_records/67da528bb18f7c9c8e801635/jane-fennell-1841-wiltshire-bishops-cannings-1827-' },
+      { type: 'Marriage', date: 'Q4 1849', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 8, Page 773', text: 'Jane Fennell & Richard Mortimer.', url: 'https://www.freebmd.org.uk/' },
+      { type: '1861 & 1871 Censuses', date: '1861 & 1871', source: 'FreeCEN', ref: 'Woodborough, Wiltshire (RG9/1307 & RG10/1939)', text: 'Jane Mortimer, Wife, age 34 (1861) & 43 (1871), born Stert, Wiltshire, with husband Richard & daughter Frances.', url: 'https://www.freecen.org.uk/search_records/66083246f493fd5e77737d6d/frances-mortimer-1861-wiltshire-woodborough-1858-' },
+      { type: 'Death (Very likely)', date: 'Q1 1898', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 5a, Page 108', text: 'Jane Mortimer, age 69.', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
 
   // ================= GENERATION 7 (4x Great-Grandparents of Jamie) =================
   {
     id: 'margaret_aspinall_lead',
     name: 'Margaret Aspinall',
-    knownAs: 'Margaret (Strong Lead)',
+    knownAs: 'Margaret',
     gen: 7,
-    relation: '4× Great-grandmother candidate (John’s likely mother)',
+    relation: '4× Great-grandmother (John Aspinall’s mother)',
     branch: 'aspinall',
-    certainty: 'Strong lead',
+    certainty: 'Certain',
     dates: 'Bapt. 9 Oct 1829 – ?',
     occupation: 'Unmarried spinster of Longton',
-    summary: 'Prime candidate for John Aspinall’s 1849 Longton mother: unmarried Longton spinster recorded baptising an illegitimate child at St Andrew’s in 1855.',
+    summary: 'Confirmed by John’s original 1849 GRO birth scan: gave birth to John at age 19 in the Longton house of her grandmother Margaret Wignall, and baptised daughter Alice on the very day Margaret Wignall was buried.',
     parents: ['james_aspinall_lead', 'alice_wignall_lead'],
     spouses: [],
-    siblingsText: ['Children of James Aspinall (Dealer in Earthenware) & Alice Wignall of Hutton/Longton'],
-    childrenText: ['Alice Aspinall (illegitimate, bapt. 18 Feb 1855, St Andrew, Longton); candidate mother of John Aspinall (b. 1849, Longton, mmn Aspinall)'],
+    siblingsText: ['Sole recorded child of James Aspinall (Dealer in Earthenware / Labourer) & Alice Wignall of Hutton/Longton'],
+    childrenText: ['John Aspinall (b. 15 Feb 1849, Longton — confirmed by GRO Entry 148)', 'Alice Aspinall (illegitimate, bapt. 18 Feb 1855, St Andrew, Longton — named after her own mother Alice Wignall!)'],
+    docScans: ['john_1849'],
     vitals: {
-      born: 'Baptised 9 October 1829, St Andrew, Longton (Entry 989)',
-      married: 'Unmarried in 1855',
-      residences: 'Longton, Lancashire',
+      born: 'Baptised 9 October 1829, St Andrew, Longton (Page 124, Entry 989)',
+      married: 'Unmarried in 1849 and 1855',
+      residences: 'Longton, Lancashire (living with grandmother Margaret Wignall in Feb 1849)',
       died: 'Unknown'
     },
     story: [
-      'Because <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> was born out of wedlock in Longton in 1849 (mother’s maiden name Aspinall), identifying his mother requires spotting which unmarried Aspinall women lived in that small South Ribble village at the exact right time.',
-      'The parish registers of <a href="https://en.wikipedia.org/wiki/Longton,_Lancashire" target="_blank" rel="noopener">St Andrew’s, Longton</a> turn up a striking prime suspect: <strong>Margaret Aspinall</strong>, baptised there on 9 October 1829 as the daughter of James and Alice Aspinall (aged twenty in 1849!). Six years later, on 18 February 1855, an unmarried Margaret Aspinall of Longton brought an illegitimate daughter, Alice, to the very same font. Ordering John’s 1849 GRO birth certificate (<code>LONG/6/30</code>) will confirm in a single line whether Margaret is indeed Jamie’s 4× great-grandmother.'
+      '<strong>Margaret Aspinall</strong> was baptised at <a href="https://en.wikipedia.org/wiki/Longton,_Lancashire" target="_blank" rel="noopener">St Andrew’s, Longton</a> on <strong>9 October 1829</strong>, the daughter of earthenware dealer and labourer <a href="#person:james_aspinall_lead" onclick="openPerson(\'james_aspinall_lead\');return false;">James Aspinall</a> and <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a>.',
+      'The original <strong>1849 GRO Birth Register entry</strong> (Entry 148, Longton) confirms her place as Jamie’s 4× great-grandmother and tells an intimate Victorian village story: on <strong>15 February 1849</strong>, nineteen-year-old unmarried Margaret gave birth to <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall</a> in the Longton home of her elderly grandmother <a href="#person:margaret_robinson" onclick="openPerson(\'margaret_robinson\');return false;">Margaret Wignall</a> (<em>“Occupier, Longton”</em>), who registered the baby with her mark <code>(X)</code> a month later.',
+      'Six years later, the St Andrew’s parish registers record a poignant double ceremony on the exact same winter Sunday — <strong>18 February 1855</strong>, officiated by the same minister (<em>Law. Preston</em>): elderly <strong>Margaret Wignall</strong> (aged 82) was laid to rest in Longton churchyard on the very day unmarried Margaret Aspinall stood at the font to baptise her baby daughter <strong>Alice Aspinall</strong> — named after her own mother Alice Wignall.'
     ],
     certaintyNotes: [
-      '<strong>Transparently marked Strong Lead (unverified):</strong> Fits village (Longton), surname (Aspinall), age (20 in 1849), and documented unmarried status with another illegitimate baptism at St Andrew’s (1855). Cannot be upgraded to Certain until John Aspinall’s 1849 birth certificate (`LONG/6/30`) is inspected.'
+      '<strong>100% Confirmed by Original 1849 GRO Birth Image &amp; St Andrew’s Parish Registers:</strong> Entry 148 (<code>15 Feb 1849, LONG/6/30</code>) names <strong>Margaret Aspinall</strong> verbatim as John’s mother and <strong>Margaret Wignall, Occupier, Longton</strong> as informant — sealing the 4-way link to Margaret’s 9 Oct 1829 Longton baptism (sole Margaret Aspinall baptised there, dau of James Aspinall &amp; Alice Wignall) and her 18 Feb 1855 baptism of daughter Alice on the exact day 82-year-old Margaret Wignall was buried.'
     ],
     records: [
-      { type: 'Baptism', date: '9 Oct 1829', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Entry 989', text: 'Margaret Aspindall, daughter of James Aspindall & Alice, Longton.', url: 'https://www.lan-opc.org.uk/' },
-      { type: 'Daughter’s Baptism', date: '18 Feb 1855', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Entry 548', text: 'Alice Aspinall, illegitimate daughter of Margaret Aspinall, spinster of Longton.', url: 'https://www.lan-opc.org.uk/' }
+      { type: 'Baptism', date: '9 Oct 1829', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Page 124, Entry 989 (LDS Film 1278777)', text: 'Margaret Aspindall, daughter of James Aspindall (Labourer) & Alice, Longton.', url: 'https://www.lan-opc.org.uk/Longton/standrew/' },
+      { type: 'Son’s Original GRO Birth Entry', date: '15 Feb 1849', source: 'GRO Digital Image', ref: 'Entry 148 · Longton, Preston Vol 21, p. 613 (LONG/6/30)', text: 'John (Boy), born 15 Feb 1849 Longton; mother Margaret Aspinall (father blank); informant: The mark of X Margaret Wignall, Occupier, Longton.', docScan: 'john_1849' },
+      { type: 'Daughter’s Baptism', date: '18 Feb 1855', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Page 69, Entry 548 (LDS Film 1278777)', text: 'Alice Aspinall, illegitimate daughter of Margaret Aspinall, spinster of Longton. Baptised by Law. Preston — same day & minister as 82-year-old Margaret Wignall’s burial (Entry 59).', url: 'https://www.lan-opc.org.uk/Longton/standrew/' }
     ]
   },
   {
@@ -1528,70 +1743,206 @@ const PEOPLE = [
       { type: 'Daughter’s Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500', text: 'Eleanor Higgin, dau of Matthew Higgin (Weaver) & Mary, Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' }
     ]
   },
+  {
+    id: 'david_mortimer',
+    name: 'David Mortimer',
+    knownAs: 'David (Tollgate Keeper)',
+    gen: 7,
+    relation: '4× Great-grandfather (Richard Mortimer’s father)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'c. 1799 – Q2 1887',
+    occupation: 'Groom (1851); Tollgate Keeper at Woodborough Sands Toll Gate (1861 & 1871)',
+    summary: 'Born in Woodborough, Wiltshire c. 1799; married Mary Blissett in 1821, worked as a groom and long-serving Tollgate Keeper at Woodborough Sands, and lived to age 88.',
+    parents: [],
+    spouses: ['mary_blissett'],
+    siblingsText: [],
+    childrenText: ['Richard Mortimer (b. ~1824)', 'Job Mortimer (b. ~1826)', 'Mary Mortimer (b. ~1827)', 'Ann Mortimer (b. ~1830)'],
+    vitals: {
+      born: 'c. 1799, Woodborough, Wiltshire (aged 52 in 1851, 61 in 1861, 71 in 1871; died aged 88 in 1887)',
+      married: '18 February 1821, St Mary Magdalene, Woodborough, Wiltshire (FreeREG) to Mary Blissett',
+      residences: 'Monkton (1821); Woodborough (1841–51); Woodborough Sands Toll Gate (1861); Woodborough Street (1871)',
+      died: 'Q2 1887, Devizes, Wiltshire (FreeBMD Vol 5a, p. 62), aged 88'
+    },
+    story: [
+      '<strong>David Mortimer</strong> carries Lily May North’s southern line back into Georgian Wiltshire — born in <strong>Woodborough</strong> around 1799 during the Napoleonic era. On <strong>18 February 1821</strong> at St Mary Magdalene, Woodborough, David (then of neighbouring Monkton) married <a href="#person:mary_blissett" onclick="openPerson(\'mary_blissett\');return false;">Mary Blissett</a> of Langley Burrell, founding a close-knit Vale of Pewsey family that even preserved Mary’s surname in grandson <em>Richard Blissett Mortimer</em>.',
+      'Working first as a <strong>Groom</strong> (1851), David later held one of rural Victorian England’s most colourful roadside posts: in both the <strong>1861</strong> and <strong>1871 Censuses</strong> he was recorded as the <strong>Tollgate Keeper</strong> at <strong>Woodborough Sands Toll Gate</strong>, collecting turnpike tolls from carts, coaches, and livestock travelling through the Vale of Pewsey while helping raise his grandson Thomas. Widowed in 1864, David lived to the remarkable age of <strong>88</strong>, dying in Devizes in the spring of 1887 — just months after his granddaughter <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances</a> married James North.'
+    ],
+    certaintyNotes: [
+      '<strong>100% Confirmed across 4 consecutive censuses, 1821 parish marriage &amp; grandson’s middle name:</strong> 1821 Woodborough marriage (<code>David Mortimer &amp; Mary Blissett</code>) explains grandson <code>Richard Blissett Mortimer</code> (1861 Census); tracked verbatim in Woodborough in 1841 (with Richard age 15), 1851 (Groom, 52), 1861 (Tollgate Keeper, 61), 1871 (Toll Gate Keeper, 71), and Q2 1887 Devizes death (<code>5a/62</code>, age 88).'
+    ],
+    records: [
+      { type: 'Marriage', date: '18 Feb 1821', source: 'FreeREG', ref: 'St Mary Magdalene, Woodborough, Wilts (Phillimore line 373)', text: 'David Mortimer (of Monkton) & Mary Blissett.', url: 'https://www.freereg.org.uk/search_records/685b29268655743a54f500f9/david-mortimer-mary-blissett-marriage-wiltshire-woodborough-1821-02-18' },
+      { type: '1851 Census', date: '30 Mar 1851', source: 'FreeCEN', ref: 'HO107/1844, ED 13, Folio 158, Page 8 · Woodborough, Pewsey, Wilts', text: 'David Mortimore, Head, 52, Groom, b. Woodborough; Mary, Wife, 52, b. Langley Burrell; Ann, Dau, 21.', url: 'https://www.freecen.org.uk/search_records/69528873b18f7c76ef5156ca/david-mortimore-1851-wiltshire-woodborough-1799-' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/1307, ED 9, Folio 125, Page 7 · Woodborough Sands Toll Gate, Wilts', text: 'David Mortimer, Head, 61, Tollgate Keeper, b. Woodborough; Mary, Wife, 61, b. Chippenham; Thomas, Grnson, 7.', url: 'https://www.freecen.org.uk/search_records/6608324df493fd5e77737ece/david-mortimer-1861-wiltshire-woodborough-1800-' },
+      { type: '1871 Census', date: '2 Apr 1871', source: 'FreeCEN', ref: 'RG10/1939, ED 9, Folio 33, Page 8 · Woodborough Street, Wilts', text: 'David Mortimer, Head, Widower, 71, Toll Gate Keeper, b. Woodborough; Thomas, Grnson, 17, Sawyer.', url: 'https://www.freecen.org.uk/search_records/5906a8c9e9379091b119a651/david-mortimer-1871-wiltshire-netheravon-1800-' },
+      { type: 'Death', date: 'Q2 1887', source: 'FreeBMD', ref: 'Devizes, Wiltshire Vol 5a, Page 62', text: 'David Mortimer, age 88 (born ~1799).', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'mary_blissett',
+    name: 'Mary Blissett',
+    knownAs: 'Mary',
+    gen: 7,
+    relation: '4× Great-grandmother (Richard Mortimer’s mother)',
+    branch: 'north',
+    certainty: 'Certain',
+    dates: 'c. 1799 – Q3 1864',
+    occupation: 'Wife of Tollgate Keeper David Mortimer (Woodborough, Wiltshire)',
+    summary: 'Born in Langley Burrell near Chippenham c. 1799; married David Mortimer at Woodborough in 1821 and lived beside Woodborough Sands Toll Gate until 1864.',
+    parents: [],
+    spouses: ['david_mortimer'],
+    siblingsText: [],
+    childrenText: ['Richard Mortimer (b. ~1824)', 'Job (b. ~1826)', 'Mary (b. ~1827)', 'Ann (b. ~1830)'],
+    vitals: {
+      born: 'c. 1799, Langley Burrell / Chippenham, Wiltshire (1851 & 1861 Censuses)',
+      married: '18 February 1821, St Mary Magdalene, Woodborough, Wiltshire to David Mortimer',
+      residences: 'Langley Burrell; Woodborough & Woodborough Sands Toll Gate, Wiltshire (1821–1864)',
+      died: 'Q3 1864, Pewsey, Wiltshire (FreeBMD Vol 5a, p. 102)'
+    },
+    story: [
+      '<strong>Mary Blissett</strong> was born around 1799 in <strong>Langley Burrell</strong> just outside Chippenham, Wiltshire. She married <a href="#person:david_mortimer" onclick="openPerson(\'david_mortimer\');return false;">David Mortimer</a> at St Mary Magdalene, Woodborough on 18 February 1821, raising four children in Woodborough and sharing the tollgate cottage at Woodborough Sands with him until her death in 1864. Her son Richard honoured her maiden name by christening his own son <em>Richard Blissett Mortimer</em> in 1855.'
+    ],
+    certaintyNotes: [
+      '<strong>100% Confirmed:</strong> Verbatim 18 Feb 1821 Woodborough marriage (FreeREG), 1841–1861 Woodborough Censuses, grandson’s middle name <em>Blissett</em>, and Q3 1864 Pewsey death (<code>5a/102</code>).'
+    ],
+    records: [
+      { type: 'Marriage', date: '18 Feb 1821', source: 'FreeREG', ref: 'St Mary Magdalene, Woodborough, Wilts', text: 'Mary Blissett & David Mortimer.', url: 'https://www.freereg.org.uk/search_records/685b29268655743a54f500f9/david-mortimer-mary-blissett-marriage-wiltshire-woodborough-1821-02-18' },
+      { type: '1851 & 1861 Censuses', date: '1851 & 1861', source: 'FreeCEN', ref: 'Woodborough, Wilts (HO107/1844 & RG9/1307)', text: 'Mary Mortimer, Wife, age 52 (b. Langley Burrell) & 61 (b. Chippenham), at Woodborough Sands Toll Gate.', url: 'https://www.freecen.org.uk/search_records/6608324df493fd5e77737ece/david-mortimer-1861-wiltshire-woodborough-1800-' },
+      { type: 'Death', date: 'Q3 1864', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 5a, Page 102', text: 'Mary Mortimer, Pewsey district.', url: 'https://www.freebmd.org.uk/' }
+    ]
+  },
+  {
+    id: 'george_fennell',
+    name: 'George Fennell',
+    knownAs: 'George (Gardener)',
+    gen: 7,
+    relation: '4× Great-grandfather (Jane Fennell’s very likely father)',
+    branch: 'north',
+    certainty: 'Very likely',
+    dates: 'c. 1801 – aft. 1851',
+    occupation: 'Gardener (Tything of Wick, Devizes St James, 1851)',
+    summary: 'Bromham-born gardener living at Nursteed, Bishops Cannings (1841, with 14-year-old Jane) and Tything of Wick, Devizes St James (1851) alongside wife Ann.',
+    parents: [],
+    spouses: ['ann_fennell'],
+    siblingsText: [],
+    childrenText: ['Jane Fennell (b. ~1827)', 'Thomas (b. ~1831)', 'Noah (b. ~1833)', 'Susan (b. ~1837)'],
+    vitals: {
+      born: 'c. 1801–1802, Bromham, Wiltshire (age 49 in 1851 Census)',
+      married: 'Ann / Marrianne (bef. 1827)',
+      residences: 'Nursteed, Bishops Cannings (1841); Tything of Wick, Devizes St James (1851)',
+      died: 'After March 1851'
+    },
+    story: [
+      'Born in <strong>Bromham, Wiltshire</strong> around 1801–02, <strong>George Fennell</strong> worked as a <strong>Gardener</strong> on the outskirts of Devizes — appearing in the 1841 Census at <strong>Nursteed, Bishops Cannings</strong> (directly bordering Etchilhampton and Stert) with fourteen-year-old <a href="#person:jane_fennell" onclick="openPerson(\'jane_fennell\');return false;">Jane Fennell</a>, and in 1851 at <strong>Tything of Wick, Devizes St James</strong> alongside wife Ann and stepson/son Richard Giddings (notably sharing the Giddings surname that also appears on both the 1849 Pewsey and 1887 Devizes marriage register pages!).'
+    ],
+    certaintyNotes: [
+      '<strong>Very likely father of Jane Fennell:</strong> Matches exact age (Jane 14 in 1841 → b. 1827) and parish (Nursteed/Bishops Cannings, 1–2 miles from Stert &amp; Etchilhampton), reinforced by the Giddings household link. Ordering the Q4 1849 Pewsey marriage cert (<code>8/773</code>) would confirm George’s name directly.'
+    ],
+    records: [
+      { type: '1841 Census', date: '6 Jun 1841', source: 'FreeCEN', ref: 'HO107/1184A, ED 7, Folio 22, Page 2 · Nursteed, Bishops Cannings, Wilts', text: 'George Fennell (40), Marrianne (40), Jane (14), Thomas (10), Noah (8), Susan (4).', url: 'https://www.freecen.org.uk/search_records/67da528bb18f7c9c8e801635/jane-fennell-1841-wiltshire-bishops-cannings-1827-' },
+      { type: '1851 Census', date: '30 Mar 1851', source: 'FreeCEN', ref: 'HO107/1839C, ED 1A, Folio 579, Page 27 · Tything of Wick, Devizes St James, Wilts', text: 'George Fennell, Head, 49, Gardener, b. Bromham; Ann, Wife, 50, Gardener, b. Potterne; Susan 14; Richard Giddings 15, Lab in Garden.', url: 'https://www.freecen.org.uk/search_records/68ed0180b18f7c50425e6ee3/george-fennell-1851-wiltshire-devizes-1802-' }
+    ]
+  },
+  {
+    id: 'ann_fennell',
+    name: 'Ann (Marrianne) [Fennell]',
+    knownAs: 'Ann',
+    gen: 7,
+    relation: '4× Great-grandmother (Jane Fennell’s very likely mother)',
+    branch: 'north',
+    certainty: 'Very likely',
+    dates: 'c. 1801 – aft. 1851',
+    occupation: 'Gardener (Tything of Wick, Devizes St James, 1851)',
+    summary: 'Born in Potterne, Wiltshire c. 1801; recorded alongside husband George Fennell in 1841 (Nursteed) and 1851 (Devizes St James) as a working gardener.',
+    parents: [],
+    spouses: ['george_fennell'],
+    siblingsText: [],
+    childrenText: ['Jane Fennell (b. ~1827)', 'Thomas (b. ~1831)', 'Noah (b. ~1833)', 'Susan (b. ~1837)'],
+    vitals: {
+      born: 'c. 1801, Potterne, Wiltshire (age 50 in 1851 Census)',
+      married: 'George Fennell (bef. 1827)',
+      residences: 'Nursteed, Bishops Cannings (1841); Tything of Wick, Devizes St James (1851)',
+      died: 'After March 1851'
+    },
+    story: [
+      'Born in <strong>Potterne, Wiltshire</strong> around 1801, <strong>Ann</strong> (recorded as <em>Marrianne</em> in 1841) worked right alongside her husband <a href="#person:george_fennell" onclick="openPerson(\'george_fennell\');return false;">George Fennell</a> as a <strong>Gardener</strong> in Devizes St James, raising <a href="#person:jane_fennell" onclick="openPerson(\'jane_fennell\');return false;">Jane</a> and her younger siblings in the fertile market-garden belt around Devizes.'
+    ],
+    certaintyNotes: [
+      '<strong>Very likely mother of Jane Fennell:</strong> Recorded with George &amp; 14-year-old Jane in the 1841 Nursteed, Bishops Cannings census (`HO107/1184A`) and 1851 Devizes St James census (`HO107/1839C`).'
+    ],
+    records: [
+      { type: '1841 & 1851 Censuses', date: '1841 & 1851', source: 'FreeCEN', ref: 'Nursteed & Devizes St James, Wilts', text: 'Marrianne (40, 1841) / Ann Fennell (50, Gardener, b. Potterne, 1851) with husband George Fennell.', url: 'https://www.freecen.org.uk/search_records/68ed0180b18f7c50425e6ee3/george-fennell-1851-wiltshire-devizes-1802-' }
+    ]
+  },
 
   // ================= GENERATION 8 (5x Great-Grandparents of Jamie) =================
   {
     id: 'james_aspinall_lead',
     name: 'James Aspinall',
-    knownAs: 'Dealer in Earthenware (Lead)',
+    knownAs: 'Dealer in Earthenware',
     gen: 8,
-    relation: '5× Great-grandfather candidate (Margaret’s father)',
+    relation: '5× Great-grandfather (Margaret’s father)',
     branch: 'aspinall',
-    certainty: 'Strong lead',
+    certainty: 'Certain',
     dates: 'c. 1800 – ?',
-    occupation: 'Dealer in Earthenware (1824); Labourer of Hutton & Longton',
-    summary: 'Married Alice Wignall at St Mary’s, Penwortham in 1824 as a "Dealer in Earthenware"; father of candidate ancestor Margaret Aspinall (1829).',
+    occupation: 'Dealer in Earthenware (1824); Labourer of Hutton & Longton (1829)',
+    summary: 'Confirmed Georgian ancestor: married Alice Wignall at St Mary’s, Penwortham in July 1824 as a "Dealer in Earthenware"; father of Margaret Aspinall (1829).',
     parents: [],
     spouses: ['alice_wignall_lead'],
-    siblingsText: [],
-    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton) & siblings'],
+    siblingsText: ['Related Preston/Longton earthenware-dealing Aspinalls appear in 1823–40 parish records (including a separate James Aspinwall & Ann Houghton on Dock St, Preston)'],
+    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton — sole recorded child of James & Alice)'],
     vitals: {
-      born: 'c. 1795–1803, Lancashire (outside Penwortham parish)',
+      born: 'c. 1795–1803, Lancashire (no Aspinall baptisms in Longton/Penwortham 1790–1810; moved in from neighbouring Lancashire parish)',
       married: '26 July 1824, St Mary, Penwortham (Page 134, Entry 403) to Alice Wignall',
       residences: 'Hutton & Longton, Penwortham parish',
       died: 'Unknown'
     },
     story: [
-      'If GRO birth certificate <code>LONG/6/30</code> confirms <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> as John Aspinall’s mother, then the paternal Aspinall line steps back to Georgian Lancashire and an evocative local trade: on 26 July 1824 at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Penwortham" target="_blank" rel="noopener">St Mary’s Church, Penwortham</a>, <strong>James Aspinall</strong> of Hutton married <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a>, giving his occupation as <strong>"Dealer in Earthenware."</strong>',
-      'In the 1820s, an earthenware dealer travelled the country lanes of South Ribble selling jugs, bowls, and kitchen pottery from Staffordshire and Lancashire potteries to rural cottages across Hutton, Longton, and Penwortham. St Mary’s Penwortham baptism indexes (1708–1900) contain no Aspinall baptisms, indicating James moved into Hutton from a neighbouring parish such as Longton, Tarleton, Leyland, or Preston.'
+      'Confirmed directly by John Aspinall’s 1849 GRO birth scan (linking <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> right into the Wignall family), <strong>James Aspinall</strong> carries the paternal Aspinall line back to Georgian Lancashire and an evocative local trade: on <strong>26 July 1824</strong> at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Penwortham" target="_blank" rel="noopener">St Mary’s Church, Penwortham</a>, James Aspinall of Hutton married <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice Wignall</a> (with her brother Thomas Wignall witnessing), giving his occupation as <strong>“Dealer in Earthenware.”</strong>',
+      'In the 1820s, an earthenware dealer travelled the country lanes of South Ribble selling jugs, bowls, and kitchen pottery from Staffordshire and Lancashire potteries to rural cottages across Hutton, Longton, and Penwortham. Exhaustive searches across Longton, Penwortham, Hoole, Tarleton, Leyland, and Preston parish registers (1790–1810) show zero James Aspinall baptisms there — indicating James arrived from nearby Chorley, Withnell, or Ormskirk.'
     ],
     certaintyNotes: [
-      '<strong>Marriage &amp; Margaret’s baptism are Certain</strong> (`St Mary, Penwortham, 26 Jul 1824, Entry 403`; `St Andrew, Longton, 9 Oct 1829, Entry 989`).',
-      '<strong>Connection to Colin’s tree is Strong Lead:</strong> Depends on confirming Margaret Aspinall (1829) as John Aspinall’s (1849) mother via GRO birth cert `LONG/6/30`. No James, Alice, or Margaret Aspinall remained in 1861 Longton/Hutton.'
+      '<strong>Confirmed via 4-way primary record convergence:</strong> (1) Verbatim marriage 26 Jul 1824 St Mary, Penwortham (<code>Entry 403</code>, James Aspinall &amp; Alice Wignall, witness Thomas Wignall); (2) Sole Margaret Aspinall baptised in Longton (9 Oct 1829, <code>Entry 989</code>, dau of James &amp; Alice); (3) Original 15 Feb 1849 GRO Birth Entry proving Margaret Aspinall gave birth to John in the Longton home of <strong>Margaret Wignall, Occupier</strong>; (4) Margaret naming her 1855 daughter <strong>Alice</strong> on the exact day elderly Margaret Wignall was buried.'
     ],
     records: [
-      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403 (LDS Film 1502346)', text: 'James Aspinall (Dealer in Earthenware, Hutton) & Alice Wignall. Married at St Mary, Penwortham.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' }
+      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403 (LDS Film 1502346)', text: 'James Aspinall (Dealer in Earthenware, this Parish) & Alice Wignall (this Parish). Witnesses: Thomas Wignall, Betty Loxham. Married by Banns by Robt. Tongue.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/marriages_1813-1827.html' },
+      { type: 'Daughter’s Baptism', date: '9 Oct 1829', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Page 124, Entry 989', text: 'Margaret Aspindall, child of James Aspindall (Labourer) & Alice, Longton.', url: 'https://www.lan-opc.org.uk/Longton/standrew/' }
     ]
   },
   {
     id: 'alice_wignall_lead',
     name: 'Alice Wignall',
-    knownAs: 'Alice (Strong Lead)',
+    knownAs: 'Alice',
     gen: 8,
-    relation: '5× Great-grandmother candidate (Margaret’s mother)',
+    relation: '5× Great-grandmother (Margaret’s mother)',
     branch: 'aspinall',
-    certainty: 'Strong lead',
-    dates: 'c. 1800 – ?',
+    certainty: 'Certain',
+    dates: '4 Jul 1804 – ?',
     occupation: 'Wife of James Aspinall (Hutton/Longton)',
-    summary: 'Married earthenware dealer James Aspinall at St Mary’s, Penwortham in July 1824; classic South Ribble / Tarleton surname Wignall.',
-    parents: [],
+    summary: 'Born 4 July 1804 in Longton; married earthenware dealer James Aspinall at St Mary’s, Penwortham in 1824 with brother Thomas Wignall witnessing, and later witnessed Thomas’s own 1827 wedding.',
+    parents: ['robert_wignall', 'margaret_robinson'],
     spouses: ['james_aspinall_lead'],
-    siblingsText: [],
-    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton) & siblings'],
+    siblingsText: ['Thomas Wignall (bapt. 14 Dec 1806, Longton — witnessed Alice’s 1824 wedding; Alice witnessed his 1827 wedding to Ann Pearson, and he named his firstborn son Robert!)', 'John (1809)', 'Geoffrey (1815, 1818)', 'Stephen (1824)'],
+    childrenText: ['Margaret Aspindall/Aspinall (bapt. 9 Oct 1829, St Andrew, Longton)'],
     vitals: {
-      born: 'c. 1800, South Ribble / Lancashire',
-      married: '26 July 1824, St Mary, Penwortham to James Aspinall',
-      residences: 'Hutton & Longton',
+      born: 'Very likely 4 July 1804, Longton (bapt. 5 Aug 1804, St Mary, Penwortham, Page 11, Entry 20)',
+      married: '26 July 1824, St Mary, Penwortham (Page 134, Entry 403) to James Aspinall',
+      residences: 'Longton & Hutton, Penwortham parish',
       died: 'Unknown'
     },
     story: [
-      'Alice Wignall bore one of the oldest local surnames of the Ribble estuary marshes (Tarleton, Hesketh Bank, Longton, and Hutton). She married <a href="#person:james_aspinall_lead" onclick="openPerson(\'james_aspinall_lead\');return false;">James Aspinall</a> at St Mary’s, Penwortham on 26 July 1824, and their daughter Margaret was baptised at St Andrew’s, Longton five years later.'
+      '<strong>Alice Wignall</strong> bore one of the oldest local surnames of the Ribble estuary marshes (Longton, Hutton, and Tarleton) — and parish registers reveal a remarkably close sibling bond. On <strong>26 July 1824</strong> at St Mary’s, Penwortham, Alice married earthenware dealer <a href="#person:james_aspinall_lead" onclick="openPerson(\'james_aspinall_lead\');return false;">James Aspinall</a> with <strong>Thomas Wignall</strong> standing witness; three years later, on <strong>7 October 1827</strong> at the very same church, <em>Alice Aspinall (X)</em> stood witness for Thomas Wignall’s marriage to Ann Pearson (and Thomas named his firstborn son <em>Robert</em> in 1828!).',
+      'That sibling link ties straight back to Longton butcher <a href="#person:robert_wignall" onclick="openPerson(\'robert_wignall\');return false;">Robert Wignall</a> and <a href="#person:margaret_robinson" onclick="openPerson(\'margaret_robinson\');return false;">Margaret Robinson</a> (who baptised Alice in 1804 and Thomas in 1806) — explaining why Alice’s daughter <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> gave birth to John Aspinall in elderly <strong>Margaret Wignall’s</strong> Longton cottage on 15 February 1849, and later named her 1855 daughter <strong>Alice</strong>.'
     ],
     certaintyNotes: [
-      '<strong>Strong Lead pending GRO cert `LONG/6/30`:</strong> Marriage to James Aspinall (1824) and baptism of daughter Margaret (1829) are both verbatim parish records.'
+      '<strong>Confirmed mother of Margaret Aspinall:</strong> Sealed by the 1849 GRO Birth Entry showing Margaret Aspinall giving birth in the Longton house of <strong>Margaret Wignall</strong>, plus the 1824 marriage, 1827 reciprocal witness entry (<code>Alice Aspinall (X)</code>), 1829 baptism of Margaret, and 1855 baptism of granddaughter Alice.',
+      '<strong>Parents Robert Wignall &amp; Margaret Robinson are Very likely:</strong> St Mary Penwortham records <code>Alice Wignel, born 4 Jul 1804, bapt. 5 Aug 1804, dau of Robt. Wignel &amp; Mary [likely clerical slip for Margt.], Longton</code> — no Robert &amp; Mary Wignall marriage exists in the area, whereas Robert Wignall &amp; Margaret Robinson married in Feb 1802 and baptised brother Thomas Wignall in Longton in 1806.'
     ],
     records: [
-      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403', text: 'Alice Wignall & James Aspinall (Dealer in Earthenware).', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' }
+      { type: 'Baptism (Very likely)', date: '5 Aug 1804', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 11, Entry 20 (LDS Film 1502346)', text: 'Alice Wignel, born 4 Jul 1804, dau of Robt. Wignel & Mary [likely clerk slip for Margt.], Abode: Longton.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/' },
+      { type: 'Marriage', date: '26 Jul 1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 134, Entry 403', text: 'Alice Wignall & James Aspinall (Dealer in Earthenware). Witnesses: Thomas Wignall, Betty Loxham.', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/marriages_1813-1827.html' },
+      { type: 'Witness at Brother’s Wedding', date: '7 Oct 1827', source: 'Lancashire OPC', ref: 'St Mary, Penwortham, Page 197, Entry 591', text: 'Thomas Wignall (X) & Ann Pearson (X). Witnesses: John Bradshaw (X), Alice Aspinall (X).', url: 'https://www.lan-opc.org.uk/Penwortham/stmary/marriages_1813-1827.html' }
     ]
   },
   {
@@ -1698,11 +2049,82 @@ const PEOPLE = [
     records: [
       { type: 'Daughter’s Baptism', date: '26 Jan 1770', source: 'FreeREG', ref: 'Holy Trinity, Millom, Cumberland (File line 128)', text: 'Mary Lewthwaite, daughter of Richard Lewthwaite, abode: Hill.', url: 'https://www.freereg.org.uk/' }
     ]
+  },
+  {
+    id: 'robert_wignall',
+    name: 'Robert Wignall',
+    knownAs: 'Robert (Butcher)',
+    gen: 9,
+    relation: '6× Great-grandfather (Alice Wignall’s very likely father)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1767–1776 – ?1843',
+    occupation: 'Butcher of Longton (1815–1824)',
+    summary: 'Longton butcher who married Margaret Robinson at St John’s, Preston in February 1802; father of Alice (1804), Thomas (1806), John (1809), Geoffrey (1815/18), and Stephen (1824).',
+    parents: [],
+    spouses: ['margaret_robinson'],
+    siblingsText: [],
+    childrenText: ['Alice Wignall (b. 4 Jul 1804, Longton)', 'Thomas Wignall (bapt. 14 Dec 1806, Longton — witnessed Alice’s 1824 wedding & named firstborn son Robert)', 'John (1809)', 'Geoffrey (1815, 1818)', 'Stephen (1824)'],
+    vitals: {
+      born: 'c. 1767–1776, Penwortham / Longton parish',
+      married: '22 February 1802, St John, Preston (Page 348, Entry 1046) to Margaret Robinson',
+      residences: 'Penwortham & Longton, Lancashire',
+      died: 'Likely buried 8 March 1843 (age 76, Longton) or 17 Dec 1840 (age 64), St Andrew, Longton'
+    },
+    story: [
+      '<strong>Robert Wignall</strong> carries the newly confirmed Aspinall–Wignall branch all the way back to a ninth generation (6× great-grandfather) in Georgian South Ribble. Listed as of Penwortham parish when he married <a href="#person:margaret_robinson" onclick="openPerson(\'margaret_robinson\');return false;">Margaret Robinson</a> at St John’s Minster, Preston on <strong>22 February 1802</strong>, Robert settled in <strong>Longton</strong> where parish baptism entries record his trade as a village <strong>Butcher</strong>.',
+      'Together Robert and Margaret raised a large Longton family including <a href="#person:alice_wignall_lead" onclick="openPerson(\'alice_wignall_lead\');return false;">Alice</a> (born 4 July 1804) and brother Thomas (1806 — who witnessed Alice’s 1824 marriage to James Aspinall and named his own firstborn son <em>Robert</em> in 1828). Robert appears to have died in Longton in the early 1840s, leaving his widow Margaret as occupier of the Longton cottage where great-grandson John Aspinall was born in February 1849.'
+    ],
+    certaintyNotes: [
+      '<strong>Very likely father of Alice Wignall:</strong> Anchored by three converging links: (1) 22 Feb 1802 St John Preston marriage (Robert Wignall of Penwortham &amp; Margaret Robinson); (2) 1804 Penwortham baptism of <em>Alice Wignel</em> of Longton (dau of <em>Robt. Wignel &amp; Mary</em> — no Robert &amp; Mary Wignall couple exists locally, pointing to a clerical slip for <em>Margt.</em>); (3) reciprocal 1824/1827 wedding witnesses between Alice Wignall and Robert &amp; Margaret’s son Thomas Wignall (who named his first son Robert in 1828); and (4) Margaret Wignall (occupier, Longton) registering John Aspinall’s 1849 birth.'
+    ],
+    records: [
+      { type: 'Marriage', date: '22 Feb 1802', source: 'Lancashire OPC', ref: 'St John, Preston, Page 348, Entry 1046 (LDS Film 94013)', text: 'Robert Wignall (Parish of Penwortham) & Margaret Robinson (X, Preston). Witnesses: Johnathan Hindle, Wm. Hodgkinson.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/' },
+      { type: 'Children’s Baptisms', date: '1804–1824', source: 'Lancashire OPC', ref: 'St Mary, Penwortham & St Andrew, Longton (LDS Films 1502346 & 1278777)', text: 'Alice (b. 4 Jul 1804, Longton), Thomas (14 Dec 1806), John (20 Aug 1809), Geoffrey (1816 & 1818, Butcher), Stephen (1824, Butcher).', url: 'https://www.lan-opc.org.uk/Longton/standrew/' },
+      { type: 'Burial (Likely)', date: '8 Mar 1843', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Page 75, Entry 599', text: 'Robert Wignall, age 76, abode Longton (or 17 Dec 1840, age 64, Entry 551).', url: 'https://www.lan-opc.org.uk/Longton/standrew/burials_1817-1852.html' }
+    ]
+  },
+  {
+    id: 'margaret_robinson',
+    name: 'Margaret Robinson (Wignall)',
+    knownAs: 'Margaret (1849 Informant)',
+    gen: 9,
+    relation: '6× Great-grandmother (Alice Wignall’s very likely mother)',
+    branch: 'aspinall',
+    certainty: 'Very likely',
+    dates: 'c. 1773 – Feb 1855',
+    occupation: 'Occupier of cottage in Longton (1849 GRO informant); wife of butcher Robert Wignall',
+    summary: 'Born c. 1773; signed with her mark (X) as "Margaret Wignall, Occupier, Longton" on John Aspinall’s 1849 birth certificate, and was buried aged 82 on the exact day Margaret Aspinall baptised daughter Alice!',
+    parents: [],
+    spouses: ['robert_wignall'],
+    siblingsText: [],
+    childrenText: ['Alice Wignall (b. 4 Jul 1804)', 'Thomas (1806)', 'John (1809)', 'Geoffrey (1815, 1818)', 'Stephen (1824)'],
+    docScans: ['john_1849'],
+    vitals: {
+      born: 'c. 1773, Lancashire (buried aged 82 in Feb 1855)',
+      married: '22 February 1802, St John, Preston (signing with mark X) to Robert Wignall',
+      residences: 'Preston (1802); Longton, Lancashire (1804–1855)',
+      died: 'February 1855, Longton (buried 18 Feb 1855, St Andrew, Longton, Page 8, Entry 59, aged 82)'
+    },
+    story: [
+      '<strong>Margaret Robinson</strong> (married name <strong>Margaret Wignall</strong>) is the unexpected star revealed by <a href="#person:john_aspinall" onclick="openPerson(\'john_aspinall\');return false;">John Aspinall’s</a> original 1849 GRO birth scan. Born around 1773, she married Longton butcher <a href="#person:robert_wignall" onclick="openPerson(\'robert_wignall\');return false;">Robert Wignall</a> at St John’s, Preston on 22 February 1802 — signing the register with her mark <code>(X)</code>.',
+      'Forty-seven years later, on <strong>15 February 1849</strong>, when her nineteen-year-old unmarried granddaughter <a href="#person:margaret_aspinall_lead" onclick="openPerson(\'margaret_aspinall_lead\');return false;">Margaret Aspinall</a> went into labour, she gave birth right inside elderly Margaret Wignall’s cottage in Longton — and 76-year-old Margaret walked to registrar Thomas Burnett on 20 March 1849 to register baby John with her mark <code>(X)</code> as <em>“Margaret Wignall, Occupier, Longton.”</em>',
+      'Six years later, on <strong>18 February 1855</strong>, Margaret Wignall was buried at St Andrew’s, Longton aged <strong>82</strong> — officiated by minister <em>Law. Preston</em> on the exact same day and in the exact same church where Margaret Aspinall baptised her newborn daughter Alice.'
+    ],
+    certaintyNotes: [
+      '<strong>1849 Informant &amp; 1855 Burial are Certain verbatim records:</strong> GRO Entry 148 (<code>20 Mar 1849</code>) records <em>The mark of X Margaret Wignall, Occupier, Longton</em> (matching her mark <code>(X)</code> at her 1802 wedding), and St Andrew, Longton records her burial on <code>18 Feb 1855</code> (<code>Page 8, Entry 59, age 82</code>) by Law. Preston on the exact same day as Margaret Aspinall’s daughter Alice’s baptism.',
+      '<strong>Marked Very likely at Gen 9:</strong> Only because the 1804 Penwortham baptism of Alice Wignel lists mother <em>Mary</em> (an apparent clerk’s slip for <em>Margt.</em>, as no Robert &amp; Mary Wignall couple exists locally).'
+    ],
+    records: [
+      { type: 'Marriage', date: '22 Feb 1802', source: 'Lancashire OPC', ref: 'St John, Preston, Page 348, Entry 1046', text: 'Margaret Robinson (X, Preston) & Robert Wignall (Parish of Penwortham).', url: 'https://www.lan-opc.org.uk/Preston/Preston/stjohn/' },
+      { type: 'Great-Grandson’s GRO Birth Entry', date: '20 Mar 1849', source: 'GRO Digital Image', ref: 'Entry 148 · Longton, Preston Vol 21, p. 613 (LONG/6/30)', text: 'Informant: The mark of X Margaret Wignall, Occupier, Longton — registering birth of John (born 15 Feb 1849 to Margaret Aspinall).', docScan: 'john_1849' },
+      { type: 'Burial', date: '18 Feb 1855', source: 'Lancashire OPC', ref: 'St Andrew, Longton, Page 8, Entry 59 (LDS Film 1278778)', text: 'Margaret Wignall, age 82 yrs, abode Longton. Buried by Law. Preston — same day & minister as Alice Aspinall’s baptism (Entry 548).', url: 'https://www.lan-opc.org.uk/Longton/standrew/burials_1852-1876.html' }
+    ]
   }
 ];
 
 const PLACES = [
-  // Grandparents (6)
+  // Grandparents (7)
   { id: 'cramond_house', name: 'Cramond House Dental Practice (Clitheroe)', lat: 53.87122, lon: -2.39106, branch: 'grandparents', dates: 'From 1988–89', address: '23 York Street, Clitheroe, Ribble Valley, BB7 2DH', people: ['colin_jr','jamie'], desc: 'Long-established Clitheroe dental practice (founded 1947) where Joseph Colin Aspinall (Colin Jr.) led the second generation of ownership as Aspinall & Nolan from 1988–89 — bringing the family back to the Ribble Valley 150 years after William Croasdale & Mary Bradley.' },
   { id: 'rialto', name: 'Rialto Cinema (St Paul’s Rd)', lat: 53.76596, lon: -2.69520, branch: 'grandparents', dates: 'Early 1950s', address: 'St Paul’s Rd & St Barnabas’ Pl, Preston, PR1 1QJ', people: ['colin','joyce'], desc: 'Where Colin & Colin met Joyce & Joyce on a double date ("Have you got a match?"). Converted 1872 chapel; operated as Rialto 1930–1958.' },
   { id: 'st_jude', name: 'St Jude’s Church & St Paul’s Rd', lat: 53.76470, lon: -2.69570, branch: 'grandparents', dates: '1930s–1956', address: 'St Paul’s Rd / St George’s Rd, Preston, PR1 1PX', people: ['colin','joyce','george_stables','lily_north'], desc: 'Joyce’s childhood street (youngest of 9) and the church where Colin & Joyce married in Q1 1956 (LBMD 230/5/37).' },
@@ -1711,21 +2133,21 @@ const PLACES = [
   { id: 'crem', name: 'Preston Crematorium', lat: 53.78553, lon: -2.63465, branch: 'grandparents', dates: 'Jun & Oct 2019', address: 'Longridge Road, Preston, PR2 5BY', people: ['colin','joyce'], desc: 'Celebrations of life for Colin (27 Jun 2019) and Joyce (2 Oct 2019).' },
   { id: 'leyland', name: 'N & K Harvey Funerals (Leyland)', lat: 53.69275, lon: -2.69695, branch: 'grandparents', dates: '2019', address: '5–7 Balcarres Road, Leyland, PR25 2EL', people: ['colin','joyce'], desc: 'Leyland funeral directors who cared for both Colin and Joyce in 2019.' },
 
-  // Aspinall / Simpson / Jackson / Croasdale (19)
+  // Aspinall / Wignall / Simpson / Jackson / Croasdale (19)
   { id: 'giller_fold', name: '11 Giller Fold, Penwortham', lat: 53.74360, lon: -2.72590, branch: 'aspinall', dates: 'Post-war – 1973', address: '11 Giller Fold, Penwortham, PR1 9LS', people: ['gerard','agnes','colin','colin_jr'], desc: 'Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages — and where Colin Sr. & Colin Jr. later dug Agnes’s garden.' },
   { id: 'pen_cem', name: 'Penwortham Cemetery (Sec C, Sp 55)', lat: 53.74709, lon: -2.72326, branch: 'aspinall', dates: '1973 & 1979', address: 'Hill Road South, Penwortham, PR1 9AA (SD 524281)', people: ['gerard','agnes'], desc: 'Shared resting place of Gerard (bur. 7 Sep 1973, age 61) and Agnes (bur. 27 Feb 1979, age 77), Grant C55, officiated by Fr. Brady.' },
   { id: 'english_elec', name: 'English Electric / BAC Works', lat: 53.75950, lon: -2.71830, branch: 'aspinall', dates: '1940s–1970s', address: 'Strand Road, Preston', people: ['gerard'], desc: 'Where Gerard Aspinall worked after his WWII medical discharge following 13 operations — birthplace of the Canberra & Lightning jets.' },
   { id: 'wormhoudt', name: 'Wormhoudt / Esquelbecq (WWII)', lat: 50.88713, lon: 2.41609, branch: 'aspinall', dates: '28 May 1940', address: 'Esquelbecq, Nord, France', people: ['gerard'], desc: 'Site of the 28 May 1940 Waffen-SS massacre of Gerard’s 2nd Bn Royal Warwickshire Regiment comrades — which he escaped by already being hospitalised in England.' },
   { id: 'larkhill', name: '20 Larkhill Street, Preston', lat: 53.75860, lon: -2.68810, branch: 'aspinall', dates: '1891 Census', address: '20 Larkhill Street, Preston, PR1 4NY', people: ['john_aspinall','jane_simpson','thomas_aspinall'], desc: '1891 home of Gas Works Labourer John Aspinall (b. Longton), Jane, and 15-year-old Cotton Spinner Thomas Aspinall (RG12/3431/12/19).' },
-  { id: 'st_john', name: 'St John’s Minster, Preston', lat: 53.75802, lon: -2.69767, branch: 'aspinall', dates: '1859, 1868 & 1872', address: 'Church Street, Preston, PR1 3BU (SD 541293)', people: ['john_aspinall','jane_simpson','richard_jackson','margaret_croasdale'], desc: 'Preston’s parish church: hosted Richard Jackson’s 1859 & 1868 weddings (the second to Margaret Croasdale) and John Aspinall & Jane Simpson’s 1872 wedding.' },
+  { id: 'st_john', name: 'St John’s Minster, Preston', lat: 53.75802, lon: -2.69767, branch: 'aspinall', dates: '1802, 1859, 1868 & 1872', address: 'Church Street, Preston, PR1 3BU (SD 541293)', people: ['robert_wignall','margaret_robinson','john_aspinall','jane_simpson','richard_jackson','margaret_croasdale'], desc: 'Preston’s parish church: hosted Robert Wignall & Margaret Robinson’s 1802 wedding, Richard Jackson’s 1859 & 1868 weddings, and John Aspinall & Jane Simpson’s 1872 wedding.' },
   { id: 'gillett', name: '41 Gillett Street, Preston', lat: 53.76060, lon: -2.68280, branch: 'aspinall', dates: '1891 Census', address: '41 Gillett Street, Preston, PR1 5HX', people: ['richard_jackson','margaret_croasdale','elizabeth_jackson'], desc: '1891 home of Cotton Loomer Richard Jackson, Margaret, and 13-year-old Elizabeth Agnes Jackson (RG12/3433/26/14).' },
   { id: 'ribbleton', name: '221 Ribbleton Lane & Deepdale Mill', lat: 53.76640, lon: -2.67943, branch: 'aspinall', dates: '1861 & 1868', address: '221 Ribbleton Lane, Preston, PR1 5EB', people: ['robert_jackson','swarbrick_mother','richard_jackson','margaret_croasdale'], desc: '1861 three-generation home of cotton loomer Robert Jackson, wife Fanny Swarbrick, son Richard, and first wife Mary Ann (RG9/3126/137/88); also Richard’s address at his 1868 wedding to Deepdale Mill weaver Margaret Croasdale.' },
   { id: 'sargent_st', name: '15 Sargent Street (St Mary’s, Preston)', lat: 53.76250, lon: -2.68660, branch: 'aspinall', dates: '1861 Census', address: 'St Mary’s district (nr St Mary’s St), Preston, PR1 5LL', people: ['joseph_simpson','elizabeth_cooper_heaps','jane_simpson'], desc: '1861 Census home of Blackburn-born gardener Joseph Simpson, Croston-born washerwoman Elizabeth Cooper (formerly Heaps), stepson Robert Heaps, 7-year-old Jane, and 6-year-old William H. (RG9/3126/64/21).' },
   { id: 'emmett_st', name: 'Emmett Street (St Thomas, Preston)', lat: 53.76628, lon: -2.70005, branch: 'aspinall', dates: '1861 Census', address: 'Emmett Street, Preston, PR1 1RD', people: ['bradley_mother','margaret_croasdale'], desc: '1861 Census home of widowed housekeeper Mary Croasdale (née Bradley, b. Ribchester) and her weaver daughters Betty (23, b. Chipping) and 17-year-old Margaret Croasdale (RG9/3136/95/18).' },
   { id: 'back_lane_longton', name: 'Back Lane, Longton (1861 John Aspinall)', lat: 53.72843, lon: -2.79150, branch: 'aspinall', dates: '1861 Census', address: 'Back Lane, Longton, South Ribble, PR4 5BE', people: ['john_aspinall'], desc: '1861 Census residence of 12-year-old John Aspinall ("John Aspenwall"), lodging and working as a house servant in the household of 70-year-old widow Mary Cooke (RG9/3124/49/17).' },
-  { id: 'hutton', name: 'Hutton, Lancashire', lat: 53.73967, lon: -2.78892, branch: 'aspinall', dates: '1824–1872', address: 'Hutton, South Ribble, PR4', people: ['john_aspinall','james_aspinall_lead'], desc: 'John Aspinall’s residence at his 1872 wedding, and earlier home of candidate ancestor James Aspinall (Dealer in Earthenware, 1824).' },
-  { id: 'longton', name: 'St Andrew’s Church, Longton', lat: 53.72649, lon: -2.78242, branch: 'aspinall', dates: '1829–1855', address: 'Liverpool Road, Longton, PR4 5AA', people: ['john_aspinall','margaret_aspinall_lead'], desc: 'Birthplace of John Aspinall (1849, LONG/6/30) and parish church of candidate mother Margaret Aspinall (bapt. 1829).' },
-  { id: 'st_mary_pen', name: 'St Mary’s Church, Penwortham', lat: 53.75518, lon: -2.72340, branch: 'aspinall', dates: '26 Jul 1824', address: 'Church Avenue, Penwortham (SD 524290)', people: ['james_aspinall_lead','alice_wignall_lead'], desc: '14th-century parish church where candidate ancestors James Aspinall (Dealer in Earthenware) & Alice Wignall married on 26 July 1824.' },
+  { id: 'hutton', name: 'Hutton, Lancashire', lat: 53.73967, lon: -2.78892, branch: 'aspinall', dates: '1824–1872', address: 'Hutton, South Ribble, PR4', people: ['john_aspinall','james_aspinall_lead'], desc: 'John Aspinall’s residence at his 1872 wedding, and earlier home of earthenware dealer James Aspinall (1824).' },
+  { id: 'longton', name: 'St Andrew’s Church, Longton', lat: 53.72649, lon: -2.78242, branch: 'aspinall', dates: '1804–1855', address: 'Liverpool Road, Longton, PR4 5AA', people: ['john_aspinall','margaret_aspinall_lead','robert_wignall','margaret_robinson'], desc: 'Birthplace of John Aspinall (15 Feb 1849, GRO Entry 148), baptism church of mother Margaret Aspinall (1829), and burial place of 82-year-old grandmother Margaret Wignall (18 Feb 1855 — the exact day Margaret Aspinall baptised daughter Alice!).' },
+  { id: 'st_mary_pen', name: 'St Mary’s Church, Penwortham', lat: 53.75518, lon: -2.72340, branch: 'aspinall', dates: '1804 & 1824', address: 'Church Avenue, Penwortham (SD 524290)', people: ['james_aspinall_lead','alice_wignall_lead','robert_wignall','margaret_robinson'], desc: '14th-century parish church where Alice Wignall was baptised (5 Aug 1804) and married earthenware dealer James Aspinall on 26 July 1824 (witnessed by brother Thomas Wignall).' },
   { id: 'kirkham', name: 'Kirkham, Fylde (Birthplace of Fanny Swarbrick)', lat: 53.78200, lon: -2.87000, branch: 'aspinall', dates: 'c. 1801', address: 'Kirkham, Fylde, Lancashire, PR4', people: ['swarbrick_mother'], desc: 'Fylde market town recorded in the 1861 Census as the birthplace of 4× great-grandmother Fanny Swarbrick (b. ~1801, wife of cotton loomer Robert Jackson).' },
   { id: 'blackburn', name: 'Blackburn (Birthplace of Joseph Simpson)', lat: 53.74860, lon: -2.48200, branch: 'aspinall', dates: 'c. 1807', address: 'Blackburn, Lancashire', people: ['joseph_simpson'], desc: 'Recorded in the 1861 Census as the birthplace of gardener Joseph Simpson (b. ~1807), father of Jane Simpson.' },
   { id: 'croston', name: 'Croston (Birthplace of Elizabeth Cooper)', lat: 53.65944, lon: -2.77306, branch: 'aspinall', dates: 'c. 1808', address: 'Croston, Chorley, Lancashire, PR26', people: ['elizabeth_cooper_heaps'], desc: 'Historic Lancashire village recorded in the 1861 Census as the birthplace of Elizabeth Cooper (formerly Heaps, b. ~1808), mother of Jane Simpson.' },
@@ -1747,9 +2169,14 @@ const PLACES = [
   { id: 'dalton', name: 'Dalton-in-Furness, Cumbria', lat: 54.15568, lon: -3.18620, branch: 'stables', dates: '14 Feb 1896', address: 'Dalton-in-Furness, LA15', people: ['george_stables','john_henry_stables','sarah_whelpton'], desc: 'Birthplace of Joyce’s father, George Edward Stables, on Valentine’s Day 1896 (CumbriaBMD D/75/423).' },
   { id: 'york', name: 'York, North Yorkshire', lat: 53.95763, lon: -1.08271, branch: 'stables', dates: 'c. 1875', address: 'York, Yorkshire', people: ['sarah_whelpton'], desc: 'Birthplace of Sarah Mary Whelpton (~1875), Joyce’s Yorkshire-born grandmother.' },
 
-  // North / Southern Roots (2)
-  { id: 'hartley_wintney', name: 'Hartley Wintney, Hampshire', lat: 51.29810, lon: -0.91131, branch: 'north', dates: 'Q2 1896', address: 'Hartley Wintney, Hampshire, RG27', people: ['lily_north'], desc: 'Very likely birthplace of Joyce’s "posh southern" mother, Lily May North (FreeBMD Q2 1896 2c/185), bordering Aldershot Garrison.' },
-  { id: 'farnham', name: 'Farnham & Aldershot Garrison', lat: 51.21432, lon: -0.79900, branch: 'north', dates: '1917–1922', address: 'Farnham, Surrey / Aldershot, Hampshire', people: ['george_stables','lily_north'], desc: 'Where WWI Cavalryman George Edward Stables married Lily May North in Q2 1917 (2a/310) and their first three daughters were born before moving to Preston.' }
+  // North / Mortimer / Fennell — Southern Roots (7)
+  { id: 'sycamore_rd_farnborough', name: 'Sycamore Road, Farnborough, Hampshire', lat: 51.29230, lon: -0.75240, branch: 'north', dates: '1 Apr 1896', address: 'Sycamore Road, Farnborough, Hampshire, GU14', people: ['lily_north','james_north','frances_mortimer'], desc: 'Exact birth street of Lily May North on 1 April 1896 (GRO Entry 406), where father James North worked as a Farm Labourer right beside Aldershot Garrison.' },
+  { id: 'hartley_wintney', name: 'Hartley Wintney, Hampshire', lat: 51.29810, lon: -0.91131, branch: 'north', dates: '1896', address: 'Hartley Wintney, Hampshire, RG27', people: ['lily_north'], desc: 'Registration district of Lily May North’s birth (Farnborough sub-district, Q2 1896 Vol 2c, p. 185).' },
+  { id: 'farnham', name: 'Farnham & Aldershot Garrison', lat: 51.21432, lon: -0.79900, branch: 'north', dates: '1917–1931', address: 'Farnham, Surrey / Aldershot, Hampshire', people: ['george_stables','lily_north','frances_mortimer'], desc: 'Where WWI Cavalryman George Edward Stables married Lily May North in Q2 1917 (2a/310), their first three daughters were born, and Lily’s mother Frances North (née Mortimer) died in Q2 1931 aged 73.' },
+  { id: 'woodborough_wilts', name: 'Woodborough & Sands Toll Gate, Wiltshire', lat: 51.33720, lon: -1.84520, branch: 'north', dates: '1799–1900', address: 'Woodborough & Honeystreet, Vale of Pewsey, Wiltshire, SN9', people: ['david_mortimer','mary_blissett','richard_mortimer','jane_fennell','frances_mortimer'], desc: 'Three-generation Wiltshire home of Lily May’s mother’s family: David Mortimer married Mary Blissett at St Mary Magdalene (1821) and kept Woodborough Sands Toll Gate (1861–71); Richard & Jane raised Frances (b. 1858) at canal-side Honeystreet and Woodborough Hurst.' },
+  { id: 'beechingstoke', name: 'Broadstreet, Beechingstoke, Wiltshire', lat: 51.33240, lon: -1.86020, branch: 'north', dates: '1851 Census', address: 'Broadstreet, Beechingstoke, Vale of Pewsey, SN9', people: ['richard_mortimer','jane_fennell'], desc: '1851 Census home of newlyweds Richard Mortimer (27, Ag Lab) and Jane Fennell (23) with baby daughter Amy (HO107/1839).' },
+  { id: 'devizes_wick', name: 'Tything of Wick & Nursteed, Devizes', lat: 51.34580, lon: -1.98750, branch: 'north', dates: '1841–1887', address: 'Nursteed / Wick, Devizes St James, Wiltshire, SN10', people: ['george_fennell','ann_fennell','jane_fennell','james_north','frances_mortimer'], desc: 'Market-garden district of Devizes where George & Ann Fennell lived (1841–51) and where James North married Frances Mortimer in Q1 1887 (5a/131).' },
+  { id: 'langley_burrell', name: 'Langley Burrell (Chippenham), Wiltshire', lat: 51.47180, lon: -2.09420, branch: 'north', dates: 'c. 1799', address: 'Langley Burrell, Chippenham, Wiltshire, SN15', people: ['mary_blissett'], desc: 'Wiltshire birthplace of 4× great-grandmother Mary Blissett (b. ~1799), wife of Tollgate Keeper David Mortimer.' }
 ];
 
 const ORAL_STORIES = [
@@ -2028,6 +2455,8 @@ const SEG_NAMES = {
   margaret_marlow: 'Margaret',
   john_henry_stables: 'John Henry',
   sarah_whelpton: 'Sarah Mary',
+  james_north: 'James North',
+  frances_mortimer: 'Frances',
   john_aspinall: 'John (1849)',
   jane_simpson: 'Jane',
   richard_jackson: 'Richard',
@@ -2035,6 +2464,8 @@ const SEG_NAMES = {
   john_porter: 'John Porter',
   john_stables_1834: 'John (1834)',
   eleanor_higgin: 'Ellen',
+  richard_mortimer: 'Richard M.',
+  jane_fennell: 'Jane F.',
   margaret_aspinall_lead: 'Margaret',
   joseph_simpson: 'Joseph',
   elizabeth_cooper_heaps: 'Elizabeth',
@@ -2046,12 +2477,99 @@ const SEG_NAMES = {
   mary_inman: 'Mary Inman',
   matthew_higgin: 'Matthew',
   mary_higgin: 'Mary',
+  david_mortimer: 'David M.',
+  mary_blissett: 'Mary B.',
+  george_fennell: 'George F.',
+  ann_fennell: 'Ann F.',
   james_aspinall_lead: 'James',
   alice_wignall_lead: 'Alice',
   james_stable_1770s: 'James',
   mary_lewthwaite_lead: 'Mary',
-  richard_lewthwaite_lead: 'Richard'
+  richard_lewthwaite_lead: 'Richard',
+  robert_wignall: 'Robert W.',
+  margaret_robinson: 'Margaret W.'
 };
+
+// Birth dates (year, optional month/day, approx flag) used to show parent age at direct-line child's birth
+const BIRTH_INFO = {
+  jamie: { y: 1986, m: 12, d: 22 },
+  colin_jr: { y: 1960, m: 9, d: 3 },
+  colin: { y: 1932, m: 2, d: 15, approx: false },
+  joyce: { y: 1934, m: 11, d: 15, approx: false },
+  gerard: { y: 1911, m: 10, d: 31 },
+  agnes: { y: 1901, m: 3, d: 17 },
+  george_stables: { y: 1896, m: 2, d: 14 },
+  lily_north: { y: 1896, m: 4, d: 1 },
+  thomas_aspinall: { y: 1876, approx: true },
+  elizabeth_jackson: { y: 1878, approx: true },
+  john_park: { y: 1869, approx: true },
+  margaret_marlow: { y: 1870, approx: true },
+  john_henry_stables: { y: 1875, m: 8, d: 15, approx: false },
+  sarah_whelpton: { y: 1875, approx: true },
+  james_north: null,
+  frances_mortimer: { y: 1858, m: 2, d: 15, approx: false },
+  john_aspinall: { y: 1849, m: 2, d: 15 },
+  jane_simpson: { y: 1854, approx: true },
+  richard_jackson: { y: 1839, approx: true },
+  margaret_croasdale: { y: 1843, approx: true },
+  john_porter: null,
+  john_stables_1834: { y: 1834, m: 1, d: 5, approx: false },
+  eleanor_higgin: { y: 1836, m: 11, d: 6, approx: false },
+  richard_mortimer: { y: 1824, approx: true },
+  jane_fennell: { y: 1827, approx: true },
+  margaret_aspinall_lead: { y: 1829, m: 10, d: 9, approx: false },
+  joseph_simpson: { y: 1807, approx: true },
+  elizabeth_cooper_heaps: { y: 1808, approx: true },
+  robert_jackson: { y: 1801, approx: true },
+  swarbrick_mother: { y: 1801, approx: true },
+  william_croasdale: null,
+  bradley_mother: { y: 1807, approx: true },
+  john_stables_1806: { y: 1806, m: 7, d: 12 },
+  mary_inman: null,
+  matthew_higgin: null,
+  mary_higgin: null,
+  david_mortimer: { y: 1799, approx: true },
+  mary_blissett: { y: 1799, approx: true },
+  george_fennell: { y: 1801, approx: true },
+  ann_fennell: { y: 1801, approx: true },
+  james_aspinall_lead: { y: 1800, approx: true },
+  alice_wignall_lead: { y: 1804, m: 7, d: 4 },
+  james_stable_1770s: null,
+  mary_lewthwaite_lead: { y: 1770, m: 1, d: 26 },
+  richard_lewthwaite_lead: null,
+  robert_wignall: { y: 1772, approx: true },
+  margaret_robinson: { y: 1773, approx: true }
+};
+
+function getDirectChild(parentId) {
+  return PEOPLE.find(cand => (cand.parents || []).includes(parentId)) || null;
+}
+
+function computeParentAgeAtChildBirth(parentId, childId) {
+  const pb = BIRTH_INFO[parentId];
+  const cb = BIRTH_INFO[childId];
+  if (!pb || !cb) return null;
+  let age = cb.y - pb.y;
+  if (!pb.approx && !cb.approx && pb.m && cb.m) {
+    if (cb.m < pb.m || (cb.m === pb.m && (cb.d || 15) < (pb.d || 15))) {
+      age -= 1;
+    }
+  }
+  if (age < 12 || age > 70) return null;
+  return { age, approx: Boolean(pb.approx || cb.approx) };
+}
+
+function getParentAgeTag(parentId, style = 'short') {
+  const child = getDirectChild(parentId);
+  if (!child) return '';
+  const info = computeParentAgeAtChildBirth(parentId, child.id);
+  if (!info) return '';
+  const ageStr = `${info.approx ? '~' : ''}${info.age}`;
+  const childShort = (SEG_NAMES[child.id] || child.knownAs).replace(/\s*\(\d+\)$/, '');
+  if (style === 'childRow') return `Parent age ${ageStr}`;
+  if (style === 'parentRow') return `Age ${ageStr} at ${childShort}’s birth`;
+  return `Had ${childShort} at ${ageStr}`;
+}
 
 function getLineagePath(targetId, rootId = 'jamie') {
   const queue = [[rootId]];
@@ -2627,7 +3145,9 @@ function renderPedigreeTree() {
     ` : '';
 
     const shortRole = (p.occupation || '').split(';')[0];
+    const ageTag = getParentAgeTag(p.id);
     const subMeta = p.dates ? `${p.dates}` : p.relation;
+    const thirdLine = ageTag ? `${ageTag} · ${shortRole}` : shortRole;
 
     cardsHtml += `
       <div class="t-node absolute" data-pid="${p.id}" style="left:${n.x}px; top:${n.y}px; width:${NODE_W}px; height:${NODE_H}px;"
@@ -2642,7 +3162,7 @@ function renderPedigreeTree() {
               ${certDot(p.certainty, 'w-3.5 h-3.5')}
             </div>
             <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${subMeta}</div>
-            <div class="text-[10px] text-[var(--placeholder)] truncate">${shortRole}</div>
+            <div class="text-[10px] text-[var(--placeholder)] truncate">${ageTag ? `<span class="font-medium text-[var(--primary)]">${ageTag}</span> · ${shortRole}` : shortRole}</div>
           </div>
           ${focusBtn}
         </div>
@@ -2712,6 +3232,7 @@ function renderFanInspector(id) {
   const hasParents = getVisibleParents(p).length > 0;
   const canCenter = hasParents && p.id !== treeFocusId;
   const isCustomRoot = treeFocusId !== 'jamie';
+  const ageTag = getParentAgeTag(p.id);
 
   box.innerHTML = `
     <div class="flex items-start gap-2.5">
@@ -2721,7 +3242,7 @@ function renderFanInspector(id) {
           <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
           ${certDot(p.certainty, 'w-3.5 h-3.5')}
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates} · ${p.relation}</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates}${ageTag ? ` · ${ageTag}` : ` · ${p.relation}`}</div>
         <div class="flex flex-wrap items-center gap-1.5 mt-2">
           <button onclick="openPerson('${p.id}')" class="h-7 px-3 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Open profile</button>
           ${canCenter ? `<button onclick="setTreeFocus('${p.id}')" class="h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">Center fan here</button>` : ''}
@@ -2841,23 +3362,6 @@ function renderFanChart() {
           </g>
         </g>
       `;
-
-      // Subtle dashed "Unknown parents · GRO £3" ghost arc outside known brick wall Lily May North
-      if (p.id === 'lily_north' && !vis.length) {
-        const gIn = rOut + gap;
-        const gOut = gIn + Math.min(48, dr * 0.78);
-        const gPath = fanWedgePath(cx, cy, gIn, gOut, a0 + 0.4, a1 - 0.4);
-        const gPt = polarToXY(cx, cy, (gIn + gOut) / 2, midDeg);
-        const gRot = midDeg < -90 ? (midDeg + 180) : midDeg;
-        const gStroke = dark ? '#94a3b8' : '#94a3b8';
-        const gText = dark ? '#cbd5e1' : '#475569';
-        wedgesHtml += `
-          <g class="f-wedge" data-pid="lily_north" onclick="openPerson('lily_north')" onmouseenter="highlightTreeLineage('lily_north')" onmouseleave="clearTreeHighlight()">
-            <path d="${gPath}" fill="none" stroke="${gStroke}" stroke-width="1.5" stroke-dasharray="4 4" />
-            <text x="${gPt.x.toFixed(1)}" y="${gPt.y.toFixed(1)}" transform="rotate(${gRot.toFixed(1)} ${gPt.x.toFixed(1)} ${gPt.y.toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-size="8.8" font-weight="500" fill="${gText}">North (?)</text>
-          </g>
-        `;
-      }
     }
 
     if (vis.length) {
@@ -2932,13 +3436,16 @@ function exportTreeSVG() {
       const p = n.person;
       const col = (BRANCH_META[p.branch] && BRANCH_META[p.branch].hex) || '#2563eb';
       const isLead = p.certainty === 'Strong lead';
+      const ageTag = getParentAgeTag(p.id);
+      const role = (p.occupation || '').split(';')[0];
+      const line3 = (ageTag ? `${ageTag} · ${role}` : role).slice(0, 36);
       body += `
         <g transform="translate(${n.x},${n.y})">
           <rect width="${NODE_W}" height="${NODE_H}" rx="10" fill="#ffffff" stroke="${isLead ? '#dc2626' : '#cbd5e1'}" stroke-width="1.2" ${isLead ? 'stroke-dasharray="5 3"' : ''}/>
           <rect x="0" y="0" width="4" height="${NODE_H}" rx="2" fill="${col}"/>
           <text x="14" y="26" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f1f1f">${escapeXml(p.name)}</text>
           <text x="14" y="44" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5f6368">${escapeXml(p.dates || p.relation)}</text>
-          <text x="14" y="58" font-family="Roboto, Arial, sans-serif" font-size="9.5" fill="#80868b">${escapeXml((p.occupation || '').split(';')[0].slice(0, 34))}</text>
+          <text x="14" y="58" font-family="Roboto, Arial, sans-serif" font-size="9.5" fill="#80868b">${escapeXml(line3)}</text>
         </g>
       `;
     });
@@ -2965,15 +3472,20 @@ function avatarHTML(p, sizeClass = 'w-10 h-10') {
   return `<div class="${sizeClass} rounded-full shrink-0 flex items-center justify-center text-xs font-semibold text-[var(--primary-foreground)] branch-bg-${p.branch}">${initials(p.name)}</div>`;
 }
 
-function personRowHTML(p) {
+function personRowHTML(p, customAgeBadge) {
   const shortJob = p.occupation.split(';')[0];
   const subline = [p.dates, shortJob].filter(Boolean).join(' · ');
+  const ageLabel = customAgeBadge !== undefined ? customAgeBadge : getParentAgeTag(p.id);
   return `
     <button onclick="openPerson('${p.id}')" class="md-row w-full max-w-full min-w-0 overflow-hidden text-left px-4 py-3 flex items-center gap-3 hover:bg-[var(--background)] transition cursor-pointer">
       ${avatarHTML(p, 'w-10 h-10')}
       <div class="min-w-0 flex-1 overflow-hidden">
-        <div class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</div>
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
+          ${ageLabel ? `<span class="hidden sm:inline-flex shrink-0 items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">${ageLabel}</span>` : ''}
+        </div>
         <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${subline}</div>
+        ${ageLabel ? `<div class="sm:hidden text-[11px] font-medium text-[var(--primary)] mt-0.5">${ageLabel}</div>` : ''}
       </div>
       <div class="flex items-center gap-2 shrink-0">
         ${certDot(p.certainty)}
@@ -3300,9 +3812,61 @@ function jumpToStory(storyIdx, clipId) {
   });
 }
 
+let docLightboxOpen = false;
+
+function openDocLightbox(scanId) {
+  const doc = DOC_SCANS[scanId];
+  if (!doc) return;
+  docLightboxOpen = true;
+  document.getElementById('doc-lb-title').textContent = doc.title;
+  document.getElementById('doc-lb-ref').textContent = doc.ref;
+  const img = document.getElementById('doc-lb-img');
+  img.src = AUDIO_BASE + doc.src;
+  img.alt = doc.title;
+  document.getElementById('doc-lb-trans').innerHTML = `
+    <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Verbatim Transcription</div>
+    <div class="divide-y divide-[var(--border)]">
+      ${doc.fields.map(([k, v]) => `
+        <div class="py-1.5 flex flex-col sm:flex-row sm:gap-4">
+          <span class="sm:w-40 font-medium text-[var(--muted-foreground)] shrink-0">${k}</span>
+          <span class="text-[var(--foreground)]">${v}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  document.getElementById('doc-lightbox').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDocLightbox() {
+  docLightboxOpen = false;
+  document.getElementById('doc-lightbox').classList.add('hidden');
+  document.body.style.overflow = (activePersonId || treeFullscreen) ? 'hidden' : '';
+}
+
+function docScanCardHTML(scanId) {
+  const doc = DOC_SCANS[scanId];
+  if (!doc) return '';
+  return `
+    <button onclick="openDocLightbox('${scanId}')" class="w-full text-left rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden hover:border-[var(--primary)] transition cursor-pointer group block">
+      <div class="bg-white p-1.5 border-b border-[var(--border)]">
+        <img src="${AUDIO_BASE}${doc.src}" alt="${doc.title}" class="w-full h-auto block rounded-sm" loading="lazy" />
+      </div>
+      <div class="px-3 py-2 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[var(--foreground)] truncate">${doc.title}</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] truncate">${doc.caption}</div>
+        </div>
+        <span class="shrink-0 text-xs font-medium text-[var(--link)] group-hover:underline">Inspect ↗</span>
+      </div>
+    </button>
+  `;
+}
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    if (activePersonId) closeModal();
+    if (docLightboxOpen) closeDocLightbox();
+    else if (activePersonId) closeModal();
     else if (treeFullscreen) toggleTreeFullscreen();
   }
 });
@@ -3326,10 +3890,17 @@ function switchModalTab(tab) {
         (s.clips || []).forEach(c => linkedClips.push({ storyIdx: idx, clip: c }));
       }
     });
+    const scanIds = (p.docScans || []).filter(id => DOC_SCANS[id]);
     body.innerHTML = `
       <div class="prose-story text-[var(--foreground)]">
         ${p.story.map(par => `<p>${par}</p>`).join('')}
       </div>
+      ${scanIds.length ? `
+        <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Original GRO Register Scan</div>
+          ${scanIds.map(id => docScanCardHTML(id)).join('')}
+        </div>
+      ` : ''}
       ${linkedClips.length ? `
         <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-1.5">
           <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">2018 Audio Clips</div>
@@ -3348,6 +3919,7 @@ function switchModalTab(tab) {
     const parentsObjs = (p.parents || []).map(id => peopleMap[id]).filter(Boolean);
     const spousesObjs = (p.spouses || []).map(id => peopleMap[id]).filter(Boolean);
     const childrenObjs = PEOPLE.filter(cand => (cand.parents || []).includes(p.id));
+    const pShort = (SEG_NAMES[p.id] || p.knownAs).replace(/\s*\(\d+\)$/, '');
 
     const vitalRows = Object.entries(p.vitals || {}).map(([k, v]) => `
       <div class="py-2.5 flex flex-col sm:flex-row sm:gap-4 text-xs sm:text-sm">
@@ -3370,7 +3942,11 @@ function switchModalTab(tab) {
           <div class="space-y-1.5">
             <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Parents</div>
             <div class="rounded-xl border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)]">
-              ${parentsObjs.map(obj => personRowHTML(obj)).join('')}
+              ${parentsObjs.map(obj => {
+                const info = computeParentAgeAtChildBirth(obj.id, p.id);
+                const badge = info ? `Age ${info.approx ? '~' : ''}${info.age} at ${pShort}’s birth` : '';
+                return personRowHTML(obj, badge);
+              }).join('')}
             </div>
           </div>
         ` : ''}
@@ -3388,7 +3964,11 @@ function switchModalTab(tab) {
           <div class="space-y-1.5">
             <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Direct-line child</div>
             <div class="rounded-xl border border-[var(--border)] overflow-hidden divide-y divide-[var(--border)]">
-              ${childrenObjs.map(obj => personRowHTML(obj)).join('')}
+              ${childrenObjs.map(obj => {
+                const info = computeParentAgeAtChildBirth(p.id, obj.id);
+                const badge = info ? `Born when ${pShort} was ${info.approx ? '~' : ''}${info.age}` : '';
+                return personRowHTML(obj, badge);
+              }).join('')}
             </div>
           </div>
         ` : ''}
@@ -3426,13 +4006,14 @@ function switchModalTab(tab) {
     body.innerHTML = `
       <div class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
         ${p.records.map(r => `
-          <div class="py-3.5 space-y-1">
+          <div class="py-3.5 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-semibold text-[var(--foreground)]">${r.type} · ${r.date}</span>
               <span class="text-xs text-[var(--muted-foreground)]">${r.source}</span>
             </div>
             <div class="text-xs font-mono text-[var(--muted-foreground)]">${r.ref}</div>
             <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pt-0.5">${r.text}</p>
+            ${r.docScan && DOC_SCANS[r.docScan] ? `<div class="pt-1.5">${docScanCardHTML(r.docScan)}</div>` : ''}
             ${r.url ? `<div class="pt-1"><a href="${r.url}" target="_blank" rel="noopener" class="text-xs font-medium text-[var(--link)] hover:underline">Source database ↗</a></div>` : ''}
           </div>
         `).join('')}
