@@ -67,18 +67,38 @@
     .branch-bg-north { background-color: var(--chart-5); }
     .prose-story p { margin-bottom: 1rem; line-height: 1.7; font-size: 15px; }
     .prose-story a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-    .tree-dot-grid {
-      background-image: radial-gradient(var(--border) 1px, transparent 1px);
-      background-size: 20px 20px;
+    .tree-workspace {
+      height: calc(100dvh - 106px);
+      min-height: 460px;
     }
     .tree-fs {
       position: fixed !important;
       inset: 0 !important;
       z-index: 40 !important;
-      border-radius: 0 !important;
-      border: 0 !important;
       height: 100dvh !important;
       max-width: none !important;
+    }
+    .tree-dimming .t-node,
+    .tree-dimming .t-edge,
+    .tree-dimming .f-wedge {
+      opacity: 0.24 !important;
+      transition: opacity 0.14s ease;
+    }
+    .tree-dimming .t-node[data-hi="1"],
+    .tree-dimming .t-edge[data-hi="1"],
+    .tree-dimming .f-wedge[data-hi="1"] {
+      opacity: 1 !important;
+    }
+    .t-node-card:hover .t-focus-btn,
+    .t-node-card:focus-within .t-focus-btn {
+      opacity: 1;
+    }
+    .f-wedge {
+      cursor: pointer;
+      transition: opacity 0.14s ease, filter 0.14s ease;
+    }
+    .f-wedge:hover {
+      filter: brightness(1.06);
     }
   </style>
 </head>
@@ -116,7 +136,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-hidden">
+  <main id="main-shell" class="max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-hidden">
 
     <!-- VIEW 1: PEOPLE (DEFAULT GENERATION LIST) -->
     <section id="view-people" class="space-y-4">
@@ -137,49 +157,103 @@
       </div>
     </section>
 
-    <!-- VIEW 2: TREE (INTERACTIVE TREE VISUALIZATION) -->
-    <section id="view-tree" class="hidden space-y-3.5">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-        <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
-        <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
-        <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
-        <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
-        <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
-      </div>
+    <!-- VIEW 2: TREE (NATIVE FULL-VIEWPORT GENEALOGY WORKSPACE) -->
+    <section id="view-tree" class="hidden">
+      <div id="tree-explorer-card" class="tree-workspace relative flex flex-col w-full bg-[var(--background)] select-none overflow-hidden">
 
-      <!-- Interactive Tree Visualization Explorer -->
-      <div id="tree-explorer-card" class="relative bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1 h-[500px] sm:h-[600px] select-none">
-        <div id="tree-viewport" class="w-full h-full overflow-hidden relative tree-dot-grid cursor-grab active:cursor-grabbing" style="touch-action:none;">
+        <!-- Native Genealogy Workspace Toolbar -->
+        <div class="shrink-0 z-20 bg-[var(--card)]/95 backdrop-blur-sm border-b border-[var(--border)] px-3 sm:px-4 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <!-- Mode Segmented Control: Pedigree | Fan Chart -->
+          <div class="inline-flex items-center p-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] shrink-0" role="tablist" aria-label="Tree layout mode">
+            <button onclick="setTreeMode('pedigree')" data-tm="pedigree" class="tm-btn h-7 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h6m0 0V6h10M10 12v6h10"/></svg>
+              <span>Pedigree</span>
+            </button>
+            <button onclick="setTreeMode('fan')" data-tm="fan" class="tm-btn h-7 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.5 17A9.5 9.5 0 0120.5 17M7 17a5.5 5.5 0 0110 0M12 17v-9.5"/></svg>
+              <span>Fan Chart</span>
+            </button>
+          </div>
+
+          <span class="w-px h-5 bg-[var(--border)] shrink-0"></span>
+
+          <!-- Branch Filter Chips -->
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="setTreeBranch('all')" data-tb="all" class="tb-btn shrink-0 h-7 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">All</button>
+            <button onclick="setTreeBranch('aspinall')" data-tb="aspinall" class="tb-btn shrink-0 h-7 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Aspinall</button>
+            <button onclick="setTreeBranch('park')" data-tb="park" class="tb-btn shrink-0 h-7 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Park</button>
+            <button onclick="setTreeBranch('stables')" data-tb="stables" class="tb-btn shrink-0 h-7 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">Stables</button>
+            <button onclick="setTreeBranch('north')" data-tb="north" class="tb-btn shrink-0 h-7 px-2.5 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer transition">North</button>
+          </div>
+
+          <!-- Fan Color-By Toggle (FamilySearch style, shown only in Fan mode) -->
+          <div id="fan-color-wrap" class="hidden inline-flex items-center gap-1 shrink-0 ml-1">
+            <span class="w-px h-5 bg-[var(--border)] mr-1"></span>
+            <div class="inline-flex items-center p-0.5 rounded-full bg-[var(--background)] border border-[var(--border)]">
+              <button onclick="setFanColorBy('branch')" data-fc="branch" class="fc-btn h-6 px-2.5 rounded-full text-[11px] font-medium cursor-pointer transition">Branch</button>
+              <button onclick="setFanColorBy('certainty')" data-fc="certainty" class="fc-btn h-6 px-2.5 rounded-full text-[11px] font-medium cursor-pointer transition">Certainty</button>
+            </div>
+          </div>
+
+          <div class="flex-1 min-w-[8px]"></div>
+
+          <!-- Active Focus Breadcrumb Pill -->
+          <div id="tree-focus-pill" class="hidden items-center gap-1.5 h-7 pl-2.5 pr-1 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--primary)]/30 shrink-0">
+            <span id="tree-focus-label" class="truncate max-w-[160px]"></span>
+            <button onclick="setTreeFocus('jamie')" title="Reset focus to Jamie" aria-label="Reset focus to Jamie" class="w-5 h-5 rounded-full inline-flex items-center justify-center hover:bg-black/10 cursor-pointer">×</button>
+          </div>
+
+          <button id="tree-expand-all" onclick="expandAllTree()" class="hidden shrink-0 h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] cursor-pointer">
+            Expand all
+          </button>
+
+          <button onclick="exportTreeSVG()" title="Download vector SVG" aria-label="Download vector SVG" class="shrink-0 h-7 px-2.5 rounded-full text-xs font-medium inline-flex items-center gap-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            <span class="hidden sm:inline">SVG</span>
+          </button>
+        </div>
+
+        <!-- Edge-to-Edge Interactive Chart Viewport -->
+        <div id="tree-viewport" class="flex-1 w-full overflow-hidden relative cursor-grab active:cursor-grabbing" style="touch-action:none;">
+          <!-- Pinned Horizontal Generation Header Bar (Pedigree mode) -->
+          <div id="tree-gen-bar" class="hidden absolute top-0 left-0 right-0 h-9 z-10 pointer-events-none overflow-hidden bg-[var(--card)]/88 backdrop-blur-sm border-b border-[var(--border)]/80">
+            <div id="tree-gen-track" class="absolute top-0 left-0 h-full will-change-transform"></div>
+          </div>
+
           <div id="tree-stage" class="absolute top-0 left-0 origin-top-left will-change-transform">
-            <svg id="tree-svg" class="absolute top-0 left-0 pointer-events-none overflow-visible"></svg>
+            <svg id="tree-svg" class="absolute top-0 left-0 overflow-visible"></svg>
             <div id="tree-nodes" class="absolute top-0 left-0"></div>
           </div>
         </div>
 
-        <div class="absolute top-3 left-3 flex items-center gap-2 pointer-events-none">
-          <span class="hidden sm:inline-flex items-center px-2.5 h-7 rounded-full text-[11px] bg-[var(--card)]/90 border border-[var(--border)] text-[var(--muted-foreground)] backdrop-blur-sm">
-            Drag to pan · Scroll to zoom · Tap any card
-          </span>
-          <button id="tree-expand-all" onclick="expandAllTree()" class="hidden pointer-events-auto h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] md-elev-1 cursor-pointer">
-            Expand all
-          </button>
+        <!-- Floating Certainty Key Pill (Fan Chart Certainty mode) -->
+        <div id="fan-cert-key" class="hidden absolute top-14 right-3 z-20 items-center gap-2.5 px-3 h-8 rounded-full bg-[var(--card)]/92 backdrop-blur-sm border border-[var(--border)] text-[11px] text-[var(--muted-foreground)] md-elev-1">
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--success)]" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Certain</span>
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--warning)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="currentColor"/></svg>Very likely</span>
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--error)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14.5,13.5 1.5,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Lead</span>
         </div>
 
-        <div class="absolute bottom-3 right-3 flex items-center gap-1 p-1 rounded-full bg-[var(--card)]/95 border border-[var(--border)] md-elev-2 backdrop-blur-sm">
+        <!-- Floating Fan Inspector Card (Fan Chart mode) -->
+        <div id="fan-inspector" class="hidden absolute bottom-3 left-3 right-3 sm:right-auto sm:w-80 z-20 bg-[var(--card)]/95 backdrop-blur-md border border-[var(--border)] rounded-2xl p-3 md-elev-2"></div>
+
+        <!-- Compact Floating Certainty Legend (Pedigree mode, desktop/tablet) -->
+        <div id="tree-legend" class="hidden sm:flex absolute bottom-3 left-3 z-20 items-center gap-3 px-3 h-9 rounded-full bg-[var(--card)]/92 backdrop-blur-sm border border-[var(--border)] text-[11px] text-[var(--muted-foreground)] md-elev-1">
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--success)]" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Certain</span>
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--warning)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="currentColor"/></svg>Very likely</span>
+          <span class="inline-flex items-center gap-1"><svg class="w-3 h-3 shrink-0 text-[var(--error)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14.5,13.5 1.5,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Lead</span>
+        </div>
+
+        <!-- Floating Material Zoom & Fit Controls -->
+        <div class="absolute bottom-3 right-3 z-20 flex items-center gap-0.5 p-1 rounded-full bg-[var(--card)]/95 border border-[var(--border)] md-elev-2 backdrop-blur-sm">
           <button onclick="zoomTree(0.8)" title="Zoom out" aria-label="Zoom out" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-base font-medium">−</button>
-          <button onclick="fitTree(true)" title="Fit entire tree" aria-label="Fit entire tree" class="h-8 px-2.5 rounded-full flex items-center justify-center text-xs font-medium text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">Fit</button>
+          <button onclick="fitTree(true)" title="Fit entire chart" aria-label="Fit entire chart" class="h-8 px-2.5 rounded-full flex items-center justify-center text-xs font-medium text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">Fit</button>
+          <button id="tree-100-btn" onclick="resetTreeScale100()" title="Readable 100% view" aria-label="Readable 100% view" class="hidden sm:flex h-8 px-2 rounded-full items-center justify-center text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">1:1</button>
           <button onclick="zoomTree(1.25)" title="Zoom in" aria-label="Zoom in" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-base font-medium">+</button>
           <span class="w-px h-4 bg-[var(--border)] mx-0.5"></span>
           <button id="tree-fs-btn" onclick="toggleTreeFullscreen()" title="Toggle fullscreen" aria-label="Toggle fullscreen" class="w-8 h-8 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
           </button>
         </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-0.5 text-xs text-[var(--muted-foreground)]">
-        <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0 text-[var(--success)]" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M5 8.2l2 2 4-4.2" fill="none" stroke="var(--card)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Certain</span>
-        <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0 text-[var(--warning)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1.5 14.5,8 8,14.5 1.5,8" fill="currentColor"/></svg>Very likely</span>
-        <span class="inline-flex items-center gap-1.5"><svg class="w-3.5 h-3.5 shrink-0 text-[var(--error)]" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14.5,13.5 1.5,13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Lead (dashed)</span>
       </div>
     </section>
 
@@ -209,7 +283,7 @@
 
       <!-- Branch Filter Chips for Place Directory -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="map-branch-filters">
-        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (38)</button>
+        <button onclick="setMapBranch('all')" data-mb="all" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">All (39)</button>
         <button onclick="setMapBranch('grandparents')" data-mb="grandparents" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Colin &amp; Joyce</button>
         <button onclick="setMapBranch('aspinall')" data-mb="aspinall" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Aspinall</button>
         <button onclick="setMapBranch('park')" data-mb="park" class="mb-btn shrink-0 h-8 px-3 rounded-lg text-xs font-medium border border-[var(--border)] cursor-pointer">Park</button>
@@ -230,7 +304,7 @@
     </section>
 
     <!-- Collapsible Next Certificates (tucked quietly at bottom) -->
-    <details class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 md-elev-1">
+    <details id="brick-walls-footer" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3 md-elev-1">
       <summary class="text-xs font-medium text-[var(--muted-foreground)] cursor-pointer select-none">
         Open brick walls (4 GRO certificates)
       </summary>
@@ -332,28 +406,34 @@ const PEOPLE = [
     branch: 'grandparents',
     certainty: 'Certain',
     dates: 'b. 3 Sep 1960',
-    occupation: 'Eldest son of Colin & Joyce Aspinall',
-    summary: 'Born at home in Preston in the early hours of 3 September 1960; eldest son of Colin & Joyce, Lily May’s "pride and joy," and father of Jamie, William, and Heather.',
+    occupation: 'Dental Surgeon — Cramond House Dental Practice (Aspinall & Nolan), Clitheroe',
+    summary: 'Born at home in Preston on 3 September 1960; dental surgeon who led the second generation of Cramond House Dental Practice in Clitheroe, bringing the family full circle back to the Ribble Valley.',
     parents: ['colin', 'joyce'],
     spouses: [],
     siblingsText: ['Christine Aspinall', 'Hazel Aspinall', 'Steven Aspinall', 'Duncan Aspinall'],
-    childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall', 'Heather Aspinall'],
+    childrenText: ['Jamie Aspinall (b. 22 Dec 1986)', 'William Aspinall (b. 1988)', 'Heather Aspinall (b. 1993)'],
     vitals: {
-      born: '3 September 1960, Preston (born at home in the early hours of the morning)',
+      born: '3 September 1960, Preston, Lancashire (FreeBMD Q3 1960 Preston 10f/554, mmn Stables; born at home in the early hours)',
       parents: 'Joseph Colin Aspinall (1932–2019) & Marion Joyce Stables (1934–2019)',
+      career: 'Dental Surgeon; co-owner of Cramond House Dental Practice (Aspinall & Nolan), 23 York Street, Clitheroe (from 1988–89)',
+      residences: 'Preston; West Lancashire (mid-1980s); Downham / Clitheroe, Ribble Valley',
       children: 'Jamie Aspinall (b. 22 Dec 1986), William Aspinall & Heather Aspinall'
     },
     story: [
-      'Born at home in Preston in the early hours of 3 September 1960, <strong>Joseph Colin Aspinall</strong> was the eldest son of <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Colin</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce Aspinall</a> — sharing his father’s full name alongside his four siblings Christine, Hazel, Steven, and Duncan. As daylight broke that morning, his father walked out to tell both grandmothers: Joyce’s mother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> was already outside scrubbing her doorstep and promised to get changed and come straight round, while his paternal grandmother <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a> waited a full month before sneaking a look when neighbour Dolly was wheeling his pram outside.',
-      'Growing up in Lancashire, he spent weekends with his dad helping tend his grandmother Agnes’s long back garden and vegetable plot in Penwortham after <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard</a> died in 1976.',
-      'During his university years in the late 1970s and early 1980s, whenever he came home to Preston he made a point of going to sit and talk with his southern great-grandmother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> in her care home — where, as Joyce recalled fondly in 2018, he was her <em>"pride and joy"</em> and always left with a treat. He went on to raise <a href="#person:jamie" onclick="openPerson(\'jamie\');return false;">Jamie</a>, William, and Heather Aspinall.'
+      'Born at home in Preston in the early hours of 3 September 1960 (<code>FreeBMD Q3 1960 Preston 10f/554</code>), <strong>Joseph Colin Aspinall</strong> was the eldest son of <a href="#person:colin" onclick="openPerson(\'colin\');return false;">Colin</a> and <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce Aspinall</a> — sharing his father’s full name alongside his four siblings Christine, Hazel, Steven, and Duncan. As daylight broke that morning, his father walked out to tell both grandmothers: Joyce’s mother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> was already outside scrubbing her doorstep and promised to get changed and come straight round, while his paternal grandmother <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes</a> waited a full month before sneaking a look when neighbour Dolly was wheeling his pram outside.',
+      'Growing up in Preston, he spent weekends alongside his dad turning over and weeding grandmother Agnes’s long back garden and vegetable plot at 11 Giller Fold in Penwortham after <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard</a> died in September 1973. During his university years in the late 1970s and early 1980s, whenever he came home to Preston he made a point of sitting and talking with his great-grandmother <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May</a> in her care home — where, as Joyce recalled fondly in 2018, he was her <em>“pride and joy”</em> and always came away with a treat.',
+      'Qualifying as a dental surgeon, he started his family in West Lancashire (where <a href="#person:jamie" onclick="openPerson(\'jamie\');return false;">Jamie</a> was born in December 1986 and William in 1988) before moving east into the Ribble Valley (where Heather was born in 1993). Upon the retirements of founders Kenneth Bowker and Mr Parrott in <strong>1988–1989</strong>, Colin — alongside Martin Nolan and Catherine Cumpstey — took over the long-established practice at <strong>23 York Street, Clitheroe</strong> (founded 1947), leading its second generation of ownership as <strong>Aspinall &amp; Nolan</strong> and adopting the name <a href="https://www.cramondhousedental.co.uk/about/history" target="_blank" rel="noopener">Cramond House Dental Practice</a>.',
+      'Settling in the Downham and Clitheroe area of the Ribble Valley brought an unexpected 150-year full circle in the family’s Lancashire geography: his own 3× great-grandparents, shoemaker <a href="#person:william_croasdale" onclick="openPerson(\'william_croasdale\');return false;">William Croasdale</a> and <a href="#person:bradley_mother" onclick="openPerson(\'bradley_mother\');return false;">Mary Bradley</a>, had left Ribchester and Chipping right in the Ribble Valley for Preston’s cotton mills in the early 1840s.'
     ],
     certaintyNotes: [
-      '<strong>Confirmed by family details, 2018 interview &amp; 2019 obituaries:</strong> Exact birth date and children confirmed by Jamie Aspinall; early-morning home birth, Penwortham gardening, and university visits to Lily May recalled directly by Colin and Joyce in December 2018.'
+      '<strong>Confirmed across civil, professional &amp; family records:</strong> Exact birth registered in FreeBMD (<code>Q3 1960, Preston Vol 10f, p. 554</code>, mother’s maiden name Stables), matching family details and his parents’ 2019 obituaries.',
+      '<strong>Dental career verified in public directories &amp; practice history:</strong> Named in the official <a href="https://www.cramondhousedental.co.uk/about/history" target="_blank" rel="noopener">Cramond House Dental Practice history</a> (second-generation ownership from 1988–89), NHS Data Security &amp; Protection Toolkit (<code>V07443 — Aspinall and Nolan Dental Practice</code>), and Ribble Valley Borough Council listings (23 York Street, Clitheroe, BB7 2DH); UK civil birth registrations of Jamie (1986, West Lancs), William (1988, West Lancs), and Heather (1993, Burnley/Pendle) trace the move into the Ribble Valley.'
     ],
     records: [
-      { type: 'Family Record', date: '3 Sep 1960', source: 'Family Information', ref: 'Direct family details', text: 'Joseph Colin Aspinall, born 3 September 1960; father of Jamie (b. 22 Dec 1986), William, and Heather Aspinall.' },
-      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad (15:42, 18:33, 28:42)', text: 'Colin & Joyce recall his early-morning home birth in Preston (with Lily May scrubbing her doorstep), helping dig Agnes’s Penwortham garden, and visiting Lily May during university.' },
+      { type: 'Civil Birth', date: '3 Sep 1960', source: 'FreeBMD', ref: 'Preston Vol 10f, Page 554 (Q3 1960)', text: 'Joseph C. Aspinall, mother’s maiden surname: Stables.', url: 'https://www.freebmd.org.uk/' },
+      { type: 'Practice History', date: '1988–2026', source: 'Cramond House Dental Practice', ref: '23 York Street, Clitheroe, BB7 2DH · NHS Org V07443', text: 'Following the 1988–89 retirements of Bowker & Parrott (practice founded 31 Dec 1947), Colin Aspinall led the second generation of ownership alongside Martin Nolan and Catherine Cumpstey as Aspinall & Nolan / Cramond House Dental Practice.', url: 'https://www.cramondhousedental.co.uk/about/history' },
+      { type: 'Public Directory', date: '2000s–2020s', source: 'Ribble Valley Borough Council / Companies House', ref: '23 York Street, Clitheroe · Downham, BB7 (DOB Sep 1960)', text: 'Listed at Cramond House, 23 York Street, Clitheroe (Aspinall & Nolan); public filings confirm Joseph Colin Aspinall (born September 1960) based in the Downham / Clitheroe area of the Ribble Valley.' },
+      { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad (15:35, 18:13, 28:40)', text: 'Colin & Joyce recall his early-morning home birth in Preston (Lily May scrubbing her doorstep, Agnes sneaking a peek at the pram), helping dig Agnes’s Penwortham garden, and visiting Lily May from university.' },
       { type: 'Parents’ Obituaries', date: 'Jun & Sep 2019', source: 'Family Notice / Lancashire Post', ref: 'Colin & Joyce Aspinall Obituaries', text: 'Named among the five children of Colin and Joyce Aspinall: Christine, Colin, Hazel, Steven, and Duncan.' }
     ]
   },
@@ -1623,6 +1703,7 @@ const PEOPLE = [
 
 const PLACES = [
   // Grandparents (6)
+  { id: 'cramond_house', name: 'Cramond House Dental Practice (Clitheroe)', lat: 53.87122, lon: -2.39106, branch: 'grandparents', dates: 'From 1988–89', address: '23 York Street, Clitheroe, Ribble Valley, BB7 2DH', people: ['colin_jr','jamie'], desc: 'Long-established Clitheroe dental practice (founded 1947) where Joseph Colin Aspinall (Colin Jr.) led the second generation of ownership as Aspinall & Nolan from 1988–89 — bringing the family back to the Ribble Valley 150 years after William Croasdale & Mary Bradley.' },
   { id: 'rialto', name: 'Rialto Cinema (St Paul’s Rd)', lat: 53.76596, lon: -2.69520, branch: 'grandparents', dates: 'Early 1950s', address: 'St Paul’s Rd & St Barnabas’ Pl, Preston, PR1 1QJ', people: ['colin','joyce'], desc: 'Where Colin & Colin met Joyce & Joyce on a double date ("Have you got a match?"). Converted 1872 chapel; operated as Rialto 1930–1958.' },
   { id: 'st_jude', name: 'St Jude’s Church & St Paul’s Rd', lat: 53.76470, lon: -2.69570, branch: 'grandparents', dates: '1930s–1956', address: 'St Paul’s Rd / St George’s Rd, Preston, PR1 1PX', people: ['colin','joyce','george_stables','lily_north'], desc: 'Joyce’s childhood street (youngest of 9) and the church where Colin & Joyce married in Q1 1956 (LBMD 230/5/37).' },
   { id: 'morecambe', name: 'Morecambe Promenade', lat: 54.07150, lon: -2.86650, branch: 'grandparents', dates: '1956 & 1970s–80s', address: 'Morecambe, Lancashire', people: ['colin','joyce','lily_north'], desc: 'Colin & Joyce’s 1956 honeymoon at his Catholic auntie’s house — and later Lily May’s gleeful first schooner of sherry & newspaper fish-and-chips day out.' },
@@ -1631,7 +1712,7 @@ const PLACES = [
   { id: 'leyland', name: 'N & K Harvey Funerals (Leyland)', lat: 53.69275, lon: -2.69695, branch: 'grandparents', dates: '2019', address: '5–7 Balcarres Road, Leyland, PR25 2EL', people: ['colin','joyce'], desc: 'Leyland funeral directors who cared for both Colin and Joyce in 2019.' },
 
   // Aspinall / Simpson / Jackson / Croasdale (19)
-  { id: 'giller_fold', name: '11 Giller Fold, Penwortham', lat: 53.74360, lon: -2.72590, branch: 'aspinall', dates: 'Post-war – 1973', address: '11 Giller Fold, Penwortham, PR1 9LS', people: ['gerard','agnes'], desc: 'Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages.' },
+  { id: 'giller_fold', name: '11 Giller Fold, Penwortham', lat: 53.74360, lon: -2.72590, branch: 'aspinall', dates: 'Post-war – 1973', address: '11 Giller Fold, Penwortham, PR1 9LS', people: ['gerard','agnes','colin','colin_jr'], desc: 'Gerard & Agnes Aspinall’s home ("Janet Louise Cottage"), where Gerard grew prized sweet peas on trestles, potatoes, and cabbages — and where Colin Sr. & Colin Jr. later dug Agnes’s garden.' },
   { id: 'pen_cem', name: 'Penwortham Cemetery (Sec C, Sp 55)', lat: 53.74709, lon: -2.72326, branch: 'aspinall', dates: '1973 & 1979', address: 'Hill Road South, Penwortham, PR1 9AA (SD 524281)', people: ['gerard','agnes'], desc: 'Shared resting place of Gerard (bur. 7 Sep 1973, age 61) and Agnes (bur. 27 Feb 1979, age 77), Grant C55, officiated by Fr. Brady.' },
   { id: 'english_elec', name: 'English Electric / BAC Works', lat: 53.75950, lon: -2.71830, branch: 'aspinall', dates: '1940s–1970s', address: 'Strand Road, Preston', people: ['gerard'], desc: 'Where Gerard Aspinall worked after his WWII medical discharge following 13 operations — birthplace of the Canberra & Lightning jets.' },
   { id: 'wormhoudt', name: 'Wormhoudt / Esquelbecq (WWII)', lat: 50.88713, lon: 2.41609, branch: 'aspinall', dates: '28 May 1940', address: 'Esquelbecq, Nord, France', people: ['gerard'], desc: 'Site of the 28 May 1940 Waffen-SS massacre of Gerard’s 2nd Bn Royal Warwickshire Regiment comrades — which he escaped by already being hospitalised in England.' },
@@ -1683,6 +1764,17 @@ const ORAL_STORIES = [
     people: ['colin', 'joyce']
   },
   {
+    title: 'Colin Jr.’s Home Birth & Agnes Sneaking a Look at the Pram',
+    quote: '“When our Colin was born, he was born at home in the early hours... My mum was scrubbing the doorstep and said ‘I’ll get changed and be round in a minute!’ It was a month before his mother saw our Colin — Dolly next door was wheeling the pram and she came out to look at him while I wasn’t there!”',
+    teller: 'Joyce & Colin Aspinall (Dec 2018)',
+    verified: 'Verified: Joseph Colin Aspinall was born 3 Sep 1960 in Preston (FreeBMD Q3 1960 Preston 10f/554, mmn Stables). When he later went to university, he regularly visited Lily May in her care home — “Oh, Colin were her pride and joy!”',
+    clips: [
+      { id: 'clip-colinjr-birth', label: 'Born at home & Agnes sneaking a look at the pram', src: 'audio/07a-colin-jr-birth-agnes-pram.mp3', duration: '0:57' },
+      { id: 'clip-colinjr-uni', label: '“Her pride and joy” — visiting Lily May from university', src: 'audio/07b-colin-jr-lily-uni.mp3', duration: '0:36' }
+    ],
+    people: ['colin_jr', 'agnes', 'lily_north', 'colin', 'joyce']
+  },
+  {
     title: 'The Secret 1939 Enlistment & Escaping Wormhoudt',
     quote: '“He joined up without telling me mum — she locked him out on his first leave and he had to climb over the neighbour’s back wall... He was in hospital in England when his regiment got massacred at Wormhoudt. Thirteen operations, came home in hospital blues, never talked about it.”',
     teller: 'Colin Aspinall (Dec 2018)',
@@ -1694,6 +1786,16 @@ const ORAL_STORIES = [
     people: ['gerard', 'agnes']
   },
   {
+    title: '“Lemonade?!” — Agnes Behind the Pub Bar',
+    quote: '“She said to me, ‘Will you have a drink?’ I said ‘Yes please — a lemonade.’ ‘LEMONADE?!’ And she’s engaged to my son — LEMONADE! Everybody’s looking at me!”',
+    teller: 'Joyce & Colin Aspinall (Dec 2018)',
+    verified: 'Archival context: Agnes Park (1901–1979) worked behind the bar of the local pub across the road from their Preston home, where Colin had popped in for the house key after taking Joyce to the pictures.',
+    clips: [
+      { id: 'clip-lemonade', label: 'Ordering lemonade in Agnes’s pub', src: 'audio/08-agnes-lemonade-pub.mp3', duration: '0:41' }
+    ],
+    people: ['agnes', 'joyce', 'colin']
+  },
+  {
     title: 'Agnes: “Hard as Bloody Nails” & Janet Louise Cottage',
     quote: '“She worked in the pub across the road, delivered babies, washed the dead out, loved watching the wrestling on Saturday... and called her place Janet Louise Cottage after Margaret’s daughter.”',
     teller: 'Colin & Joyce Aspinall (Dec 2018)',
@@ -1703,6 +1805,17 @@ const ORAL_STORIES = [
       { id: 'clip-windows', label: '“Put your bloody windows through” & “Hard as bloody nails”', src: 'audio/03b-agnes-windows.mp3', duration: '0:35' }
     ],
     people: ['agnes', 'john_park']
+  },
+  {
+    title: 'Agnes’s Penwortham Garden & “Ring That Bloody Undertakers!”',
+    quote: '“She’d been on her knees weeding since 9 o’clock in the morning, and at half past three she couldn’t get up!... And when dad died she told Joyce: ‘Ring that bloody undertakers and tell ’em not to touch him — I want him back where he was!’”',
+    teller: 'Colin & Joyce Aspinall (Dec 2018)',
+    verified: 'Verified: Gerard died in early September 1973 (buried 7 Sep 1973, Penwortham Cemetery Sec C, Space 55, abode 11 Giller Fold). Colin Sr. & young Colin Jr. regularly came up to dig and turn over Agnes’s Penwortham garden.',
+    clips: [
+      { id: 'clip-garden', label: 'Stuck weeding for 6 hours & digging the garden with Colin Jr.', src: 'audio/10a-agnes-weeding-garden.mp3', duration: '0:51' },
+      { id: 'clip-undertakers', label: '“Ring that bloody undertakers!” & “Go and talk to him!”', src: 'audio/10b-agnes-undertakers.mp3', duration: '0:58' }
+    ],
+    people: ['agnes', 'gerard', 'colin', 'colin_jr', 'joyce']
   },
   {
     title: 'The Morecambe Honeymoon with the Catholic Auntie',
@@ -1724,6 +1837,16 @@ const ORAL_STORIES = [
       { id: 'clip-fishchips', label: '“Where’s your knife and fork?” & posh southern mum', src: 'audio/05b-lily-fish-chips.mp3', duration: '0:42' }
     ],
     people: ['lily_north', 'george_stables', 'joyce']
+  },
+  {
+    title: 'Lily May in Her Care Home — Hat, Gloves & Calling the Bingo',
+    quote: '“She was the first lady in it, and she was a lady. When they sat in the garden she always had her hat and gloves on... You could hear my mother singing Songs of Praise above everybody else — and when I asked what she’d been doing, she said: ‘I’ve been calling the bingo!’”',
+    teller: 'Joyce & Colin Aspinall (Dec 2018)',
+    verified: 'Archival context: Absent from Preston & South Ribble death indexes through Q4 1983, confirming Lily May lived into at least 1984 (aged 87+), when the care home staff all came to her funeral.',
+    clips: [
+      { id: 'clip-carehome', label: 'Hat & gloves, Songs of Praise & calling the bingo', src: 'audio/09-lily-carehome-hat-bingo.mp3', duration: '1:00' }
+    ],
+    people: ['lily_north', 'joyce']
   },
   {
     title: 'George Stables: Gassed in the WWI Cavalry',
@@ -1792,6 +1915,8 @@ window.addEventListener('popstate', e => {
 
 function init() {
   setTreeBranch('all');
+  setTreeMode('pedigree', { skipRender: true });
+  setFanColorBy('branch', { skipRender: true });
   setMapBranch('all');
   renderOralHistory();
 
@@ -1805,7 +1930,7 @@ function init() {
 
 window.addEventListener('resize', () => {
   if (currentView === 'tree') {
-    fitTree(treeFullscreen || treeBranch !== 'all');
+    fitTree(treeMode === 'fan' || treeFullscreen || treeBranch !== 'all');
   }
 });
 
@@ -1821,6 +1946,16 @@ function switchView(view, opts) {
   const changed = view !== currentView || Boolean(activePersonId);
   if (view !== 'tree' && treeFullscreen) toggleTreeFullscreen();
   currentView = view;
+
+  const mainEl = document.getElementById('main-shell');
+  const footerEl = document.getElementById('brick-walls-footer');
+  if (mainEl) {
+    mainEl.className = view === 'tree'
+      ? 'w-full max-w-none p-0 overflow-hidden'
+      : 'max-w-3xl mx-auto px-3 sm:px-5 py-4 space-y-4 overflow-x-hidden';
+  }
+  if (footerEl) footerEl.classList.toggle('hidden', view === 'tree');
+
   ['people', 'tree', 'map', 'oral'].forEach(v => {
     document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
     const tab = document.getElementById(`tab-${v}`);
@@ -1837,7 +1972,7 @@ function switchView(view, opts) {
   });
   if (view === 'tree') {
     renderTreeExplorer();
-    requestAnimationFrame(() => fitTree(treeBranch !== 'all'));
+    requestAnimationFrame(() => fitTree(treeMode === 'fan' || treeBranch !== 'all' || treeFocusId !== 'jamie'));
   }
   if (!skipHistory) {
     if (activePersonId) hideModal();
@@ -1863,7 +1998,7 @@ function certBadge(cert) {
 }
 
 // =========================================================================
-// VIEWS 1 & 2: PEOPLE (GENERATION LIST) & TREE (INTERACTIVE EXPLORER)
+// VIEWS 1 & 2: PEOPLE (GENERATION LIST) & NATIVE GENEALOGY TREE WORKSPACE
 // =========================================================================
 const MAX_GEN = 9;
 const GEN_TITLES = {
@@ -1918,9 +2053,9 @@ const SEG_NAMES = {
   richard_lewthwaite_lead: 'Richard'
 };
 
-function getLineagePath(targetId) {
-  const queue = [['jamie']];
-  const visited = new Set(['jamie']);
+function getLineagePath(targetId, rootId = 'jamie') {
+  const queue = [[rootId]];
+  const visited = new Set([rootId]);
   while (queue.length) {
     const path = queue.shift();
     const last = path[path.length - 1];
@@ -1945,15 +2080,110 @@ function subtreeMatchesBranch(id, branch) {
   return (p.parents || []).some(pid => subtreeMatchesBranch(pid, branch));
 }
 
+let treeMode = 'pedigree'; // 'pedigree' | 'fan'
+let treeFocusId = 'jamie';
+let fanColorBy = 'branch'; // 'branch' | 'certainty'
+let fanSelectedId = 'jamie';
 let treeFullscreen = false;
 let treeCollapsed = new Set();
 let treeBounds = { width: 1200, height: 800 };
 let treeTransform = { x: 24, y: 24, scale: 1 };
 let treeDragMoved = false;
 let treeEventsBound = false;
+let lastPedigreeLayout = null;
+
+function isDarkMode() {
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function syncTreeModeOverlays() {
+  const fanColorWrap = document.getElementById('fan-color-wrap');
+  const fanInsp = document.getElementById('fan-inspector');
+  const fanKey = document.getElementById('fan-cert-key');
+  const genBar = document.getElementById('tree-gen-bar');
+  const legend = document.getElementById('tree-legend');
+  const btn100 = document.getElementById('tree-100-btn');
+  if (fanColorWrap) fanColorWrap.classList.toggle('hidden', treeMode !== 'fan');
+  if (fanInsp) fanInsp.classList.toggle('hidden', treeMode !== 'fan');
+  if (genBar) genBar.classList.toggle('hidden', treeMode !== 'pedigree');
+  if (fanKey) {
+    const showKey = treeMode === 'fan' && fanColorBy === 'certainty';
+    fanKey.classList.toggle('hidden', !showKey);
+    fanKey.classList.toggle('flex', showKey);
+  }
+  if (legend) legend.classList.toggle('sm:flex', treeMode === 'pedigree');
+  if (btn100) btn100.classList.toggle('sm:flex', treeMode === 'pedigree');
+}
+
+function setTreeMode(mode, opts) {
+  treeMode = mode === 'fan' ? 'fan' : 'pedigree';
+  document.querySelectorAll('.tm-btn').forEach(btn => {
+    const active = btn.dataset.tm === treeMode;
+    btn.style.backgroundColor = active ? 'var(--primary)' : 'transparent';
+    btn.style.color = active ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
+  });
+  syncTreeModeOverlays();
+
+  if (!opts || !opts.skipRender) {
+    renderTreeExplorer();
+    if (currentView === 'tree') {
+      requestAnimationFrame(() => fitTree(treeMode === 'fan' || treeBranch !== 'all' || treeFocusId !== 'jamie'));
+    }
+  }
+}
+
+function setFanColorBy(mode, opts) {
+  fanColorBy = mode === 'certainty' ? 'certainty' : 'branch';
+  document.querySelectorAll('.fc-btn').forEach(btn => {
+    const active = btn.dataset.fc === fanColorBy;
+    btn.style.backgroundColor = active ? 'var(--secondary)' : 'transparent';
+    btn.style.color = active ? 'var(--secondary-foreground)' : 'var(--muted-foreground)';
+  });
+  syncTreeModeOverlays();
+  if (!opts || !opts.skipRender) {
+    if (treeMode === 'fan') renderTreeExplorer();
+  }
+}
+
+function setTreeFocus(id, ev) {
+  if (ev) ev.stopPropagation();
+  if (!peopleMap[id]) id = 'jamie';
+  treeFocusId = id;
+  fanSelectedId = id;
+  if (treeBranch !== 'all' && !subtreeMatchesBranch(id, treeBranch)) {
+    treeBranch = 'all';
+    document.querySelectorAll('.tb-btn').forEach(btn => {
+      const active = btn.dataset.tb === 'all';
+      btn.style.backgroundColor = active ? 'var(--secondary)' : 'var(--card)';
+      btn.style.color = active ? 'var(--secondary-foreground)' : 'var(--foreground)';
+      btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+    });
+    renderPedigree();
+  }
+  renderTreeExplorer();
+  if (currentView === 'tree') {
+    requestAnimationFrame(() => fitTree(true));
+  }
+}
+
+function showInTree(id) {
+  if (!peopleMap[id]) return;
+  hideModal();
+  treeFocusId = id;
+  fanSelectedId = id;
+  if (treeBranch !== 'all' && !subtreeMatchesBranch(id, treeBranch)) {
+    setTreeBranch('all');
+  }
+  switchView('tree');
+  requestAnimationFrame(() => fitTree(true));
+}
 
 function setTreeBranch(b) {
   treeBranch = b;
+  if (!subtreeMatchesBranch(treeFocusId, b)) {
+    treeFocusId = 'jamie';
+    fanSelectedId = 'jamie';
+  }
   document.querySelectorAll('.tb-btn').forEach(btn => {
     const active = btn.dataset.tb === b;
     btn.style.backgroundColor = active ? 'var(--secondary)' : 'var(--card)';
@@ -1963,12 +2193,8 @@ function setTreeBranch(b) {
   renderPedigree();
   renderTreeExplorer();
   if (currentView === 'tree') {
-    requestAnimationFrame(() => fitTree(b !== 'all'));
+    requestAnimationFrame(() => fitTree(treeMode === 'fan' || b !== 'all' || treeFocusId !== 'jamie'));
   }
-}
-
-function getTreeRoots() {
-  return ['jamie'];
 }
 
 function getVisibleParents(p) {
@@ -2008,10 +2234,37 @@ function expandAllTree() {
   requestAnimationFrame(() => fitTree(true));
 }
 
+function updateStickyGenHeaders() {
+  if (treeMode !== 'pedigree' || !lastPedigreeLayout) return;
+  const track = document.getElementById('tree-gen-track');
+  if (!track) return;
+  const { maxDepth, NODE_W, COL_STEP, LEFT_PAD, rootGen } = lastPedigreeLayout;
+  const s = treeTransform.scale;
+  const x0 = treeTransform.x;
+  let html = '';
+  for (let d = 0; d <= maxDepth; d++) {
+    const absGen = rootGen + d;
+    const meta = GEN_TITLES[absGen];
+    if (!meta) continue;
+    const sx = Math.round(x0 + (LEFT_PAD + d * COL_STEP) * s);
+    const sw = Math.max(40, Math.round(NODE_W * s));
+    const showSub = sw >= 175;
+    const label = sw >= 130 ? meta.short : sw >= 74 ? `Gen ${absGen} · ${meta.seg}` : `G${absGen}`;
+    html += `
+      <div style="left:${sx}px; width:${sw}px;" class="absolute top-0 h-full flex items-center justify-between gap-1.5 px-1">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] truncate">${label}</span>
+        ${showSub ? `<span class="text-[10px] text-[var(--placeholder)] shrink-0">${meta.sub}</span>` : ''}
+      </div>
+    `;
+  }
+  track.innerHTML = html;
+}
+
 function applyTreeTransform() {
   const stage = document.getElementById('tree-stage');
   if (!stage) return;
   stage.style.transform = `translate3d(${treeTransform.x}px, ${treeTransform.y}px, 0) scale(${treeTransform.scale})`;
+  updateStickyGenHeaders();
 }
 
 function fitTree(forceEntire) {
@@ -2021,15 +2274,31 @@ function fitTree(forceEntire) {
   const vh = vp.clientHeight;
   if (!vw || !vh) return;
 
-  const pad = 28;
-  const fitScale = Math.min((vw - pad * 2) / treeBounds.width, (vh - pad * 2) / treeBounds.height, 1);
-
-  // On narrow mobile screens in full-tree mode, start zoomed at a readable level focused on Jamie & parents
-  if (!forceEntire && vw < 640 && treeBranch === 'all' && fitScale < 0.62) {
-    const s = 0.72;
+  if (treeMode === 'fan') {
+    const bottomReserve = vw < 640 ? 94 : 24;
+    const availH = Math.max(200, vh - bottomReserve);
+    const pad = vw < 640 ? 12 : 24;
+    const s = Math.max(0.25, Math.min((vw - pad * 2) / treeBounds.width, (availH - pad * 2) / treeBounds.height, 1.35));
     treeTransform.scale = s;
-    treeTransform.x = 18;
-    treeTransform.y = Math.round((vh - treeBounds.height * s) / 2);
+    treeTransform.x = Math.round((vw - treeBounds.width * s) / 2);
+    treeTransform.y = Math.round((availH - treeBounds.height * s) / 2);
+    applyTreeTransform();
+    return;
+  }
+
+  const headerH = 38;
+  const pad = 24;
+  const availH = Math.max(200, vh - headerH);
+  const fitScale = Math.min((vw - pad * 2) / treeBounds.width, (availH - pad * 2) / treeBounds.height, 1);
+
+  // Start Pedigree at a crisp, readable zoom anchored on the focus person when viewing the full 9-gen tree
+  if (!forceEntire && treeBranch === 'all' && treeFocusId === 'jamie' && fitScale < 0.68) {
+    const s = vw < 640 ? 0.72 : 0.88;
+    treeTransform.scale = s;
+    treeTransform.x = 20;
+    const rootPos = lastPedigreeLayout && lastPedigreeLayout.placed.get(treeFocusId);
+    const rootCenterY = rootPos ? (rootPos.y + 34) : (treeBounds.height / 2);
+    treeTransform.y = Math.round(headerH + availH / 2 - rootCenterY * s);
     applyTreeTransform();
     return;
   }
@@ -2037,7 +2306,20 @@ function fitTree(forceEntire) {
   const s = Math.max(0.22, fitScale);
   treeTransform.scale = s;
   treeTransform.x = Math.round((vw - treeBounds.width * s) / 2);
-  treeTransform.y = Math.round((vh - treeBounds.height * s) / 2);
+  treeTransform.y = Math.round(headerH + (availH - treeBounds.height * s) / 2);
+  applyTreeTransform();
+}
+
+function resetTreeScale100() {
+  const vp = document.getElementById('tree-viewport');
+  if (!vp) return;
+  const vh = vp.clientHeight;
+  const headerH = 38;
+  const rootPos = lastPedigreeLayout && lastPedigreeLayout.placed.get(treeFocusId);
+  const rootCenterY = rootPos ? (rootPos.y + 34) : (treeBounds.height / 2);
+  treeTransform.scale = 1;
+  treeTransform.x = 24;
+  treeTransform.y = Math.round(headerH + (vh - headerH) / 2 - rootCenterY);
   applyTreeTransform();
 }
 
@@ -2048,7 +2330,7 @@ function zoomTree(factor, cx, cy) {
   const vh = vp.clientHeight;
   const px = cx !== undefined ? cx : vw / 2;
   const py = cy !== undefined ? cy : vh / 2;
-  const nextScale = Math.max(0.22, Math.min(2.0, treeTransform.scale * factor));
+  const nextScale = Math.max(0.2, Math.min(2.4, treeTransform.scale * factor));
   const ratio = nextScale / treeTransform.scale;
   treeTransform.x = px - (px - treeTransform.x) * ratio;
   treeTransform.y = py - (py - treeTransform.y) * ratio;
@@ -2078,12 +2360,12 @@ function bindTreeViewportEvents() {
   treeEventsBound = true;
 
   const pointers = new Map();
+  let capturedId = null;
   let lastPinchDist = null;
   let downPos = null;
 
   vp.addEventListener('pointerdown', e => {
-    if (e.target.closest('button[data-collapse]')) return;
-    vp.setPointerCapture(e.pointerId);
+    if (e.target.closest('button[data-collapse]') || e.target.closest('button[data-focus]')) return;
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pointers.size === 1) {
       treeDragMoved = false;
@@ -2096,7 +2378,7 @@ function bindTreeViewportEvents() {
     }
   });
 
-  vp.addEventListener('pointermove', e => {
+  window.addEventListener('pointermove', e => {
     if (!pointers.has(e.pointerId)) return;
     const prev = pointers.get(e.pointerId);
     const curr = { x: e.clientX, y: e.clientY };
@@ -2105,12 +2387,18 @@ function bindTreeViewportEvents() {
     if (pointers.size === 1) {
       const dx = curr.x - prev.x;
       const dy = curr.y - prev.y;
-      if (downPos && Math.hypot(curr.x - downPos.x, curr.y - downPos.y) > 6) {
+      if (!treeDragMoved && downPos && Math.hypot(curr.x - downPos.x, curr.y - downPos.y) > 6) {
         treeDragMoved = true;
+        try {
+          vp.setPointerCapture(e.pointerId);
+          capturedId = e.pointerId;
+        } catch (err) {}
       }
-      treeTransform.x += dx;
-      treeTransform.y += dy;
-      applyTreeTransform();
+      if (treeDragMoved) {
+        treeTransform.x += dx;
+        treeTransform.y += dy;
+        applyTreeTransform();
+      }
     } else if (pointers.size === 2) {
       const pts = [...pointers.values()];
       const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
@@ -2125,11 +2413,15 @@ function bindTreeViewportEvents() {
   });
 
   const endPtr = e => {
+    if (capturedId === e.pointerId) {
+      try { vp.releasePointerCapture(e.pointerId); } catch (err) {}
+      capturedId = null;
+    }
     pointers.delete(e.pointerId);
     if (pointers.size < 2) lastPinchDist = null;
   };
-  vp.addEventListener('pointerup', endPtr);
-  vp.addEventListener('pointercancel', endPtr);
+  window.addEventListener('pointerup', endPtr);
+  window.addEventListener('pointercancel', endPtr);
 
   vp.addEventListener('wheel', e => {
     e.preventDefault();
@@ -2144,22 +2436,88 @@ function handleTreeNodeTap(id) {
   openPerson(id);
 }
 
+function highlightTreeLineage(id) {
+  const stage = document.getElementById('tree-stage');
+  if (!stage) return;
+  const path = getLineagePath(id, treeFocusId);
+  const pathSet = new Set(path);
+  stage.classList.add('tree-dimming');
+
+  if (treeMode === 'pedigree') {
+    stage.querySelectorAll('.t-node').forEach(el => {
+      el.setAttribute('data-hi', pathSet.has(el.dataset.pid) ? '1' : '0');
+    });
+    stage.querySelectorAll('.t-edge').forEach(el => {
+      const hi = pathSet.has(el.dataset.from) && pathSet.has(el.dataset.to);
+      el.setAttribute('data-hi', hi ? '1' : '0');
+      el.setAttribute('stroke-width', hi ? '2.8' : '1.9');
+    });
+  } else {
+    stage.querySelectorAll('.f-wedge').forEach(el => {
+      el.setAttribute('data-hi', pathSet.has(el.dataset.pid) ? '1' : '0');
+    });
+    renderFanInspector(id);
+  }
+}
+
+function clearTreeHighlight() {
+  const stage = document.getElementById('tree-stage');
+  if (!stage) return;
+  stage.classList.remove('tree-dimming');
+  if (treeMode === 'pedigree') {
+    stage.querySelectorAll('.t-edge').forEach(el => el.setAttribute('stroke-width', '1.9'));
+  } else {
+    renderFanInspector(fanSelectedId || treeFocusId);
+  }
+}
+
+function updateFocusPill() {
+  const pill = document.getElementById('tree-focus-pill');
+  const lbl = document.getElementById('tree-focus-label');
+  if (!pill || !lbl) return;
+  const isCustom = treeFocusId !== 'jamie' && peopleMap[treeFocusId];
+  pill.classList.toggle('hidden', !isCustom);
+  pill.classList.toggle('inline-flex', isCustom);
+  if (isCustom) lbl.textContent = `From: ${peopleMap[treeFocusId].name}`;
+}
+
 function renderTreeExplorer() {
+  updateFocusPill();
+  const expBtn = document.getElementById('tree-expand-all');
+  if (expBtn) expBtn.classList.toggle('hidden', treeMode !== 'pedigree' || treeCollapsed.size === 0);
+
+  if (treeMode === 'fan') {
+    renderFanChart();
+  } else {
+    renderPedigreeTree();
+  }
+  bindTreeViewportEvents();
+}
+
+function orthoElbowPath(x1, y1, mx, x2, y2) {
+  if (Math.abs(y2 - y1) < 1) {
+    return `M ${x1} ${y1} L ${x2} ${y2}`;
+  }
+  const dy = y2 - y1;
+  const dir = dy > 0 ? 1 : -1;
+  const r = Math.min(8, Math.abs(dy) / 2, Math.abs(mx - x1), Math.abs(x2 - mx));
+  return `M ${x1} ${y1} H ${mx - r} Q ${mx} ${y1} ${mx} ${y1 + dir * r} V ${y2 - dir * r} Q ${mx} ${y2} ${mx + r} ${y2} H ${x2}`;
+}
+
+function renderPedigreeTree() {
   const svgEl = document.getElementById('tree-svg');
   const nodesEl = document.getElementById('tree-nodes');
-  const expBtn = document.getElementById('tree-expand-all');
   if (!svgEl || !nodesEl) return;
+  svgEl.style.pointerEvents = 'none';
 
-  if (expBtn) expBtn.classList.toggle('hidden', treeCollapsed.size === 0);
+  const NODE_W = 252;
+  const NODE_H = 68;
+  const COL_STEP = 316;
+  const ROW_STEP = 82;
+  const TOP_PAD = 24;
+  const LEFT_PAD = 28;
 
-  const NODE_W = 204;
-  const NODE_H = 58;
-  const COL_STEP = 264;
-  const ROW_STEP = 74;
-  const TOP_PAD = 54;
-  const LEFT_PAD = 24;
-
-  const roots = getTreeRoots();
+  const rootPerson = peopleMap[treeFocusId] || peopleMap['jamie'];
   const placed = new Map();
   const edges = [];
   let leafRow = 0;
@@ -2178,6 +2536,7 @@ function renderTreeExplorer() {
     } else {
       const childYs = visParents.map(pid => layout(pid, depth + 1)).filter(v => v !== null);
       y = childYs.length ? (childYs[0] + childYs[childYs.length - 1]) / 2 : (TOP_PAD + leafRow * ROW_STEP);
+      const mx = x + NODE_W + 32;
       visParents.forEach(pid => {
         const target = placed.get(pid);
         if (target) {
@@ -2186,6 +2545,7 @@ function renderTreeExplorer() {
             toId: pid,
             x1: x + NODE_W,
             y1: y + NODE_H / 2,
+            mx,
             x2: target.x,
             y2: target.y + NODE_H / 2,
             branch: target.person.branch,
@@ -2207,81 +2567,395 @@ function renderTreeExplorer() {
     return y;
   }
 
-  roots.forEach((rid, idx) => {
-    if (idx > 0) leafRow += 0.45;
-    layout(rid, 0);
-  });
+  layout(rootPerson.id, 0);
 
-  // Compute stage bounds & column headers
   let maxX = 0, maxY = 0;
   const maxDepth = Math.max(0, ...[...placed.values()].map(n => n.depth));
   placed.forEach(n => {
     if (n.x + NODE_W > maxX) maxX = n.x + NODE_W;
     if (n.y + NODE_H > maxY) maxY = n.y + NODE_H;
   });
-  treeBounds = { width: maxX + 44, height: maxY + 32 };
+  treeBounds = { width: maxX + 48, height: maxY + 40 };
+  lastPedigreeLayout = { placed, edges, maxDepth, NODE_W, NODE_H, COL_STEP, LEFT_PAD, rootGen: rootPerson.gen };
 
-  // SVG connectors
-  let pathsHtml = '';
+  // Subtle alternating generation lanes + crisp orthogonal elbow connectors
+  let svgHtml = '';
+  const dark = isDarkMode();
+  const laneFill = dark ? 'rgba(255,255,255,0.024)' : 'rgba(15,23,42,0.025)';
+  for (let d = 0; d <= maxDepth; d++) {
+    if (d % 2 === 1) {
+      const lx = LEFT_PAD + d * COL_STEP - 26;
+      svgHtml += `<rect x="${lx}" y="0" width="${COL_STEP}" height="${treeBounds.height}" fill="${laneFill}" />`;
+    }
+  }
+
   edges.forEach(ed => {
-    const mx = (ed.x1 + ed.x2) / 2;
     const colorVar = BRANCH_META[ed.branch] ? BRANCH_META[ed.branch].colorVar : '--border';
-    const dashAttr = ed.dashed ? 'stroke-dasharray="5 4"' : '';
-    pathsHtml += `<path d="M ${ed.x1} ${ed.y1} C ${mx} ${ed.y1}, ${mx} ${ed.y2}, ${ed.x2} ${ed.y2}" fill="none" stroke="var(${colorVar})" stroke-width="2" opacity="0.48" ${dashAttr} />`;
+    const dashAttr = ed.dashed ? 'stroke-dasharray="6 4"' : '';
+    const dStr = orthoElbowPath(ed.x1, ed.y1, ed.mx, ed.x2, ed.y2);
+    svgHtml += `<path class="t-edge" data-from="${ed.fromId}" data-to="${ed.toId}" d="${dStr}" fill="none" stroke="var(${colorVar})" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.58" ${dashAttr} />`;
   });
 
   svgEl.setAttribute('width', treeBounds.width);
   svgEl.setAttribute('height', treeBounds.height);
-  svgEl.innerHTML = pathsHtml;
+  svgEl.removeAttribute('viewBox');
+  svgEl.innerHTML = svgHtml;
 
-  // Generation column header labels
-  let headersHtml = '';
-  for (let d = 0; d <= maxDepth; d++) {
-    const g = d + 1;
-    const meta = GEN_TITLES[g];
-    if (!meta) continue;
-    const gx = LEFT_PAD + d * COL_STEP;
-    headersHtml += `
-      <div style="left:${gx}px; top:14px; width:${NODE_W}px;" class="absolute text-[11px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)] truncate pointer-events-none">
-        ${meta.short}
-      </div>
-    `;
-  }
-
-  // Node cards
+  // Ancestor Cards (Ancestry / FamilySearch style with branch stripe, focus target, and collapse pill)
   let cardsHtml = '';
   placed.forEach(n => {
     const p = n.person;
     const isLead = p.certainty === 'Strong lead';
-    const borderCls = isLead ? 'border-dashed border-[var(--error)]/70' : 'border-[var(--border)]';
+    const isFocus = p.id === treeFocusId;
+    const borderCls = isLead
+      ? 'border-dashed border-[var(--error)]/75'
+      : isFocus ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]/25' : 'border-[var(--border)]';
+
+    const focusBtn = (n.hasParents && !isFocus) ? `
+      <button data-focus="1" onclick="setTreeFocus('${p.id}', event)" title="Center tree on ${p.name}" aria-label="Center tree on ${p.name}"
+        class="t-focus-btn opacity-45 sm:opacity-0 transition-opacity w-6 h-6 rounded-full flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--primary)] hover:bg-[var(--secondary)]/60 cursor-pointer shrink-0">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+      </button>
+    ` : '';
+
     const collapseBtn = n.hasParents ? `
       <button data-collapse="1" onclick="toggleTreeCollapse('${p.id}', event)" title="${n.isCollapsed ? 'Expand ancestors' : 'Collapse ancestors'}" aria-label="${n.isCollapsed ? 'Expand ancestors' : 'Collapse ancestors'}"
-        style="right:-12px; top:50%; transform:translateY(-50%);"
+        style="right:-13px; top:50%; transform:translateY(-50%);"
         class="absolute w-6 h-6 rounded-full text-[10px] font-semibold flex items-center justify-center bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] md-elev-1 cursor-pointer z-10">
         ${n.isCollapsed ? `+${n.hiddenCount}` : '−'}
       </button>
     ` : '';
 
+    const shortRole = (p.occupation || '').split(';')[0];
+    const subMeta = p.dates ? `${p.dates}` : p.relation;
+
     cardsHtml += `
-      <div style="left:${n.x}px; top:${n.y}px; width:${NODE_W}px; height:${NODE_H}px;" class="absolute">
+      <div class="t-node absolute" data-pid="${p.id}" style="left:${n.x}px; top:${n.y}px; width:${NODE_W}px; height:${NODE_H}px;"
+        onmouseenter="highlightTreeLineage('${p.id}')" onmouseleave="clearTreeHighlight()">
         <div role="button" tabindex="0" onclick="handleTreeNodeTap('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPerson('${p.id}');}"
-          class="w-full h-full px-2.5 flex items-center gap-2.5 rounded-xl bg-[var(--card)] border ${borderCls} md-elev-1 hover:border-[var(--primary)] transition cursor-pointer">
-          ${avatarHTML(p, 'w-9 h-9')}
-          <div class="min-w-0 flex-1 pr-1">
+          class="t-node-card relative w-full h-full pl-3.5 pr-2 flex items-center gap-2.5 rounded-xl bg-[var(--card)] border ${borderCls} md-elev-1 hover:border-[var(--primary)] hover:md-elev-2 transition cursor-pointer overflow-hidden">
+          <span class="absolute left-0 top-0 bottom-0 w-1 branch-bg-${p.branch}"></span>
+          ${avatarHTML(p, 'w-10 h-10')}
+          <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
               <span class="text-[13px] font-medium text-[var(--foreground)] truncate">${p.name}</span>
-              ${certDot(p.certainty)}
+              ${certDot(p.certainty, 'w-3.5 h-3.5')}
             </div>
-            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${p.dates || p.relation}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] truncate mt-0.5">${subMeta}</div>
+            <div class="text-[10px] text-[var(--placeholder)] truncate">${shortRole}</div>
           </div>
+          ${focusBtn}
         </div>
         ${collapseBtn}
       </div>
     `;
   });
 
-  nodesEl.innerHTML = headersHtml + cardsHtml;
-  bindTreeViewportEvents();
+  nodesEl.innerHTML = cardsHtml;
+  updateStickyGenHeaders();
+}
+
+// =========================================================================
+// INTERACTIVE 230° RADIAL FAN CHART (FAMILYSEARCH / MYHERITAGE STYLE)
+// =========================================================================
+function polarToXY(cx, cy, r, deg) {
+  const rad = deg * Math.PI / 180;
+  return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+}
+
+function fanWedgePath(cx, cy, rIn, rOut, a0, a1) {
+  const p1 = polarToXY(cx, cy, rOut, a0);
+  const p2 = polarToXY(cx, cy, rOut, a1);
+  const p3 = polarToXY(cx, cy, rIn, a1);
+  const p4 = polarToXY(cx, cy, rIn, a0);
+  const largeArc = (a1 - a0) > 180 ? 1 : 0;
+  return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOut} ${rOut} 0 ${largeArc} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rIn} ${rIn} 0 ${largeArc} 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+}
+
+function fanFillPalette(p, dark) {
+  if (fanColorBy === 'certainty') {
+    if (p.certainty === 'Certain') return dark ? { fill: '#153a24', stroke: '#4ade80', text: '#dcfce7', sub: '#86efac' } : { fill: '#dcfce7', stroke: '#16a34a', text: '#14532d', sub: '#166534' };
+    if (p.certainty === 'Very likely') return dark ? { fill: '#422c0c', stroke: '#fbbf24', text: '#fef3c7', sub: '#fde68a' } : { fill: '#fef3c7', stroke: '#d97706', text: '#78350f', sub: '#92400e' };
+    return dark ? { fill: '#451a1d', stroke: '#f87171', text: '#fee2e2', sub: '#fca5a5' } : { fill: '#fee2e2', stroke: '#dc2626', text: '#7f1d1d', sub: '#991b1b' };
+  }
+  const mapLight = {
+    grandparents: { fill: '#ffedd5', stroke: '#ea580c', text: '#7c2d12', sub: '#9a3412' },
+    aspinall:     { fill: '#dbeafe', stroke: '#2563eb', text: '#1e3a8a', sub: '#1d4ed8' },
+    park:         { fill: '#dcfce7', stroke: '#16a34a', text: '#14532d', sub: '#15803d' },
+    stables:      { fill: '#fee2e2', stroke: '#dc2626', text: '#7f1d1d', sub: '#b91c1c' },
+    north:        { fill: '#f3e8ff', stroke: '#9333ea', text: '#581c87', sub: '#7e22ce' }
+  };
+  const mapDark = {
+    grandparents: { fill: '#432510', stroke: '#fb923c', text: '#ffedd5', sub: '#fdba74' },
+    aspinall:     { fill: '#172e54', stroke: '#60a5fa', text: '#dbeafe', sub: '#93c5fd' },
+    park:         { fill: '#133822', stroke: '#4ade80', text: '#dcfce7', sub: '#86efac' },
+    stables:      { fill: '#47191c', stroke: '#f87171', text: '#fee2e2', sub: '#fca5a5' },
+    north:        { fill: '#351a4d', stroke: '#c084fc', text: '#f3e8ff', sub: '#d8b4fe' }
+  };
+  return (dark ? mapDark : mapLight)[p.branch] || (dark ? mapDark.aspinall : mapLight.aspinall);
+}
+
+function handleFanTap(id) {
+  if (treeDragMoved) return;
+  if (fanSelectedId === id) {
+    openPerson(id);
+    return;
+  }
+  fanSelectedId = id;
+  renderFanInspector(id);
+}
+
+function renderFanInspector(id) {
+  const box = document.getElementById('fan-inspector');
+  if (!box) return;
+  const p = peopleMap[id] || peopleMap[treeFocusId] || peopleMap['jamie'];
+  const hasParents = getVisibleParents(p).length > 0;
+  const canCenter = hasParents && p.id !== treeFocusId;
+  const isCustomRoot = treeFocusId !== 'jamie';
+
+  box.innerHTML = `
+    <div class="flex items-start gap-2.5">
+      ${avatarHTML(p, 'w-10 h-10')}
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm font-medium text-[var(--foreground)] truncate">${p.name}</span>
+          ${certDot(p.certainty, 'w-3.5 h-3.5')}
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">${p.dates} · ${p.relation}</div>
+        <div class="flex flex-wrap items-center gap-1.5 mt-2">
+          <button onclick="openPerson('${p.id}')" class="h-7 px-3 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Open profile</button>
+          ${canCenter ? `<button onclick="setTreeFocus('${p.id}')" class="h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">Center fan here</button>` : ''}
+          ${(!canCenter && isCustomRoot) ? `<button onclick="setTreeFocus('jamie')" class="h-7 px-2.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">Reset to Jamie</button>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderFanChart() {
+  const svgEl = document.getElementById('tree-svg');
+  const nodesEl = document.getElementById('tree-nodes');
+  if (!svgEl || !nodesEl) return;
+  nodesEl.innerHTML = '';
+  svgEl.style.pointerEvents = 'auto';
+
+  const rootPerson = peopleMap[treeFocusId] || peopleMap['jamie'];
+  const dark = isDarkMode();
+
+  // Compute adaptive leaf weights & max depth
+  const weights = new Map();
+  let maxDepth = 0;
+  function measure(id, depth) {
+    if (depth > maxDepth) maxDepth = depth;
+    const p = peopleMap[id];
+    if (!p) return 1;
+    const vis = getVisibleParents(p);
+    if (!vis.length) {
+      weights.set(id, 1.15);
+      return 1.15;
+    }
+    let sum = 0;
+    vis.forEach(pid => { sum += measure(pid, depth + 1); });
+    weights.set(id, sum);
+    return sum;
+  }
+  measure(rootPerson.id, 0);
+
+  const R0 = 58;
+  const dr = maxDepth <= 3 ? 90 : maxDepth <= 5 ? 76 : maxDepth <= 6 ? 66 : 60;
+  const gap = 3;
+  const Rmax = R0 + Math.max(1, maxDepth) * (dr + gap) + 18;
+  const W = Math.ceil(Rmax * 2 + 48);
+  const cx = W / 2;
+  const cy = Math.ceil(Rmax + 30);
+  const H = Math.ceil(cy + Rmax * Math.sin(25 * Math.PI / 180) + 42);
+  treeBounds = { width: W, height: H };
+
+  const START_DEG = -205;
+  const END_DEG = 25;
+  const cardBg = dark ? '#1e1f20' : '#ffffff';
+  const hatchStroke = dark ? 'rgba(248,113,113,0.18)' : 'rgba(220,38,38,0.12)';
+
+  let defsHtml = `
+    <defs>
+      <pattern id="lead-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="${hatchStroke}" stroke-width="1.8" />
+      </pattern>
+    </defs>
+  `;
+
+  let wedgesHtml = '';
+
+  function buildArcs(id, depth, a0, a1) {
+    const p = peopleMap[id];
+    if (!p) return;
+    const vis = getVisibleParents(p);
+    if (depth > 0) {
+      const rIn = R0 + (depth - 1) * (dr + gap) + gap;
+      const rOut = rIn + dr;
+      const pal = fanFillPalette(p, dark);
+      const isLead = p.certainty === 'Strong lead';
+      const pathD = fanWedgePath(cx, cy, rIn, rOut, a0, a1);
+      const midDeg = (a0 + a1) / 2;
+      const rMid = (rIn + rOut) / 2;
+      const spanDeg = a1 - a0;
+      const arcLen = rMid * spanDeg * Math.PI / 180;
+      const pt = polarToXY(cx, cy, rMid, midDeg);
+
+      // Decide tangential vs radial label orientation so text is always upright & crisp
+      const useTangential = (depth <= 2 && spanDeg >= 20) || (spanDeg >= 26 && arcLen >= 82);
+      let rot;
+      let maxChars;
+      if (useTangential) {
+        rot = midDeg + 90;
+        if (rot > 90) rot -= 180;
+        if (rot < -90) rot += 180;
+        maxChars = Math.max(9, Math.floor((arcLen - 10) / 6.0));
+      } else {
+        rot = midDeg < -90 ? (midDeg + 180) : midDeg;
+        maxChars = Math.max(9, Math.floor((dr - 8) / 5.1));
+      }
+
+      const certGlyph = fanColorBy === 'certainty'
+        ? (p.certainty === 'Certain' ? '✓ ' : p.certainty === 'Very likely' ? '◆ ' : '△ ')
+        : (isLead ? '△ ' : '');
+      const fullCand = certGlyph + p.name;
+      const shortCand = certGlyph + (SEG_NAMES[p.id] || p.knownAs);
+      const chosen = fullCand.length <= maxChars ? fullCand : shortCand;
+      const displayName = chosen.length > maxChars ? chosen.slice(0, Math.max(5, maxChars - 1)) + '…' : chosen;
+      const fontSize = depth <= 2 ? 12 : depth <= 4 ? 10.5 : 9.2;
+      const showDates = (useTangential && dr >= 52 && arcLen >= 74) || (!useTangential && arcLen >= 25 && dr >= 60);
+      const shortDate = (p.dates || '').replace(/^(b\.|c\.|Q\d )\s*/,'').slice(0, 11);
+
+      wedgesHtml += `
+        <g class="f-wedge" data-pid="${p.id}"
+          onmouseenter="highlightTreeLineage('${p.id}')"
+          onmouseleave="clearTreeHighlight()"
+          onclick="handleFanTap('${p.id}')"
+          ondblclick="openPerson('${p.id}')">
+          <path d="${pathD}" fill="${pal.fill}" stroke="${isLead ? pal.stroke : cardBg}" stroke-width="${isLead ? 1.8 : 2}" ${isLead ? 'stroke-dasharray="5 3"' : ''} />
+          ${isLead ? `<path d="${pathD}" fill="url(#lead-hatch)" pointer-events="none" />` : ''}
+          <g transform="translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${rot.toFixed(1)})" pointer-events="none">
+            <text text-anchor="middle" dominant-baseline="central" y="${showDates ? -6 : 0}" font-family="Roboto, sans-serif" font-size="${fontSize}" font-weight="600" fill="${pal.text}">${escapeXml(displayName)}</text>
+            ${showDates ? `<text text-anchor="middle" dominant-baseline="central" y="7" font-family="Roboto, sans-serif" font-size="8.5" fill="${pal.sub}">${escapeXml(shortDate)}</text>` : ''}
+          </g>
+        </g>
+      `;
+
+      // Subtle dashed "Unknown parents · GRO £3" ghost arc outside known brick wall Lily May North
+      if (p.id === 'lily_north' && !vis.length) {
+        const gIn = rOut + gap;
+        const gOut = gIn + Math.min(48, dr * 0.78);
+        const gPath = fanWedgePath(cx, cy, gIn, gOut, a0 + 0.4, a1 - 0.4);
+        const gPt = polarToXY(cx, cy, (gIn + gOut) / 2, midDeg);
+        const gRot = midDeg < -90 ? (midDeg + 180) : midDeg;
+        const gStroke = dark ? '#94a3b8' : '#94a3b8';
+        const gText = dark ? '#cbd5e1' : '#475569';
+        wedgesHtml += `
+          <g class="f-wedge" data-pid="lily_north" onclick="openPerson('lily_north')" onmouseenter="highlightTreeLineage('lily_north')" onmouseleave="clearTreeHighlight()">
+            <path d="${gPath}" fill="none" stroke="${gStroke}" stroke-width="1.5" stroke-dasharray="4 4" />
+            <text x="${gPt.x.toFixed(1)}" y="${gPt.y.toFixed(1)}" transform="rotate(${gRot.toFixed(1)} ${gPt.x.toFixed(1)} ${gPt.y.toFixed(1)})" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-size="8.8" font-weight="500" fill="${gText}">North (?)</text>
+          </g>
+        `;
+      }
+    }
+
+    if (vis.length) {
+      const totalW = vis.reduce((acc, pid) => acc + (weights.get(pid) || 1), 0);
+      let cur = a0;
+      vis.forEach(pid => {
+        const span = (a1 - a0) * ((weights.get(pid) || 1) / totalW);
+        buildArcs(pid, depth + 1, cur, cur + span);
+        cur += span;
+      });
+    }
+  }
+
+  buildArcs(rootPerson.id, 0, START_DEG, END_DEG);
+
+  // Center focus disc
+  const rootPal = fanFillPalette(rootPerson, dark);
+  const centerHtml = `
+    <g class="f-wedge" data-pid="${rootPerson.id}"
+      onmouseenter="highlightTreeLineage('${rootPerson.id}')"
+      onmouseleave="clearTreeHighlight()"
+      onclick="handleFanTap('${rootPerson.id}')"
+      ondblclick="openPerson('${rootPerson.id}')">
+      <circle cx="${cx}" cy="${cy}" r="${R0}" fill="${rootPal.fill}" stroke="${rootPal.stroke}" stroke-width="2.5" />
+      <text x="${cx}" y="${cy - 8}" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-size="13" font-weight="700" fill="${rootPal.text}">${escapeXml(SEG_NAMES[rootPerson.id] || rootPerson.knownAs)}</text>
+      <text x="${cx}" y="${cy + 9}" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-size="9.5" fill="${rootPal.sub}">${escapeXml((rootPerson.dates || '').slice(0, 14))}</text>
+      <text x="${cx}" y="${cy + 23}" text-anchor="middle" dominant-baseline="central" font-family="Roboto, sans-serif" font-size="8.5" font-weight="500" fill="${rootPal.sub}">Gen ${rootPerson.gen}</text>
+    </g>
+  `;
+
+  svgEl.setAttribute('width', W);
+  svgEl.setAttribute('height', H);
+  svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svgEl.innerHTML = defsHtml + wedgesHtml + centerHtml;
+
+  if (!fanSelectedId || !peopleMap[fanSelectedId]) fanSelectedId = rootPerson.id;
+  renderFanInspector(fanSelectedId);
+}
+
+function exportTreeSVG() {
+  let svgText = '';
+  let filename = 'aspinall-family-tree.svg';
+
+  if (treeMode === 'fan') {
+    const svgEl = document.getElementById('tree-svg');
+    if (!svgEl) return;
+    const W = svgEl.getAttribute('width');
+    const H = svgEl.getAttribute('height');
+    const bg = isDarkMode() ? '#131314' : '#f6f8fc';
+    svgText = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">\n<rect width="100%" height="100%" fill="${bg}"/>\n${svgEl.innerHTML}\n</svg>`;
+    filename = 'aspinall-fan-chart.svg';
+  } else if (lastPedigreeLayout) {
+    const { placed, edges, maxDepth, NODE_W, NODE_H, COL_STEP, LEFT_PAD, rootGen } = lastPedigreeLayout;
+    const W = treeBounds.width;
+    const H = treeBounds.height;
+    let body = `<rect width="100%" height="100%" fill="#f6f8fc"/>`;
+    for (let d = 0; d <= maxDepth; d++) {
+      if (d % 2 === 1) {
+        body += `<rect x="${LEFT_PAD + d * COL_STEP - 26}" y="0" width="${COL_STEP}" height="${H}" fill="#eef2f9"/>`;
+      }
+      const meta = GEN_TITLES[rootGen + d];
+      if (meta) {
+        body += `<text x="${LEFT_PAD + d * COL_STEP}" y="30" font-family="Roboto, Arial, sans-serif" font-size="11" font-weight="700" fill="#5f6368">${escapeXml(meta.short.toUpperCase())}</text>`;
+      }
+    }
+    edges.forEach(ed => {
+      const col = (BRANCH_META[ed.branch] && BRANCH_META[ed.branch].hex) || '#94a3b8';
+      const dash = ed.dashed ? 'stroke-dasharray="6 4"' : '';
+      body += `<path d="${orthoElbowPath(ed.x1, ed.y1, ed.mx, ed.x2, ed.y2)}" fill="none" stroke="${col}" stroke-width="2" opacity="0.65" ${dash}/>`;
+    });
+    placed.forEach(n => {
+      const p = n.person;
+      const col = (BRANCH_META[p.branch] && BRANCH_META[p.branch].hex) || '#2563eb';
+      const isLead = p.certainty === 'Strong lead';
+      body += `
+        <g transform="translate(${n.x},${n.y})">
+          <rect width="${NODE_W}" height="${NODE_H}" rx="10" fill="#ffffff" stroke="${isLead ? '#dc2626' : '#cbd5e1'}" stroke-width="1.2" ${isLead ? 'stroke-dasharray="5 3"' : ''}/>
+          <rect x="0" y="0" width="4" height="${NODE_H}" rx="2" fill="${col}"/>
+          <text x="14" y="26" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="600" fill="#1f1f1f">${escapeXml(p.name)}</text>
+          <text x="14" y="44" font-family="Roboto, Arial, sans-serif" font-size="11" fill="#5f6368">${escapeXml(p.dates || p.relation)}</text>
+          <text x="14" y="58" font-family="Roboto, Arial, sans-serif" font-size="9.5" fill="#80868b">${escapeXml((p.occupation || '').split(';')[0].slice(0, 34))}</text>
+        </g>
+      `;
+    });
+    svgText = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`;
+    filename = 'aspinall-pedigree-tree.svg';
+  }
+
+  if (!svgText) return;
+  const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 function avatarHTML(p, sizeClass = 'w-10 h-10') {
@@ -2467,8 +3141,8 @@ function bindAudioEvents() {
 }
 
 function renderOralHistory() {
-  document.getElementById('oral-grid').innerHTML = ORAL_STORIES.map(s => `
-    <article class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 md-elev-1">
+  document.getElementById('oral-grid').innerHTML = ORAL_STORIES.map((s, idx) => `
+    <article id="story-${idx}" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 md-elev-1">
       <h3 class="text-sm sm:text-base font-medium text-[var(--foreground)]">${s.title}</h3>
       <blockquote class="pl-3 border-l-2 border-[var(--primary)] italic text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">
         ${s.quote}
@@ -2497,7 +3171,15 @@ function renderOralHistory() {
         <span class="font-medium text-[var(--success)]">Record match: </span>${s.verified.replace(/^(Verified[^:]*|Archival context):\s*/i,'')}
       </p>
       <div class="flex flex-wrap gap-1.5 pt-0.5">
-        ${s.people.map(pid => peopleMap[pid] ? `<button onclick="openPerson('${pid}')" class="h-7 px-2.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${peopleMap[pid].name}</button>` : '').join('')}
+        ${s.people.map(pid => {
+          const p = peopleMap[pid];
+          if (!p) return '';
+          const bothColins = s.people.includes('colin') && s.people.includes('colin_jr');
+          const lbl = bothColins && pid === 'colin' ? 'Colin Aspinall Sr. (1932–2019)'
+            : bothColins && pid === 'colin_jr' ? 'Colin Aspinall Jr. (1960)'
+            : p.name;
+          return `<button onclick="openPerson('${pid}')" class="h-7 px-2.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${lbl}</button>`;
+        }).join('')}
       </div>
     </article>
   `).join('');
@@ -2549,10 +3231,11 @@ function openPerson(id, opts) {
   }
 
   const headerSub = [p.dates, p.relation].filter(Boolean).join(' · ');
+  const canTreeFocus = (p.parents || []).length > 0;
 
   document.getElementById('modal-header').innerHTML = `
     <div class="px-2 sm:px-3 pt-2 pb-3 space-y-2.5">
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <button onclick="closeModal()" aria-label="Back" class="w-10 h-10 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
         </button>
@@ -2561,6 +3244,7 @@ function openPerson(id, opts) {
           <h2 class="text-lg font-medium text-[var(--foreground)] truncate">${p.name}</h2>
           <div class="text-xs text-[var(--muted-foreground)] truncate">${headerSub}</div>
         </div>
+        ${canTreeFocus ? `<button onclick="showInTree('${p.id}')" title="Center tree on ${p.name}" aria-label="Center tree on ${p.name}" class="w-9 h-9 rounded-full flex items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--primary)] hover:bg-[var(--background)] cursor-pointer shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h6m0 0V6h10M10 12v6h10"/></svg></button>` : ''}
         ${certBadge(p.certainty)}
       </div>
       <div class="px-2 flex items-start gap-2.5">
@@ -2607,6 +3291,15 @@ function jumpToPlace(placeId) {
   selectPlace(placeId);
 }
 
+function jumpToStory(storyIdx, clipId) {
+  switchView('oral');
+  requestAnimationFrame(() => {
+    const el = document.getElementById(`story-${storyIdx}`);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (clipId) toggleClip(clipId);
+  });
+}
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (activePersonId) closeModal();
@@ -2627,10 +3320,24 @@ function switchModalTab(tab) {
 
   if (tab === 'story') {
     const linkedPlaces = PLACES.filter(pl => pl.people.includes(p.id));
+    const linkedClips = [];
+    ORAL_STORIES.forEach((s, idx) => {
+      if (s.people.includes(p.id)) {
+        (s.clips || []).forEach(c => linkedClips.push({ storyIdx: idx, clip: c }));
+      }
+    });
     body.innerHTML = `
       <div class="prose-story text-[var(--foreground)]">
         ${p.story.map(par => `<p>${par}</p>`).join('')}
       </div>
+      ${linkedClips.length ? `
+        <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-1.5">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">2018 Audio Clips</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${linkedClips.map(({ storyIdx, clip }) => `<button onclick="jumpToStory(${storyIdx}, '${clip.id}')" class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer"><svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span class="truncate max-w-[220px]">${clip.label}</span><span class="opacity-70 tabular-nums">${clip.duration}</span></button>`).join('')}
+          </div>
+        </div>
+      ` : ''}
       ${linkedPlaces.length ? `
         <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-1.5">
           ${linkedPlaces.map(pl => `<button onclick="jumpToPlace('${pl.id}')" class="h-8 px-3 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] cursor-pointer">${pl.name}</button>`).join('')}
