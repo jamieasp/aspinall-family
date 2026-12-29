@@ -320,6 +320,25 @@
           </p>
         </div>
 
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" onclick="openPhotoLightbox('st_mary_pen')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
+            <img src="images/places/st_mary_pen.jpg" alt="St Mary’s Church, Penwortham" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Penwortham · 1824</div>
+          </button>
+          <button type="button" onclick="openPhotoLightbox('wharton_westmorland')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
+            <img src="images/places/wharton_westmorland.jpg" alt="Wharton Hall, Westmorland" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Wharton · c. 1830</div>
+          </button>
+          <button type="button" onclick="openPhotoLightbox('st_mary_ulv')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
+            <img src="images/places/st_mary_ulv.jpg" alt="St Mary’s Church, Ulverston" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Ulverston · 1798–1875</div>
+          </button>
+          <button type="button" onclick="openPhotoLightbox('woodborough_wilts')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
+            <img src="images/places/woodborough_wilts.jpg" alt="Woodborough, Wiltshire" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Woodborough · 1821–1900</div>
+          </button>
+        </div>
+
         <div class="space-y-3.5 pt-1 border-t border-[var(--border)]">
           <!-- Act 1 -->
           <div class="space-y-1">
@@ -452,9 +471,9 @@
         <button onclick="closeDocLightbox()" aria-label="Close document" class="w-9 h-9 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--background)] cursor-pointer text-xl shrink-0">×</button>
       </div>
       <div class="overflow-auto p-3 sm:p-4 space-y-4 bg-[var(--background)]">
-        <div class="bg-white rounded-xl border border-[var(--border)] p-2 overflow-x-auto">
+        <div id="doc-lb-img-wrap" class="bg-white rounded-xl border border-[var(--border)] p-2 overflow-x-auto">
           <img id="doc-lb-img" src="" alt="" class="min-w-[820px] w-full h-auto block" />
-          <div class="text-[11px] text-[#5f6368] mt-1.5 px-1">Scroll horizontally on mobile to inspect every handwritten column at full resolution.</div>
+          <div id="doc-lb-hint" class="text-[11px] text-[#5f6368] mt-1.5 px-1">Scroll horizontally on mobile to inspect every handwritten column at full resolution.</div>
         </div>
         <div id="doc-lb-trans" class="bg-[var(--card)] rounded-xl border border-[var(--border)] p-3.5 text-xs sm:text-sm space-y-1.5"></div>
       </div>
@@ -2419,6 +2438,38 @@ const MIGRATIONS = [
   { from: 'st_jude', to: 'cramond_house', branch: 'grandparents' }
 ];
 
+const PLACE_PHOTOS = {
+  cramond_house: { src: 'images/places/cramond_house.jpg', caption: 'Clitheroe & the Ribble Valley — home to Cramond House Dental Practice from 1988–89', credit: 'Gary Rogers (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Clitheroe_townscape_-_geograph.org.uk_-_2834026.jpg' },
+  morecambe: { src: 'images/places/morecambe.jpg', caption: 'Morecambe Winter Gardens on the Promenade — Colin & Joyce’s 1956 honeymoon & Lily May’s day out', credit: 'Gordon Hatton (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Winter_Gardens_-_geograph.org.uk_-_6333677.jpg' },
+  english_elec: { src: 'images/places/english_elec.jpg', caption: 'English Electric Canberra — built at Strand Road, Preston, where Gerard Aspinall worked after WWII', credit: 'SAC A K Benson (OGL v1.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Canberra_T_4_MOD_45144929_(cropped).jpg' },
+  wormhoudt: { src: 'images/places/wormhoudt.jpg', caption: 'La Plaine au Bois memorial barn, Wormhoudt — honouring Gerard’s 2nd Bn Royal Warwickshire Regiment comrades (28 May 1940)', credit: 'Klaod an Duigou-Kadbzh (CC BY-SA 3.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:LabLazhadegLaPlaineauBoisLuc%27skKlaodanDuigou.jpg' },
+  st_john: { src: 'images/places/st_john.jpg', caption: 'St John’s Minster, Preston — hosted the 1802 Wignall, 1859/1868 Jackson, and 1872 Aspinall–Simpson weddings', credit: 'Francis Franklin (CC BY-SA 4.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_John%27s_Minster_Pano.jpg' },
+  hutton: { src: 'images/places/hutton.jpg', caption: 'Footpath between Hutton and Longton across the Ribble marshes — home of James & John Aspinall', credit: 'Ian Greig (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Footpath_from_The_Bottom_of_Hutton_to_Hutton_and_Longton_-_geograph.org.uk_-_3949677.jpg' },
+  longton: { src: 'images/places/longton.jpg', caption: 'St Andrew’s Church, Longton — Margaret Aspinall’s 1829 baptism & Margaret Wignall’s 1855 burial', credit: 'Margaret Clough (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Longton,_St._Andrew_-_geograph.org.uk_-_158056.jpg' },
+  st_mary_pen: { src: 'images/places/st_mary_pen.jpg', caption: 'St Mary’s Church, Penwortham — Alice Wignall’s 1804 baptism & 1824 marriage to James Aspinall', credit: 'Alexander P Kapp (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Penwortham.jpg' },
+  kirkham: { src: 'images/places/kirkham.jpg', caption: 'St Michael’s Parish Church, Kirkham — Fylde market town of Fanny Swarbrick & Rachel Seed', credit: 'David Dixon (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Kirkham_Parish_Church.jpg' },
+  blackburn: { src: 'images/places/blackburn.jpg', caption: 'Blackburn, Lancashire — birthplace of gardener Joseph Simpson (c. 1807)', credit: 'Stephen Craven (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Blackburn_Cathedral_from_the_south-east_-_geograph.org.uk_-_7895067.jpg' },
+  croston: { src: 'images/places/croston.jpg', caption: 'Church Street, Croston — birthplace of Elizabeth Cooper (c. 1808)', credit: 'Doug Elliot (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Church_Street,_Croston_-_geograph.org.uk_-_12627.jpg' },
+  ribchester: { src: 'images/places/ribchester.jpg', caption: 'Ribchester on the River Ribble — birthplace of Mary Bradley (c. 1807)', credit: 'Watcher328 (Public domain)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Aerial_view_of_Ribchester.jpg' },
+  chipping: { src: 'images/places/chipping.jpg', caption: 'St Bartholomew’s Church, Chipping — Ribble Valley home of William Croasdale & Mary Bradley', credit: 'Dr Greg (CC BY 3.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chipping_Church_235-27.jpg' },
+  st_thomas: { src: 'images/places/st_thomas.jpg', caption: 'St Thomas’ Church, Preston — 1888 wedding of John Park & Margaret Marlow (and Alice Park in 1878)', credit: 'Betty Longbottom (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Thomas%27_Church_-_St_Thomas%27_Place_-_geograph.org.uk_-_529640.jpg' },
+  hibberts_court_ashton: { src: 'images/places/hibberts_court_ashton.jpg', caption: 'Ashton-under-Lyne — where joiner John Park Sr. & Rachel Seed lived in the 1861 Census', credit: 'G-Man at English Wikipedia (Public domain)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ashton-under-Lyne_town_hall.jpg' },
+  freckleton_kirkham: { src: 'images/places/freckleton_kirkham.jpg', caption: 'Holy Trinity Church, Freckleton — Fylde marshside village of Ellen & Rachel Seed', credit: 'Alexander P Kapp (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church,_Freckleton.jpg' },
+  wharton_westmorland: { src: 'images/places/wharton_westmorland.jpg', caption: 'Wharton Hall, near Kirkby Stephen, Westmorland — birthplace hamlet of joiner John Park Sr. (c. 1830)', credit: 'John Illingworth (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wharton_Hall_-_geograph.org.uk_-_163881.jpg' },
+  millom_hill: { src: 'images/places/millom_hill.jpg', caption: 'Millom Castle & 12th-century Holy Trinity Church — Mary Lewthwaite’s 1770 baptism & 1791 wedding (Strong Lead)', credit: 'Andrew Hill (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Millom_Castle_and_Holy_Trinity_Church_-_geograph.org.uk_-_540503.jpg' },
+  great_urswick: { src: 'images/places/great_urswick.jpg', caption: 'Great Urswick, Furness — village of husbandman James Stable & Mary Lewthwaite (1791–94)', credit: 'Alexander P Kapp (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:General_Burgoyne_Inn,_Great_Urswick_-_geograph.org.uk_-_865587.jpg' },
+  st_mary_ulv: { src: 'images/places/st_mary_ulv.jpg', caption: 'St Mary’s Parish Church, Ulverston — four generations of Stables & Higgins (1798–1875)', credit: 'Yohan euan o4 (CC BY-SA 3.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_COE_Ulverston.JPG' },
+  dalton: { src: 'images/places/dalton.jpg', caption: 'Market Street, Dalton-in-Furness — birthplace of George Edward Stables (14 Feb 1896)', credit: 'Mikef (CC BY-SA 3.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Dalton-in-Furness_UK.Market_St.jpg' },
+  york: { src: 'images/places/york.jpg', caption: 'York Minster & historic York — birthplace of Sarah Mary Whelpton (c. 1875)', credit: 'FEGreene (CC0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:York_Minster_(2797690).jpg' },
+  sycamore_rd_farnborough: { src: 'images/places/sycamore_rd_farnborough.jpg', caption: 'Farnborough, Hampshire — birthplace of Lily May North on 1 April 1896 beside Aldershot Garrison', credit: 'don cload (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Clock_Tower,_Farnborough,_Hampshire_-_geograph.org.uk_-_1232783.jpg' },
+  hartley_wintney: { src: 'images/places/hartley_wintney.jpg', caption: 'St Mary’s Church, Hartley Wintney — registration district of Lily May North’s 1896 birth', credit: 'Michael FORD (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Mary,_Hartley_Wintney_-_geograph.org.uk_-_1484702.jpg' },
+  farnham: { src: 'images/places/farnham.jpg', caption: 'Castle Street, Farnham — where George Stables married Lily May North in Q2 1917', credit: 'BabelStone (CC BY-SA 4.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:View_of_Castle_Street_Farnham_looking_north_2022-09-29.jpg' },
+  woodborough_wilts: { src: 'images/places/woodborough_wilts.jpg', caption: 'Woodborough village, Vale of Pewsey — three generations of the Mortimer family (1821–1900)', credit: 'Colin Bates (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Woodborough_-_geograph.org.uk_-_121199.jpg' },
+  beechingstoke: { src: 'images/places/beechingstoke.jpg', caption: 'St Stephen’s Church, Beechingstoke — 1851 Census parish of newlyweds Richard Mortimer & Jane Fennell', credit: 'Kevin Farmer (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St._Stephen%27s_church_Beechingstoke_-_geograph.org.uk_-_2021051.jpg' },
+  devizes_wick: { src: 'images/places/devizes_wick.jpg', caption: 'Devizes Market Square, Wiltshire — home of the Fennells & 1887 North–Mortimer wedding', credit: 'Mike Faherty (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Monument_and_Fountain,_Market_Square,_Devizes_-_geograph.org.uk_-_1022953.jpg' },
+  langley_burrell: { src: 'images/places/langley_burrell.jpg', caption: 'Langley Burrell, near Chippenham — birthplace of Mary Blissett (c. 1799)', credit: 'Doug Lee (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Langley_Tap_-_geograph.org.uk_-_203962.jpg' }
+};
+
 const ORAL_STORIES = [
   {
     title: '“Have you got a match?” — The Rialto Cinema Double Date',
@@ -3907,11 +3958,24 @@ function selectPlace(id, panMap = true) {
 
 function renderSelectedPlaceCard() {
   const pl = PLACES.find(p => p.id === selectedPlaceId) || PLACES[0];
+  const ph = PLACE_PHOTOS[pl.id];
   const card = document.getElementById('selected-place-card');
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}`;
   const linkedPeople = pl.people.map(pid => peopleMap[pid]).filter(Boolean);
 
   card.innerHTML = `
+    ${ph ? `
+      <button type="button" onclick="openPhotoLightbox('${pl.id}')" class="w-full text-left rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition cursor-pointer group block">
+        <div class="h-44 sm:h-52 w-full bg-[var(--border)] overflow-hidden relative">
+          <img src="${AUDIO_BASE}${ph.src}" alt="${ph.caption}" class="w-full h-full object-cover group-hover:scale-[1.02] transition" loading="lazy" />
+          <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/60 text-white backdrop-blur-sm">Expand ↗</span>
+        </div>
+        <div class="px-3 py-1.5 text-[11px] text-[var(--muted-foreground)] flex items-center justify-between gap-2">
+          <span class="truncate">${ph.caption}</span>
+          <span class="shrink-0 opacity-75">${ph.credit}</span>
+        </div>
+      </button>
+    ` : ''}
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0">
         <div class="text-xs text-[var(--muted-foreground)]">${pl.dates} · ${pl.address}</div>
@@ -3929,18 +3993,27 @@ function renderSelectedPlaceCard() {
 function renderPlacesGrid() {
   const grid = document.getElementById('places-grid');
   const visible = getFilteredPlaces();
-  grid.innerHTML = visible.map(pl => `
-    <div onclick="selectPlace('${pl.id}', true); document.getElementById('selected-place-card').scrollIntoView({behavior:'smooth', block:'nearest'})" class="md-row px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
-      <span class="w-3 h-3 rounded-full shrink-0 branch-bg-${pl.branch}"></span>
-      <div class="min-w-0 flex-1">
-        <div class="text-sm font-medium text-[var(--foreground)] truncate">${pl.name}</div>
-        <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${pl.dates} · ${pl.address}</div>
+  grid.innerHTML = visible.map(pl => {
+    const ph = PLACE_PHOTOS[pl.id];
+    return `
+      <div onclick="selectPlace('${pl.id}', true); document.getElementById('selected-place-card').scrollIntoView({behavior:'smooth', block:'nearest'})" class="md-row px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
+        ${ph
+          ? `<img src="${AUDIO_BASE}${ph.src}" alt="" class="w-11 h-11 rounded-xl object-cover shrink-0 border border-[var(--border)]" loading="lazy" />`
+          : `<span class="w-3 h-3 rounded-full shrink-0 ml-4 mr-4 branch-bg-${pl.branch}"></span>`
+        }
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
+            ${ph ? `<span class="w-2 h-2 rounded-full shrink-0 branch-bg-${pl.branch}"></span>` : ''}
+            <div class="text-sm font-medium text-[var(--foreground)] truncate">${pl.name}</div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${pl.dates} · ${pl.address}</div>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open ${pl.name} in Google Maps" class="shrink-0 h-8 px-2.5 rounded-full inline-flex items-center text-xs font-medium text-[var(--link)] hover:bg-[var(--background)]">
+          Maps ↗
+        </a>
       </div>
-      <a href="https://www.google.com/maps/search/?api=1&query=${pl.lat},${pl.lon}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Open ${pl.name} in Google Maps" class="shrink-0 h-8 px-2.5 rounded-full inline-flex items-center text-xs font-medium text-[var(--link)] hover:bg-[var(--background)]">
-        Maps ↗
-      </a>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // =========================================================================
@@ -4278,9 +4351,14 @@ function openDocLightbox(scanId) {
   docLightboxOpen = true;
   document.getElementById('doc-lb-title').textContent = doc.title;
   document.getElementById('doc-lb-ref').textContent = doc.ref;
+  const wrap = document.getElementById('doc-lb-img-wrap');
   const img = document.getElementById('doc-lb-img');
+  const hint = document.getElementById('doc-lb-hint');
+  if (wrap) wrap.className = 'bg-white rounded-xl border border-[var(--border)] p-2 overflow-x-auto';
+  img.className = 'min-w-[820px] w-full h-auto block';
   img.src = AUDIO_BASE + doc.src;
   img.alt = doc.title;
+  if (hint) hint.classList.remove('hidden');
   document.getElementById('doc-lb-trans').innerHTML = `
     <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-1">Verbatim Transcription</div>
     <div class="divide-y divide-[var(--border)]">
@@ -4290,6 +4368,33 @@ function openDocLightbox(scanId) {
           <span class="text-[var(--foreground)]">${v}</span>
         </div>
       `).join('')}
+    </div>
+  `;
+  document.getElementById('doc-lightbox').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function openPhotoLightbox(placeId) {
+  const pl = placesById[placeId];
+  const ph = PLACE_PHOTOS[placeId];
+  if (!pl || !ph) return;
+  docLightboxOpen = true;
+  document.getElementById('doc-lb-title').textContent = pl.name;
+  document.getElementById('doc-lb-ref').textContent = `${pl.dates} · ${pl.address}`;
+  const wrap = document.getElementById('doc-lb-img-wrap');
+  const img = document.getElementById('doc-lb-img');
+  const hint = document.getElementById('doc-lb-hint');
+  if (wrap) wrap.className = 'bg-[var(--card)] rounded-xl border border-[var(--border)] p-1.5 overflow-hidden';
+  img.className = 'w-full max-h-[65vh] object-contain mx-auto block rounded-lg bg-black/5';
+  img.src = AUDIO_BASE + ph.src;
+  img.alt = ph.caption;
+  if (hint) hint.classList.add('hidden');
+  document.getElementById('doc-lb-trans').innerHTML = `
+    <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${ph.caption}</p>
+    <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${pl.desc}</p>
+    <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]">
+      <span>Photo: <a href="${ph.sourceUrl}" target="_blank" rel="noopener" class="text-[var(--link)] hover:underline">${ph.credit} ↗</a></span>
+      <button type="button" onclick="closeDocLightbox(); jumpToPlace('${pl.id}')" class="h-7 px-3 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">View on Map →</button>
     </div>
   `;
   document.getElementById('doc-lightbox').classList.remove('hidden');
@@ -4342,6 +4447,7 @@ function switchModalTab(tab) {
 
   if (tab === 'story') {
     const linkedPlaces = PLACES.filter(pl => pl.people.includes(p.id));
+    const photoPlaces = linkedPlaces.filter(pl => PLACE_PHOTOS[pl.id]);
     const linkedClips = [];
     ORAL_STORIES.forEach((s, idx) => {
       if (s.people.includes(p.id)) {
@@ -4378,6 +4484,27 @@ function switchModalTab(tab) {
                 <button type="button" onclick="jumpToStory(${storyIdx})" title="Open in Stories tab" class="shrink-0 text-[11px] font-medium text-[var(--link)] hover:underline px-1 cursor-pointer">Story ↗</button>
               </div>
             `).join('')}
+          </div>
+        </div>
+      ` : ''}
+      ${photoPlaces.length ? `
+        <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Places &amp; Historical Photos</div>
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            ${photoPlaces.map(pl => {
+              const ph = PLACE_PHOTOS[pl.id];
+              return `
+                <button type="button" onclick="openPhotoLightbox('${pl.id}')" class="w-44 shrink-0 text-left rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden hover:border-[var(--primary)] transition cursor-pointer group">
+                  <div class="h-24 w-full bg-[var(--border)] overflow-hidden">
+                    <img src="${AUDIO_BASE}${ph.src}" alt="${pl.name}" class="w-full h-full object-cover group-hover:scale-[1.03] transition" loading="lazy" />
+                  </div>
+                  <div class="p-2">
+                    <div class="text-xs font-medium text-[var(--foreground)] truncate">${pl.name}</div>
+                    <div class="text-[10px] text-[var(--muted-foreground)] truncate mt-0.5">${pl.dates}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
           </div>
         </div>
       ` : ''}
