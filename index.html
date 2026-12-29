@@ -356,6 +356,9 @@
 
       <!-- Scrollable Content -->
       <div id="modal-body" class="p-4 sm:p-5 overflow-y-auto flex-1 text-sm"></div>
+
+      <!-- Sticky 1-Level Up/Down Tree Navigation -->
+      <div id="modal-tree-nav" class="border-t border-[var(--border)] bg-[var(--card)] px-3 sm:px-4 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shrink-0 flex items-end justify-between gap-2"></div>
     </div>
   </div>
 
@@ -3705,9 +3708,10 @@ function openPerson(id, opts) {
   const p = peopleMap[id];
   if (!p) return;
   const skipHistory = opts && opts.skipHistory;
+  const targetTab = (opts && opts.keepTab && activeModalTab) ? activeModalTab : 'story';
   const prevId = activePersonId;
   activePersonId = id;
-  activeModalTab = 'story';
+  activeModalTab = targetTab;
 
   const pathIds = getLineagePath(p.id);
   let segs = '';
@@ -3766,9 +3770,54 @@ function openPerson(id, opts) {
     </div>
   `;
 
+  const child = getDirectChild(p.id);
+  const parents = (p.parents || []).map(pid => peopleMap[pid]).filter(Boolean);
+  const downHtml = child ? `
+    <div class="flex flex-col items-start gap-0.5 min-w-0">
+      <span class="text-[10px] font-medium uppercase tracking-wider text-[var(--muted-foreground)] px-1">Down · Gen ${child.gen}</span>
+      <button onclick="openPerson('${child.id}', { keepTab: true })" title="Step down 1 level to ${child.name}" class="inline-flex items-center gap-1 h-8 px-2.5 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition cursor-pointer max-w-[140px] sm:max-w-[180px]">
+        <svg class="w-3.5 h-3.5 shrink-0 text-[var(--muted-foreground)]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5"/></svg>
+        <span class="truncate">${SEG_NAMES[child.id] || child.knownAs}</span>
+      </button>
+    </div>
+  ` : `
+    <div class="flex flex-col items-start gap-0.5 min-w-0">
+      <span class="text-[10px] font-medium uppercase tracking-wider text-[var(--muted-foreground)] px-1">Gen 1</span>
+      <span class="inline-flex items-center h-8 px-1 text-xs text-[var(--muted-foreground)] select-none">Tree root</span>
+    </div>
+  `;
+
+  const upHtml = parents.length ? `
+    <div class="flex flex-col items-end gap-0.5 min-w-0 ml-auto">
+      <span class="text-[10px] font-medium uppercase tracking-wider text-[var(--muted-foreground)] px-1">Up · Gen ${parents[0].gen}</span>
+      <div class="flex items-center justify-end gap-1.5 flex-wrap">
+        ${parents.map(par => {
+          const isLead = par.certainty === 'Strong lead';
+          const pillCls = isLead
+            ? 'bg-[var(--background)] border border-dashed border-[var(--error)] text-[var(--error)] hover:bg-[var(--error-container)]'
+            : 'bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90';
+          return `
+            <button onclick="openPerson('${par.id}', { keepTab: true })" title="Step up 1 level to ${par.name}" class="inline-flex items-center gap-1 h-8 px-2.5 rounded-full text-xs font-medium transition cursor-pointer max-w-[130px] sm:max-w-[165px] ${pillCls}">
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-5 5m5-5l5 5"/></svg>
+              <span class="truncate">${SEG_NAMES[par.id] || par.knownAs}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : `
+    <div class="flex flex-col items-end gap-0.5 min-w-0 ml-auto">
+      <span class="text-[10px] font-medium uppercase tracking-wider text-[var(--muted-foreground)] px-1">Gen ${p.gen}</span>
+      <span class="inline-flex items-center h-8 px-1 text-xs text-[var(--muted-foreground)] select-none">Top of recorded line</span>
+    </div>
+  `;
+
+  document.getElementById('modal-tree-nav').innerHTML = downHtml + upHtml;
+
   document.getElementById('person-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
-  switchModalTab('story');
+  switchModalTab(targetTab);
+  document.getElementById('modal-body').scrollTop = 0;
 
   requestAnimationFrame(() => {
     const activeSeg = document.querySelector('#lineage-bar [data-seg-active="1"]');
