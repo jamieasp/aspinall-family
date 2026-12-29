@@ -7,6 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -51,6 +53,9 @@
         --chart-3: #fcad70;
         --chart-4: #f28b82;
         --chart-5: #c58af9;
+      }
+      .leaflet-tile-pane {
+        filter: invert(100%) hue-rotate(180deg) brightness(92%) contrast(90%);
       }
     }
     body { font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
@@ -99,6 +104,19 @@
     }
     .f-wedge:hover {
       filter: brightness(1.06);
+    }
+    .leaflet-container {
+      font-family: 'Roboto', sans-serif !important;
+      background: var(--background) !important;
+    }
+    .leaflet-popup-content-wrapper {
+      background: var(--card) !important;
+      color: var(--foreground) !important;
+      border-radius: 14px !important;
+      border: 1px solid var(--border);
+    }
+    .leaflet-popup-tip {
+      background: var(--card) !important;
     }
   </style>
 </head>
@@ -259,17 +277,9 @@
 
     <!-- VIEW 3: PLACES -->
     <section id="view-map" class="hidden space-y-3.5">
-      <!-- Embedded Google My Maps Card -->
+      <!-- Interactive Map Card (OpenStreetMap + automatic offline SVG fallback) + Google My Maps link -->
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden md-elev-1">
-        <iframe
-          id="mymaps-iframe"
-          src="https://www.google.com/maps/d/embed?mid=1km7G1Yzp0C083e-RW1um_U1OJAXBFr4&ehbc=1A73E8"
-          title="Aspinall Family Ancestral Places — Google My Maps"
-          class="w-full h-[420px] sm:h-[520px] border-0 block bg-[var(--background)]"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen>
-        </iframe>
+        <div id="places-map-canvas" class="w-full h-[420px] sm:h-[500px] bg-[var(--background)] relative z-0"></div>
         <div class="px-4 py-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
           <a href="https://www.google.com/maps/d/viewer?mid=1km7G1Yzp0C083e-RW1um_U1OJAXBFr4" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 active:opacity-75">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.686 7-11a7 7 0 10-14 0c0 5.314 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
@@ -2303,6 +2313,43 @@ const PLACES = [
   { id: 'langley_burrell', name: 'Langley Burrell (Chippenham), Wiltshire', lat: 51.47180, lon: -2.09420, branch: 'north', dates: 'c. 1799', address: 'Langley Burrell, Chippenham, Wiltshire, SN15', people: ['mary_blissett'], desc: 'Wiltshire birthplace of 4× great-grandmother Mary Blissett (b. ~1799), wife of Tollgate Keeper David Mortimer.' }
 ];
 
+const placesById = Object.fromEntries(PLACES.map(pl => [pl.id, pl]));
+
+const MIGRATIONS = [
+  // Aspinall / Wignall / Simpson / Jackson / Croasdale
+  { from: 'longton', to: 'hutton', branch: 'aspinall' },
+  { from: 'hutton', to: 'larkhill', branch: 'aspinall' },
+  { from: 'larkhill', to: 'giller_fold', branch: 'aspinall' },
+  { from: 'blackburn', to: 'sargent_st', branch: 'aspinall' },
+  { from: 'croston', to: 'sargent_st', branch: 'aspinall' },
+  { from: 'ribchester', to: 'chipping', branch: 'aspinall' },
+  { from: 'chipping', to: 'emmett_st', branch: 'aspinall' },
+  { from: 'kirkham', to: 'ribbleton', branch: 'aspinall' },
+  // Park / Seed / Marlow
+  { from: 'wharton_westmorland', to: 'hibberts_court_ashton', branch: 'park' },
+  { from: 'hibberts_court_ashton', to: 'brook_poplar_preston', branch: 'park' },
+  { from: 'freckleton_kirkham', to: 'brook_poplar_preston', branch: 'park' },
+  { from: 'brook_poplar_preston', to: 'sleddon', branch: 'park' },
+  { from: 'sleddon', to: 'hazel_ave', branch: 'park' },
+  // Stables / Higgin / Whelpton / Lewthwaite
+  { from: 'millom_hill', to: 'great_urswick', branch: 'stables' },
+  { from: 'great_urswick', to: 'st_mary_ulv', branch: 'stables' },
+  { from: 'st_mary_ulv', to: 'dalton', branch: 'stables' },
+  { from: 'dalton', to: 'farnham', branch: 'stables' },
+  { from: 'farnham', to: 'st_jude', branch: 'stables' },
+  { from: 'york', to: 'trinkelt', branch: 'stables' },
+  { from: 'trinkelt', to: 'dalton', branch: 'stables' },
+  // North / Mortimer / Fennell
+  { from: 'langley_burrell', to: 'woodborough_wilts', branch: 'north' },
+  { from: 'woodborough_wilts', to: 'devizes_wick', branch: 'north' },
+  { from: 'devizes_wick', to: 'sycamore_rd_farnborough', branch: 'north' },
+  { from: 'sycamore_rd_farnborough', to: 'farnham', branch: 'north' },
+  { from: 'farnham', to: 'st_jude', branch: 'north' },
+  // Immediate Family & Grandparents
+  { from: 'st_jude', to: 'morecambe', branch: 'grandparents' },
+  { from: 'st_jude', to: 'cramond_house', branch: 'grandparents' }
+];
+
 const ORAL_STORIES = [
   {
     title: '“Have you got a match?” — The Rialto Cinema Double Date',
@@ -2486,6 +2533,9 @@ window.addEventListener('resize', () => {
   if (currentView === 'tree') {
     fitTree(treeMode === 'fan' || treeFullscreen || treeBranch !== 'all');
   }
+  if (currentView === 'map' && leafletMap) {
+    leafletMap.invalidateSize();
+  }
 });
 
 function initials(name) {
@@ -2497,6 +2547,7 @@ function initials(name) {
 
 function switchView(view, opts) {
   const skipHistory = opts && opts.skipHistory;
+  const skipMapFit = opts && opts.skipMapFit;
   const changed = view !== currentView || Boolean(activePersonId);
   if (view !== 'tree' && treeFullscreen) toggleTreeFullscreen();
   currentView = view;
@@ -2527,6 +2578,9 @@ function switchView(view, opts) {
   if (view === 'tree') {
     renderTreeExplorer();
     requestAnimationFrame(() => fitTree(treeMode === 'fan' || treeBranch !== 'all' || treeFocusId !== 'jamie'));
+  }
+  if (view === 'map') {
+    requestAnimationFrame(() => renderInteractivePlacesMap(!skipMapFit));
   }
   if (!skipHistory) {
     if (activePersonId) hideModal();
@@ -3652,8 +3706,103 @@ function renderPedigree() {
 }
 
 // =========================================================================
-// VIEW 3: PLACES
+// VIEW 3: PLACES (INTERACTIVE LEAFLET MAP + ZERO-DEP SVG FALLBACK)
 // =========================================================================
+let leafletMap = null;
+let leafletLayerGroup = null;
+let leafletMarkers = new Map();
+
+function renderInteractivePlacesMap(shouldFit) {
+  const box = document.getElementById('places-map-canvas');
+  if (!box) return;
+  const visible = getFilteredPlaces();
+  const visibleMigs = MIGRATIONS.filter(m => mapBranch === 'all' || m.branch === mapBranch);
+
+  if (typeof window.L !== 'undefined') {
+    if (!leafletMap) {
+      box.innerHTML = '';
+      leafletMap = L.map(box, { zoomControl: true, scrollWheelZoom: false }).setView([53.6, -2.5], 6);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+        maxZoom: 18
+      }).addTo(leafletMap);
+      const gbOutline = [[55.6,-4.8],[55.8,-2.1],[55.1,-1.45],[54.6,-1.15],[54.1,-0.1],[53.0,0.3],[52.5,1.75],[51.5,0.8],[51.1,1.35],[50.7,-1.1],[50.4,-3.6],[50.1,-5.5],[51.2,-4.1],[51.5,-2.7],[51.55,-4.0],[51.65,-5.1],[51.88,-5.3],[52.5,-4.1],[53.3,-4.65],[53.35,-3.15],[54.5,-3.6],[55.0,-4.9]];
+      const ieOutline = [[55.38,-7.35],[55.25,-6.15],[54.62,-5.52],[54.02,-6.0],[53.4,-6.08],[52.18,-6.36],[51.9,-7.85],[51.54,-8.98],[51.45,-9.82],[52.2,-10.45],[53.42,-10.1],[54.28,-10.05],[54.72,-8.78]];
+      L.polygon(gbOutline, { color: '#64748b', weight: 1, opacity: 0.25, fillColor: '#94a3b8', fillOpacity: 0.08, interactive: false }).addTo(leafletMap);
+      L.polygon(ieOutline, { color: '#64748b', weight: 1, opacity: 0.25, fillColor: '#94a3b8', fillOpacity: 0.08, interactive: false }).addTo(leafletMap);
+      leafletLayerGroup = L.layerGroup().addTo(leafletMap);
+    }
+
+    leafletMap.invalidateSize();
+    leafletLayerGroup.clearLayers();
+    leafletMarkers.clear();
+
+    visibleMigs.forEach(m => {
+      const a = placesById[m.from], b = placesById[m.to];
+      if (!a || !b) return;
+      const col = (BRANCH_META[m.branch] && BRANCH_META[m.branch].hex) || '#1a73e8';
+      L.polyline([[a.lat, a.lon], [b.lat, b.lon]], {
+        color: col, weight: 2, opacity: 0.5, dashArray: '5, 5'
+      }).addTo(leafletLayerGroup);
+    });
+
+    const latlngs = [];
+    visible.forEach(pl => {
+      const col = (BRANCH_META[pl.branch] && BRANCH_META[pl.branch].hex) || '#1a73e8';
+      const isSel = pl.id === selectedPlaceId;
+      latlngs.push([pl.lat, pl.lon]);
+      if (isSel) {
+        L.circleMarker([pl.lat, pl.lon], {
+          radius: 13, color: col, fillColor: col, fillOpacity: 0.2, weight: 1.5
+        }).addTo(leafletLayerGroup);
+      }
+      const mk = L.circleMarker([pl.lat, pl.lon], {
+        radius: isSel ? 8 : 6,
+        color: '#ffffff',
+        weight: 2,
+        fillColor: col,
+        fillOpacity: 0.95
+      }).addTo(leafletLayerGroup);
+      mk.bindTooltip(`${pl.name} (${pl.dates})`, { direction: 'top', offset: [0, -6] });
+      mk.on('click', () => {
+        selectPlace(pl.id, false);
+      });
+      leafletMarkers.set(pl.id, mk);
+    });
+
+    if (shouldFit && latlngs.length) {
+      const bounds = L.latLngBounds(latlngs);
+      leafletMap.fitBounds(bounds.pad(0.14), { maxZoom: 12 });
+    }
+    return;
+  }
+
+  renderFallbackSvgMap(box, visible, visibleMigs);
+}
+
+function renderFallbackSvgMap(box, visible, visibleMigs) {
+  const proj = (lat, lon) => [
+    ((lon - (-6.0)) / (2.8 - (-6.0))) * 720 + 30,
+    ((55.6 - lat) / (55.6 - 50.3)) * 440 + 25
+  ];
+  const gb = [[55.6,-4.8],[55.8,-2.1],[55.1,-1.45],[54.6,-1.15],[54.1,-0.1],[53.0,0.3],[52.5,1.75],[51.5,0.8],[51.1,1.35],[50.7,-1.1],[50.4,-3.6],[50.1,-5.5],[51.2,-4.1],[51.5,-2.7],[51.55,-4.0],[51.65,-5.1],[51.88,-5.3],[52.5,-4.1],[53.3,-4.65],[53.35,-3.15],[54.5,-3.6],[55.0,-4.9],[55.6,-4.8]];
+  const toPath = pts => pts.map((c, i) => { const [x,y] = proj(c[0], c[1]); return (i===0?'M':'L')+x.toFixed(1)+','+y.toFixed(1); }).join(' ') + ' Z';
+  const arcs = visibleMigs.map(m => {
+    const a = placesById[m.from], b = placesById[m.to];
+    if (!a || !b) return '';
+    const [x1,y1] = proj(a.lat,a.lon), [x2,y2] = proj(b.lat,b.lon);
+    const col = (BRANCH_META[m.branch] && BRANCH_META[m.branch].hex) || '#1a73e8';
+    return `<path d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${((x1+x2)/2).toFixed(1)},${((y1+y2)/2-14).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" fill="none" stroke="${col}" stroke-width="1.8" stroke-opacity="0.55" stroke-dasharray="4,4"/>`;
+  }).join('');
+  const pins = visible.map(pl => {
+    const [x,y] = proj(pl.lat,pl.lon);
+    const col = (BRANCH_META[pl.branch] && BRANCH_META[pl.branch].hex) || '#1a73e8';
+    const sel = pl.id === selectedPlaceId;
+    return `<g class="cursor-pointer" onclick="selectPlace('${pl.id}', false)">${sel ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="${col}" fill-opacity="0.22"/>` : ''}<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${sel?7:5}" fill="${col}" stroke="#fff" stroke-width="1.8"/><title>${escapeXml(pl.name)}</title></g>`;
+  }).join('');
+  box.innerHTML = `<svg viewBox="0 0 780 490" class="w-full h-full block"><path d="${toPath(gb)}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.4"/>${arcs}${pins}</svg>`;
+}
+
 function setMapBranch(b) {
   mapBranch = b;
   document.querySelectorAll('.mb-btn').forEach(btn => {
@@ -3668,15 +3817,23 @@ function setMapBranch(b) {
   }
   renderSelectedPlaceCard();
   renderPlacesGrid();
+  if (currentView === 'map') renderInteractivePlacesMap(true);
 }
 
 function getFilteredPlaces() {
   return PLACES.filter(pl => mapBranch === 'all' || pl.branch === mapBranch);
 }
 
-function selectPlace(id) {
+function selectPlace(id, panMap = true) {
   selectedPlaceId = id;
   renderSelectedPlaceCard();
+  if (currentView === 'map') {
+    renderInteractivePlacesMap(false);
+    const pl = placesById[id];
+    if (panMap && leafletMap && pl) {
+      leafletMap.panTo([pl.lat, pl.lon], { animate: true });
+    }
+  }
 }
 
 function renderSelectedPlaceCard() {
@@ -3704,7 +3861,7 @@ function renderPlacesGrid() {
   const grid = document.getElementById('places-grid');
   const visible = getFilteredPlaces();
   grid.innerHTML = visible.map(pl => `
-    <div onclick="selectPlace('${pl.id}'); document.getElementById('selected-place-card').scrollIntoView({behavior:'smooth', block:'nearest'})" class="md-row px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
+    <div onclick="selectPlace('${pl.id}', true); document.getElementById('selected-place-card').scrollIntoView({behavior:'smooth', block:'nearest'})" class="md-row px-4 py-3 flex items-center gap-3.5 hover:bg-[var(--background)] transition cursor-pointer">
       <span class="w-3 h-3 rounded-full shrink-0 branch-bg-${pl.branch}"></span>
       <div class="min-w-0 flex-1">
         <div class="text-sm font-medium text-[var(--foreground)] truncate">${pl.name}</div>
@@ -4022,8 +4179,17 @@ function closeModal() {
 }
 
 function jumpToPlace(placeId) {
-  switchView('map');
-  selectPlace(placeId);
+  if (mapBranch !== 'all') {
+    const pl = placesById[placeId];
+    if (pl && pl.branch !== mapBranch) setMapBranch('all');
+  }
+  selectedPlaceId = placeId;
+  switchView('map', { skipMapFit: true });
+  requestAnimationFrame(() => {
+    selectPlace(placeId, true);
+    const pl = placesById[placeId];
+    if (leafletMap && pl) leafletMap.setView([pl.lat, pl.lon], Math.max(leafletMap.getZoom(), 11), { animate: true });
+  });
 }
 
 function jumpToStory(storyIdx, clipId) {
