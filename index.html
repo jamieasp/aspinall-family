@@ -308,8 +308,77 @@
       <div id="places-grid" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden divide-y divide-[var(--border)] md-elev-1"></div>
     </section>
 
-    <!-- VIEW 4: STORIES (Dec 2018 Recording) -->
-    <section id="view-oral" class="hidden space-y-3">
+    <!-- VIEW 4: STORIES (Narrative Arc + Dec 2018 Recording) -->
+    <section id="view-oral" class="hidden space-y-3.5">
+      <!-- Overall Narrative Arc Card -->
+      <article id="narrative-arc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 md-elev-1">
+        <div class="space-y-1">
+          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">1740s – Present · 9 Generations · 50 People</div>
+          <h2 class="text-base sm:text-lg font-medium text-[var(--foreground)]">Four Roads to Preston</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Over two and a half centuries, four distinct working-class English lines — from the Lancashire marshes and Ribble Valley, the upper Eden Valley in Westmorland, Cumbria’s Furness peninsula, and Wiltshire’s Vale of Pewsey — converged on a single square mile of Preston streets.
+          </p>
+        </div>
+
+        <div class="space-y-3.5 pt-1 border-t border-[var(--border)]">
+          <!-- Act 1 -->
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 branch-bg-aspinall"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-[var(--foreground)]">1. Marshland Potters &amp; Cotton Looms (1770s–1930s)</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pl-[18px]">
+              The Aspinall name enters the archive across the Ribble in Longton and Hutton with <button type="button" onclick="openPerson('robert_wignall')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Robert Wignall</button> &amp; <button type="button" onclick="openPerson('margaret_robinson')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Margaret Robinson</button> (m. 1802) and earthenware dealer <button type="button" onclick="openPerson('james_aspinall_lead')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">James Aspinall</button> &amp; <button type="button" onclick="openPerson('alice_wignall_lead')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Alice Wignall</button> (m. Penwortham, 1824). In February 1849, their daughter <button type="button" onclick="openPerson('margaret_aspinall_lead')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Margaret Aspinall</button> gave birth to <button type="button" onclick="openPerson('john_aspinall')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">John Aspinall</button> in her grandmother’s Longton cottage — with the father’s column left blank, carrying the Aspinall surname through the maternal line. John crossed into industrial Preston as a gas works labourer and married <button type="button" onclick="openPerson('jane_simpson')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Jane Simpson</button>; their son, cotton spinner <button type="button" onclick="openPerson('thomas_aspinall')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Thomas Aspinall</button>, married <button type="button" onclick="openPerson('elizabeth_jackson')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Elizabeth Agnes Jackson</button>, joining the marshland line with Preston cotton loomers (<button type="button" onclick="openPerson('richard_jackson')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Richard Jackson</button>) and Ribble Valley weavers (<button type="button" onclick="openPerson('william_croasdale')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">William Croasdale</button> &amp; <button type="button" onclick="openPerson('bradley_mother')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Mary Bradley</button>).
+            </p>
+          </div>
+
+          <!-- Act 2 -->
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 branch-bg-park"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-[var(--foreground)]">2. Westmorland Joiners to Sleddon Street (1830s–1930s)</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pl-[18px]">
+              From Wharton near Kirkby Stephen, joiner <button type="button" onclick="openPerson('john_park_sr')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">John Park Sr.</button> (son of <button type="button" onclick="openPerson('james_park')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">James Park</button>) moved south into Lancashire, marrying Fylde-born <button type="button" onclick="openPerson('rachel_seed')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Rachel Seed</button> of Freckleton and working in Ashton-under-Lyne before settling in Preston. Their son <button type="button" onclick="openPerson('john_park')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">John Park</button> married his neighbour across the street at 17 &amp; 18 Sleddon Street, cotton rover <button type="button" onclick="openPerson('margaret_marlow')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Margaret Marlow</button>, in 1888, making a living as a bird cage maker. Their daughter <button type="button" onclick="openPerson('agnes')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Agnes Park</button> (1901–1979) — pub barmaid, neighbourhood midwife, and fierce matriarch — married <button type="button" onclick="openPerson('gerard')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Gerard Aspinall</button>.
+            </p>
+          </div>
+
+          <!-- Act 3 -->
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 branch-bg-stables"></span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 -ml-1 branch-bg-north"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-[var(--foreground)]">3. Furness Meets Wiltshire in Wartime (1740s–1930s)</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pl-[18px]">
+              Four generations of the Stables family lived around Ulverston and Dalton-in-Furness — tracing back to <button type="button" onclick="openPerson('james_stable_1770s')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">James Stable</button> &amp; <button type="button" onclick="openPerson('mary_lewthwaite_lead')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Mary Lewthwaite</button> (strong lead to Millom, 1770) and railway porter <button type="button" onclick="openPerson('john_stables_1834')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">John Stables</button> &amp; <button type="button" onclick="openPerson('eleanor_higgin')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Eleanor Higgin</button>. Their grandson <button type="button" onclick="openPerson('george_stables')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">George Edward Stables</button> was born in Dalton on Valentine’s Day 1896 to <button type="button" onclick="openPerson('john_henry_stables')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">John Henry Stables</button> and York-born servant <button type="button" onclick="openPerson('sarah_whelpton')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Sarah Mary Whelpton</button>. Two hundred miles south, Wiltshire tollgate keepers and farm labourers (<button type="button" onclick="openPerson('david_mortimer')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">David</button> &amp; <button type="button" onclick="openPerson('richard_mortimer')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Richard Mortimer</button>, <button type="button" onclick="openPerson('jane_fennell')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Jane Fennell</button>) led to <button type="button" onclick="openPerson('james_north')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">James North</button> &amp; <button type="button" onclick="openPerson('frances_mortimer')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Frances Mortimer</button> moving to Farnborough beside Aldershot Garrison, where <button type="button" onclick="openPerson('lily_north')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Lily May North</button> was born in April 1896. Posted south with the WWI Cavalry, George married Lily in Farnham in 1917 and brought her north to St Paul’s Road, Preston, where they raised nine children.
+            </p>
+          </div>
+
+          <!-- Act 4 -->
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0 branch-bg-grandparents"></span>
+              <h3 class="text-xs sm:text-sm font-medium text-[var(--foreground)]">4. War, the Rialto &amp; Back to the Ribble Valley (1939–Present)</h3>
+            </div>
+            <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed pl-[18px]">
+              In 1939, <button type="button" onclick="openPerson('gerard')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Gerard Aspinall</button> secretly enlisted in the Royal Warwickshire Regiment; already hospitalised in England through thirteen operations when his battalion was massacred at <button type="button" onclick="jumpToPlace('wormhoudt')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Wormhoudt</button> in May 1940, he returned to Penwortham to work at English Electric and grow sweet peas at 11 Giller Fold. In the early 1950s, Gerard and Agnes’s son <button type="button" onclick="openPerson('colin')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Colin</button> met George and Lily’s youngest daughter <button type="button" onclick="openPerson('joyce')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Joyce</button> on a double date at the <button type="button" onclick="jumpToPlace('rialto')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Rialto Cinema</button>, marrying at St Jude’s in 1956 and spending 63 years together before passing three months apart in 2019. Their son <button type="button" onclick="openPerson('colin_jr')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Joseph Colin Jr.</button> (born at home in Preston in 1960) became the first in the line to go to university, taking over <button type="button" onclick="jumpToPlace('cramond_house')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Cramond House Dental Practice</button> in Clitheroe in 1988–89 — bringing the family back to the Ribble Valley 150 years after the Croasdales and Bradleys left it — and raising <button type="button" onclick="openPerson('jamie')" class="text-[var(--link)] hover:underline font-medium cursor-pointer">Jamie</button>, William, and Heather.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-2">
+          <button type="button" onclick="switchView('tree')" class="h-8 px-3 rounded-full text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-90 cursor-pointer">Explore Tree →</button>
+          <button type="button" onclick="switchView('map')" class="h-8 px-3 rounded-full text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--link)] hover:bg-[var(--card)] cursor-pointer">View Migration Map →</button>
+        </div>
+      </article>
+
+      <!-- Section Divider before Audio Stories -->
+      <div class="px-1 pt-1 flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span class="font-medium uppercase tracking-wider text-[11px]">December 2018 Recordings</span>
+        <span>10 stories · 19 audio clips</span>
+      </div>
+
       <div id="oral-grid" class="space-y-3"></div>
     </section>
 
