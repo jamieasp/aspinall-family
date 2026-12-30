@@ -333,10 +333,10 @@
       <!-- Overall Narrative Arc Card -->
       <article id="narrative-arc" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4 md-elev-1">
         <div class="space-y-1">
-          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">1630s – Present · 14 Generations · 75 People</div>
+          <div class="text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">1630s – Present · 14 Generations · 76 People</div>
           <h2 class="text-base sm:text-lg font-medium text-[var(--foreground)]">Four Roads to Preston</h2>
           <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
-            Over three and a half centuries, four distinct working-class English lines — Rishton yeomen and travelling Lancashire mugmen, upper Eden Valley joiners from Westmorland, Furness &amp; Lincolnshire ironworkers, and Wiltshire’s Vale of Pewsey — converged on a single square mile of Preston streets.
+            Over three and a half centuries, four distinct working-class English lines — Rishton yeomen and travelling Lancashire mugmen, border-country joiners from Warton &amp; Holme, Furness &amp; Lincolnshire ironworkers, and Wiltshire’s Vale of Pewsey — converged on a single square mile of Preston streets.
           </p>
         </div>
 
@@ -345,9 +345,9 @@
             <img src="images/places/st_mary_pen.jpg" alt="St Mary’s Church, Penwortham" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
             <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Penwortham · 1824</div>
           </button>
-          <button type="button" onclick="openPhotoLightbox('wharton_westmorland')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
-            <img src="images/places/wharton_westmorland.jpg" alt="Wharton Hall, Westmorland" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
-            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Wharton · c. 1830</div>
+          <button type="button" onclick="openPhotoLightbox('hibberts_court_ashton')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
+            <img src="images/places/hibberts_court_ashton.jpg" alt="Ashton-under-Lyne (Park Joiners)" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
+            <div class="absolute inset-x-0 bottom-0 px-2 py-1 bg-gradient-to-t from-black/75 to-transparent text-[10px] font-medium text-white truncate">Ashton-under-Lyne · 1861</div>
           </button>
           <button type="button" onclick="openPhotoLightbox('st_mary_ulv')" class="group relative h-24 rounded-xl overflow-hidden border border-[var(--border)] cursor-pointer text-left">
             <img src="images/places/st_mary_ulv.jpg" alt="St Mary’s Church, Ulverston" class="w-full h-full object-cover group-hover:scale-105 transition" loading="lazy" />
@@ -649,7 +649,7 @@ const PEOPLE = [
     relation: 'Paternal grandfather',
     branch: 'grandparents',
     certainty: 'Certain',
-    dates: '1932 – 9 Jun 2019',
+    dates: '11 Mar 1932 – 9 Jun 2019',
     occupation: 'RAF National Serviceman (5355 Airfield Construction Wing, Suez Canal Zone); Preston family man & avid angler',
     summary: 'Born in Preston, served with RAF 5355 Airfield Construction Wing in the Suez Canal Zone (1952–53), met Joyce on a double date at the Rialto Cinema, and raised five children in Lancashire.',
     parents: ['gerard', 'agnes'],
@@ -663,14 +663,14 @@ const PEOPLE = [
       'Duncan Aspinall'
     ],
     vitals: {
-      born: 'Q1 1932, Preston, Lancashire (re-registered Q2 1946, Preston North East)',
+      born: '11 March 1932, Preston, Lancashire (FreeBMD Q1 1932; re-registered Q2 1946, Preston North East)',
       married: 'Q1 1956, St Jude with St Paul, Preston (to Marion Joyce Stables)',
       residences: 'St Paul’s Road area, Preston; RAF Kasfareet / Suez Canal Zone, Egypt (1952–53, RAF 5355 AC Wing); Preston / Leyland',
       died: '9 June 2019, Royal Preston Hospital, Fulwood, aged 87',
       funeral: 'Preston Crematorium, 27 June 2019 (N & K Harvey Funerals, Leyland)'
     },
     story: [
-      'Joseph Colin Aspinall — known universally as Colin — was born in Preston in early 1932 to <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard Aspinall</a> and <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes Park</a>. Because his parents married three and a half years later in 1935, Colin’s birth was formally re-registered in the spring of 1946 under the Legitimacy Act 1926, when he was fourteen years old.',
+      'Joseph Colin Aspinall — known universally as Colin — was born in Preston on <strong>11 March 1932</strong> to <a href="#person:gerard" onclick="openPerson(\'gerard\');return false;">Gerard Aspinall</a> and <a href="#person:agnes" onclick="openPerson(\'agnes\');return false;">Agnes Park</a>. Because his parents married three and a half years later in 1935, Colin’s birth was formally re-registered in the spring of 1946 under the Legitimacy Act 1926, when he was fourteen years old.',
       'Growing up in wartime Preston near St Paul’s Road, Colin watched his father return from the Royal Warwickshire Regiment on crutches in hospital blues after surviving thirteen operations — and learned a lifelong pride in service. When his own turn came for National Service, Colin served in the <strong>Royal Air Force (Service No. 2518609)</strong> with <strong>No. 5355 Airfield Construction Wing (5355 AC Wing)</strong> in Egypt’s <strong>Suez Canal Zone (1952–53)</strong> during the Canal Zone Emergency. Headquartered at <a href="#place:raf_kasfareet" onclick="jumpToPlace(\'raf_kasfareet\');return false;"><strong>RAF Kasfareet</strong></a> on the shore of the Great Bitter Lake (with detachments from Port Fouad to Kabrit and Shallufa), 5355 AC Wing was nicknamed <em>“the Pioneer Corps of the RAF”</em> — building and maintaining desert airfields, runways, and camp utilities while living under canvas and pulling armed guard duty. Colin’s 1952–53 Canal Zone service qualified him for the <strong>General Service Medal (1918) with “Canal Zone” clasp</strong> (finally approved in October 2003 after a 50-year veterans’ campaign), and he later joined <strong>The Canal Zoners</strong> veterans’ association, keeping friendships from his service days (including a mate from Liverpool) for decades.',
       'Back home in Preston, Colin had long played street football across from St Paul’s Road, where <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Marion Joyce Stables</a> lived. Their romance began on a double date at the <a href="https://cinematreasures.org/theaters/29066" target="_blank" rel="noopener">Rialto Cinema</a> on St Paul’s Road with his mate Colin Andrews and Joyce’s workmate Joyce — "Colin &amp; Colin and Joyce &amp; Joyce." As Joyce remembered in December 2018, the two girls kept tapping the boys on the shoulder from the row behind asking, <em>"Have you got a match?"</em> until Colin finally handed back the entire box. {{clip:clip-rialto|Rialto date}}',
       'They married at St Jude with St Paul on St Paul’s Road in early 1956 and spent their week-long honeymoon in Morecambe staying with Colin’s fiercely devout Catholic auntie — enduring tiny dinners and "religion for breakfast, dinner and tea." {{clip:clip-honeymoon|Honeymoon}} Together they raised five children (Christine, Colin, Hazel, Steven, and Duncan). A devoted husband, angler ("Gone Fishin’..."), Canal Zoner, and supporter of the Royal British Legion, Colin died peacefully at Royal Preston Hospital on 9 June 2019, aged 87, just three months before Joyce joined him.'
@@ -793,7 +793,7 @@ const PEOPLE = [
     relation: 'Great-grandmother (Colin’s mother)',
     branch: 'park',
     certainty: 'Certain',
-    dates: '17 Mar 1901 – Feb 1979',
+    dates: '17 Mar 1901 – 22 Feb 1979',
     occupation: 'Pub worker; informal neighbourhood midwife & layer-out of the dead',
     summary: 'Formidable Lancashire matriarch ("hard as bloody nails"), daughter of a Preston Bird Cage Maker, pub worker, neighbourhood midwife, and Saturday TV wrestling fan.',
     parents: ['john_park', 'margaret_marlow'],
@@ -807,7 +807,7 @@ const PEOPLE = [
       born: '17 March 1901, St Peter’s, Preston (LBMD ST.P/68/13; FreeBMD Q2 1901 Preston 8e/553, mmn Marlow)',
       married: 'Q3 1935, Preston Register Office (to Gerard Aspinall)',
       residences: 'North Preston; 11 Giller Fold, Penwortham; 12 Hazel Avenue, Bamber Bridge, PR5 6PJ',
-      died: 'February 1979, Preston & South Ribble (FreeBMD Q1 1979 40/2356, DOB 17MR1901), aged 77',
+      died: '22 February 1979, Preston & South Ribble (FreeBMD Q1 1979 40/2356, DOB 17MR1901), aged 77',
       buried: '27 February 1979, Penwortham Cemetery, Section C, Space 55 (with Gerard)'
     },
     story: [
@@ -873,9 +873,9 @@ const PEOPLE = [
     relation: 'Great-grandmother (Joyce’s mother)',
     branch: 'north',
     certainty: 'Certain',
-    dates: '1 Apr 1896 – 1984+',
+    dates: '1 Apr 1896 – Jan 1991',
     occupation: 'Mother of nine; refined Hampshire-born matriarch in Preston',
-    summary: 'Born 1 April 1896 on Sycamore Road, Farnborough to Wiltshire-born farm labourer James North & Frances Mortimer; married a northern Cavalryman in 1917 and wore hat & gloves to the end.',
+    summary: 'Born 1 April 1896 on Sycamore Road, Farnborough to Wiltshire-born farm labourer James North & Frances Mortimer; married a northern Cavalryman in 1917, wore hat & gloves to the end, and lived to age 94.',
     parents: ['james_north', 'frances_mortimer'],
     spouses: ['george_stables'],
     siblingsText: ['Parents James North & Frances Mortimer married Q1 1887 in Devizes, Wiltshire (nine years before Lily’s birth) — likely older Wiltshire-born sisters'],
@@ -884,22 +884,22 @@ const PEOPLE = [
     vitals: {
       born: '1 April 1896, Sycamore Road, Farnborough U.D., Hampshire (GRO Entry 406; FreeBMD Q2 1896 Hartley Wintney 2c/185)',
       married: 'Q2 1917, Farnham, Surrey (FreeBMD 2a/310) to George Edward Stables',
-      residences: 'Sycamore Road, Farnborough (1896); Farnham area (to 1922); St Paul’s Road, Preston (1923–80s); Preston care home',
-      died: '1984 or later, Preston (absent from complete Preston/South Ribble death indexes through Q4 1983; visited by grandson Colin Jr. c. 1979–82)'
+      residences: 'Sycamore Road, Farnborough (1896); Ash & Normandy, Surrey (1911–22); St Paul’s Road, Preston (1923–80s); Preston / Chorley care home',
+      died: 'January 1991, Chorley, Lancashire, aged 94 (uncle’s GRO index citation; absent from Preston/South Ribble indexes through 1983)'
     },
     story: [
       'Every Lancashire family has a romantic outlier, and for the Stables line it was <strong>Lily May North</strong>. In December 2018, Joyce remembered her mother as <em>“posh, from down South”</em> — a lady with a gentle southern voice who had been cut off by her family when she married <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward Stables</a>, a northern WWI Cavalryman stationed near Aldershot in 1917.',
       'Her original <strong>1896 GRO Birth Register entry</strong> (Entry 406, Farnborough U.D.) adds a wonderfully human twist: Lily May was born on April Fool’s Day, <strong>1 April 1896</strong>, on <strong>Sycamore Road, Farnborough</strong> (right next door to Aldershot Garrison) — the daughter not of southern aristocracy, but of <a href="#person:james_north" onclick="openPerson(\'james_north\');return false;">James North</a>, a literate <strong>Farm Labourer</strong>, and <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances Mortimer</a> (aged 38 when Lily was born!), who had married in Devizes, Wiltshire in 1887. To northern industrial Preston ears, her refined southern Hampshire speech and Victorian manners sounded unmistakably “posh” — and Lily quietly honoured her mother by naming her own fourth daughter <strong>Frances</strong> in 1923.',
-      'After five years in Surrey, Lily packed up three young daughters and moved north to working-class Preston, where she raised nine children on St Paul’s Road — keeping girls’ and boys’ washing strictly separate and scrubbing her own doorstep even on the morning her grandson Colin Jr. was born in September 1960. {{clip:clip-colinjr-birth|Doorstep}} Even in her late eighties in a Preston care home (living into at least 1984, aged 87+), Lily insisted on wearing her hat and gloves just to sit in the garden, sang louder than anyone else during <em>Songs of Praise</em>, and called the numbers at bingo. {{clip:clip-carehome|Care home}} One of Colin and Joyce’s favourite memories was driving her out to <strong>Morecambe</strong>, where she delighted in trying her very first schooner of sherry {{clip:clip-sherry|Sherry}} and puzzled cheerfully over newspaper-wrapped fish and chips: <em>“Where’s your knife and fork?”</em> {{clip:clip-fishchips|Fish &amp; chips}}'
+      'After five years in Surrey (living in Ash &amp; Normandy in 1911–21), Lily packed up three young daughters and moved north to working-class Preston, where she raised nine children on St Paul’s Road — keeping girls’ and boys’ washing strictly separate and scrubbing her own doorstep even on the morning her grandson Colin Jr. was born in September 1960. {{clip:clip-colinjr-birth|Doorstep}} Living to the remarkable age of <strong>94</strong> (dying in Chorley in January 1991 — four years after Jamie was born!), Lily insisted on wearing her hat and gloves just to sit in the care-home garden, sang louder than anyone else during <em>Songs of Praise</em>, and called the numbers at bingo. {{clip:clip-carehome|Care home}} One of Colin and Joyce’s favourite memories was driving her out to <strong>Morecambe</strong>, where she delighted in trying her very first schooner of sherry {{clip:clip-sherry|Sherry}} and puzzled cheerfully over newspaper-wrapped fish and chips: <em>“Where’s your knife and fork?”</em> {{clip:clip-fishchips|Fish &amp; chips}}'
     ],
     certaintyNotes: [
       '<strong>100% Confirmed by Original 1896 GRO Birth Image:</strong> Digital register scan (<code>Entry 406, Farnborough U.D., Hartley Wintney 2c/185</code>) proves exact birth 1 Apr 1896 on Sycamore Road, Farnborough, to <strong>James North</strong> (Farm Labourer) and <strong>Frances North formerly Mortimer</strong> — independently confirmed by Lily naming her 4th daughter <em>Frances R. Stables</em> (1923) and by her unique Q2 1917 Farnham marriage (<code>2a/310</code>) to George Edward Stables.',
-      '<strong>Death window (1984+):</strong> FreeBMD’s Preston &amp; South Ribble death index is complete through Q4 1983 with no entry for Lily May Stables, and UK Probate Search (1984–1992) lists no estate — confirming she lived to at least age 87–88 (1984 or later).'
+      '<strong>Death (Jan 1991, Chorley, aged 94):</strong> Cited from uncle’s GRO death index research (aligning with our earlier finding that FreeBMD Preston &amp; South Ribble is complete through Q4 1983 with no entry for Lily). Note: FreeBMD currently has a verified 1991 transcription gap for <code>Stab*</code> (0 entries nationwide in 1991 vs. 19 in 1990 and 18 in 1992), and UK Probate Search (1984–1992) lists no estate.'
     ],
     records: [
       { type: 'Original GRO Birth Entry', date: '1 Apr 1896', source: 'GRO Digital Image', ref: 'Entry 406 · Farnborough U.D., Hartley Wintney Vol 2c, p. 185', text: 'Born 1 April 1896, Sycamore Road, Farnborough U.D.: Lily May (Girl), dau of James North (Farm Labourer) & Frances North formerly Mortimer. Registered 11 May 1896 by H. J. Joyce, Registrar.', docScan: 'lily_1896' },
       { type: 'Marriage', date: 'Q2 1917', source: 'FreeBMD', ref: 'Farnham Vol 2a, Page 310', text: 'Lily M. North & George E. Stables — only Lily M. North marriage in Hampshire, Surrey, or Berkshire (1910–1925).', url: 'https://www.freebmd.org.uk/' },
-      { type: 'Death & Probate Check', date: '1984+', source: 'FreeBMD & UK Probate Search', ref: 'Preston & South Ribble / HMCTS Probate 1984–1992', text: 'Absent from complete Preston/South Ribble death indexes through Q4 1983 (confirming death 1984 or later, aged 87+); no probated estate recorded 1984–1992.', url: 'https://probatesearch.service.gov.uk/' },
+      { type: 'Death & Probate Check', date: 'Jan 1991', source: 'Family GEDCOM / FreeBMD / Probate', ref: 'Chorley, Lancashire (aged 94) · HMCTS Probate 1984–1992', text: 'January 1991, Chorley, Lancashire (uncle’s GRO index citation; FreeBMD has a 1991 transcription gap for Stab*); no probated estate recorded 1984–1992.', url: 'https://probatesearch.service.gov.uk/' },
       { type: 'Oral History', date: '12 Dec 2018', source: 'Family Audio Recording', ref: 'Interview with Nan & Grandad', text: 'Described by Joyce as "posh, from down South", disowned for marrying a northern Cavalry soldier; always wore hat and gloves; kept boys’ and girls’ washing separate; scrubbed her doorstep on the morning Colin Jr. was born (Sep 1960); Morecambe sherry & fish-and-chips outing; Songs of Praise & calling bingo.' }
     ]
   },
@@ -1111,22 +1111,22 @@ const PEOPLE = [
     vitals: {
       born: 'Q3 1876, Thorne, Yorkshire (FreeBMD Sep 1876 Thorne 9c/740 as Welton; 1881 Frodingham Census: Sarah Mary Whellpton, age 4, b. Thorne)',
       married: 'Q2 1895, Ulverston district (FreeBMD 8e/1323) to John Henry Stables',
-      residences: 'Thorne, Yorks (1876); Frodingham, Lincs (1881); Carnforth / Askam-in-Furness; Trinkelt Farm, Ulverston (1891); Dalton-in-Furness (1896); Preston (by 1950)',
-      died: 'Very likely Q1 1950, Preston (FreeBMD 10f/305), aged 74'
+      residences: 'Thorne, Yorks (1876); Frodingham, Lincs (1881); Carnforth / Askam-in-Furness; Trinkelt Farm, Ulverston (1891); Dalton-in-Furness (1896); Old Lancaster Lane, Preston (to 1950)',
+      died: 'Q1 1950, Old Lancaster Lane, Preston (FreeBMD Mar 1950 Preston 10f/305), aged 74'
     },
     story: [
       '<strong>Sarah Mary Whelpton</strong> solves a wonderful Victorian migration mystery. Born in <strong>Thorne, Yorkshire</strong> in the summer of 1876 (registered as <em>Sarah Mary Welton</em>) — the eldest of eight children of blast furnace labourer <a href="#person:george_edward_whelpton" onclick="openPerson(\'george_edward_whelpton\');return false;">George Edward Whelpton</a> and <a href="#person:elizabeth_beckitt" onclick="openPerson(\'elizabeth_beckitt\');return false;">Elizabeth Beckitt</a> — she spent her childhood following her father along the booming iron-and-steel circuit from <strong>Frodingham Ironworks</strong> (Scunthorpe, 1881) to <strong>Carnforth Ironworks</strong> and finally <strong>Askam-in-Furness</strong> (where her parents lived at 4 Dale Street in 1891).',
-      'Just five miles down the road from her parents on the night of the 1891 Census, teenage Sarah was working as a live-in <strong>General Domestic Servant</strong> at <strong>Trinkelt Farm</strong> near Ulverston (giving her birthplace simply as “York, Yorkshire”). Four years later she married local Ulverston labourer <a href="#person:john_henry_stables" onclick="openPerson(\'john_henry_stables\');return false;">John Henry Stables</a>, named her firstborn son <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward</a> (born 14 February 1896 in Dalton-in-Furness — their only traced child so far) directly after her own father, and later relocated to Preston, where she lived until early 1950, dying at age 74 when her granddaughter <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce</a> was fifteen.'
+      'Just five miles down the road from her parents on the night of the 1891 Census, teenage Sarah was working as a live-in <strong>General Domestic Servant</strong> at <strong>Trinkelt Farm</strong> near Ulverston (giving her birthplace simply as “York, Yorkshire”). Four years later she married local Ulverston labourer <a href="#person:john_henry_stables" onclick="openPerson(\'john_henry_stables\');return false;">John Henry Stables</a>, named her firstborn son <a href="#person:george_stables" onclick="openPerson(\'george_stables\');return false;">George Edward</a> (born 14 February 1896 in Dalton-in-Furness — their only traced child so far) directly after her own father, and later relocated to Preston (appearing in the WWI Pension Ledgers at <code>WFA 172/0877/SPR-STA</code>), where she lived on <strong>Old Lancaster Lane</strong> until early 1950, dying at age 74 when her granddaughter <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce</a> was fifteen.'
     ],
     certaintyNotes: [
-      '<strong>100% Confirmed Across 1881 &amp; 1891 Censuses, Marriage &amp; Parentage:</strong> The 1881 Frodingham Census (<code>RG11/3287 f.125</code>) is the <em>sole</em> <code>Sarah Whelpton</code> entry in all of England (1872–78) and proves the exact ironworks bridge into Furness: brother George William (2) was born at <strong>Carnforth</strong>, and the 1891 Askam-in-Furness Census (<code>RG12/3478 f.136</code>) places her parents George Edward &amp; Elizabeth right beside Ulverston/Dalton, matching Sarah’s 1891 Trinkelt Farm entry, Q2 1895 Ulverston marriage (<code>8e/1323</code>), and naming of her son <strong>George Edward Stables</strong>.'
+      '<strong>100% Confirmed Across 1881 &amp; 1891 Censuses, Marriage, Parentage &amp; Death:</strong> The 1881 Frodingham Census (<code>RG11/3287 f.125</code>) is the <em>sole</em> <code>Sarah Whelpton</code> entry in all of England (1872–78) and proves the exact ironworks bridge into Furness: brother George William (2) was born at <strong>Carnforth</strong>, and the 1891 Askam-in-Furness Census (<code>RG12/3478 f.136</code>) places her parents George Edward &amp; Elizabeth right beside Ulverston/Dalton, matching Sarah’s 1891 Trinkelt Farm entry, Q2 1895 Ulverston marriage (<code>8e/1323</code>), naming of her son <strong>George Edward Stables</strong>, WWI Pension Ledger (<code>WFA 172/0877/SPR-STA</code>), and verified FreeBMD death (<code>Q1 1950 Preston 10f/305, Sarah M Stables, age 74</code>).'
     ],
     records: [
       { type: 'Birth Registration', date: 'Q3 1876', source: 'FreeBMD', ref: 'Thorne, Yorkshire Vol 9c, Page 740', text: 'Sarah Mary Welton (phonetic spelling of Whelpton — born 9 months after parents’ 10 Nov 1875 Crowle/Thorne wedding).', url: 'https://www.freebmd.org.uk/' },
       { type: '1881 Census', date: '3 Apr 1881', source: 'FamilySearch (PRO RG11)', ref: 'RG11/3287, Folio 125, Line 17 · Frodingham, Lincolnshire', text: 'Sarah Mary Whellpton (4, b. Thorne, Yorks) with father George Edward Whellpton (24, Lab Iron Works, b. Blyton, Lincs), mother Emily Elizabeth (26, b. Selby, Yorks), George William (2, b. Carnforth, Lancs), and Annie Elizabeth (0, b. Frodingham).', url: 'https://www.familysearch.org/ark:/61903/1:1:Q27K-SLXL' },
       { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 9, Page 69 · Trinkelt Farm, Ulverston', text: 'Sarah Whelpton, Servant, Unmarried, age 16, General Domestic Servant, born York, Yorkshire (household of John Teasdale, Farmer, widower — 5 miles from her parents at 4 Dale St, Askam-in-Furness).', url: 'https://www.freecen.org.uk/search_records/608bf3b8f4040bda1ae8827b/sarah-whelpton-1891-lancashire-ulverston-1875-' },
       { type: 'Marriage', date: 'Q2 1895', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 1323', text: 'Sarah Mary Whelpton & John Henry Stables.', url: 'https://www.freebmd.org.uk/' },
-      { type: 'Death (Very likely)', date: 'Q1 1950', source: 'FreeBMD', ref: 'Preston Vol 10f, Page 305', text: 'Sarah M. Stables, age 74.', url: 'https://www.freebmd.org.uk/' }
+      { type: 'Death & WWI Pension Ledger', date: 'Q1 1950', source: 'FreeBMD / Western Front Assoc.', ref: 'Preston Vol 10f, Page 305 · WFA 172/0877/SPR-STA', text: 'Sarah M. Stables, age 74 (residence: Old Lancaster Lane, Preston).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -1137,27 +1137,27 @@ const PEOPLE = [
     relation: '2× Great-grandfather (Lily May’s father)',
     branch: 'north',
     certainty: 'Certain',
-    dates: 'Q4 1853 – aft. 1901',
+    dates: 'c. 1852–53 – aft. 1901',
     occupation: 'Farm Labourer (1896); Carter on Farm, Farnborough (1901)',
-    summary: 'Born in Wootton Rivers, Wiltshire in late 1853; married Frances Mortimer in Devizes (1887), spent time at Athlone Garrison in Ireland (~1889), and settled as a farm carter in Farnborough beside Aldershot Garrison.',
+    summary: 'Born in Wootton Rivers, Wiltshire (1852/53); married Frances Mortimer in Devizes (1887), spent time at Athlone Garrison in Ireland (~1889), and settled as a farm carter in Farnborough beside Aldershot Garrison.',
     parents: ['james_north_sr', 'jane_james_north'],
     spouses: ['frances_mortimer'],
     siblingsText: ['Mary Ann (b. ~1849, Milton Lilbourne)', 'Hannah (b. ~1852, Wootton Rivers)', 'William (b. ~1856, Wootton Rivers)', 'John (b. ~1859, Wootton Rivers)'],
     childrenText: ['Frances Mellen L. North (Q2 1887, Devizes, Wilts)', 'Edith North (c. 1889–90, Athlone, Ireland)', 'Lily May North (b. 1 Apr 1896, Sycamore Road, Farnborough, Hants)'],
     docScans: ['lily_1896'],
     vitals: {
-      born: 'Q4 1853, Wootton Rivers, Pewsey district, Wiltshire (FreeBMD Dec 1853 Pewsey 5a/142; 1901 Census: age 48, b. Wootton Rivers)',
+      born: '1852/1853, Wootton Rivers, Pewsey district, Wiltshire (1901 Census: age 48, b. Wootton Rivers; two same-village candidates: Q4 1853 Pewsey 5a/142 vs. bapt. 6 Jun 1852 Wootton Rivers)',
       married: 'Q1 1887, Devizes, Wiltshire (FreeBMD Vol 5a, p. 131) to Frances Mortimer',
       residences: 'Wootton Rivers, Wilts (1853–61); Devizes, Wilts (1887); Athlone, Ireland (~1889–91); Sycamore Road, Farnborough, Hampshire (1896–1901)',
       died: 'After March 1901'
     },
     story: [
-      'Born in the quiet Vale of Pewsey village of <strong>Wootton Rivers, Wiltshire</strong> in late 1853 — the son of agricultural labourer <a href="#person:james_north_sr" onclick="openPerson(\'james_north_sr\');return false;">James North Sr.</a> and <a href="#person:jane_james_north" onclick="openPerson(\'jane_james_north\');return false;">Jane James</a> — <strong>James North</strong> lost his mother when he was only eight years old (1862). In early 1887, he married fellow Vale of Pewsey villager <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances Mortimer</a> in Devizes.',
+      'Born in the quiet Vale of Pewsey village of <strong>Wootton Rivers, Wiltshire</strong> in 1852/53 — currently linked to agricultural labourer <a href="#person:james_north_sr" onclick="openPerson(\'james_north_sr\');return false;">James North Sr.</a> and <a href="#person:jane_james_north" onclick="openPerson(\'jane_james_north\');return false;">Jane James</a> (with a very strong same-village rival noted below!) — <strong>James North</strong> married fellow Vale of Pewsey villager <a href="#person:frances_mortimer" onclick="openPerson(\'frances_mortimer\');return false;">Frances Mortimer</a> in Devizes in early 1887.',
       'The <strong>1901 Farnborough Census</strong> reveals an unexpected military twist in their three-child family: after eldest daughter <strong>Frances</strong> was born in Devizes (Q2 1887), their second daughter <strong>Edith</strong> was born around 1889–90 in <strong>Athlone, Ireland</strong> — a major British Army garrison town (explaining why they vanished from the 1891 England Census!) before moving directly to <strong>Farnborough</strong> beside Aldershot Garrison. On 1 April 1896, James was working as a <strong>Farm Labourer</strong> on <strong>Sycamore Road, Farnborough</strong> (signing his own name cleanly in cursive on <a href="#person:lily_north" onclick="openPerson(\'lily_north\');return false;">Lily May’s</a> birth register), and in 1901 he was a 48-year-old <strong>Carter on Farm</strong> with Frances and all three daughters.'
     ],
     certaintyNotes: [
-      '<strong>Confirmed Across 1853 Birth, 1861 &amp; 1901 Censuses, 1887 Marriage &amp; 1896 GRO Scan:</strong> The 1901 Farnborough Census (<code>ark:/61903/1:1:XSX1-XW3</code>) pins James verbatim as <code>age 48, Carter on Farm, b. Wootton Rivers, Wiltshire</code> — matching both <code>Dec 1853 Pewsey 5a/142</code> and his 1861 Wootton Rivers childhood household (<code>RG9/1308 f.90 p.4</code>, son of James 42 &amp; Jane 35), alongside wife Frances and daughters Frances (13, Devizes), Edith (11, Athlone, Ireland), and Lilly (5, Farnborough).',
-      '<strong>Sceptic Audit note (upward link):</strong> While James himself is Certain, his parent link to James North Sr. &amp; Jane James bridges a 40-year gap (1861→1901) without yet viewing the <code>Q1 1887 Devizes 5a/131</code> marriage certificate — ordering that single certificate (confirming Father = <em>James North, Ag Lab, deceased</em>) locks both the North and Mortimer Wiltshire links to 100% proven.'
+      '<strong>Confirmed Across 1887 Marriage, 1896 GRO Scan &amp; 1901 Census:</strong> The 1901 Farnborough Census (<code>ark:/61903/1:1:XSX1-XW3</code>) pins James verbatim as <code>age 48, Carter on Farm, b. Wootton Rivers, Wiltshire</code>, alongside wife Frances and daughters Frances (13, Devizes), Edith (11, Athlone, Ireland), and Lilly (5, Farnborough).',
+      '<strong>Sceptic Audit — Strong Same-Village Rival (William North &amp; Ann Norris):</strong> Two James Norths were born in Wootton Rivers within 18 months of each other! Alongside our current link (son of <em>James North Sr. &amp; Jane James</em>, Q4 1853 Pewsey 5a/142), FreeCEN’s <strong>1871 Wootton Rivers Census</strong> (<code>RG10/1941, Folio 37, Page 3, Sched 13 · Wootton Field</code>) reveals <strong>William North (58, Ag Lab) &amp; Ann (58, b. Wilcot)</strong> with son <strong>James North, 19, <em>Under Carter Ag</em>, b. Wootton Rivers</strong> (baptised <code>6 Jun 1852</code>, Wootton Rivers <code>1085/3</code> — which makes him <strong>exact age 48 in March 1901</strong> AND matches his exact 1901 <em>Carter on Farm</em> trade!). Uncle’s GEDCOM also cites the Wiltshire parish marriage register (<code>WSHC 594/20</code>, Jan 1887 Devizes) on William &amp; Ann’s James. Ordering the single GRO marriage certificate <code>Q1 1887 Devizes 5a/131</code> (naming Groom’s Father: <em>James</em> vs. <em>William</em>) settles this clash 100%.'
     ],
     records: [
       { type: 'Birth Registration', date: 'Q4 1853', source: 'FreeBMD', ref: 'Pewsey, Wiltshire Vol 5a, Page 142', text: 'James North, Pewsey district (covers Wootton Rivers).', url: 'https://www.freebmd.org.uk/' },
@@ -1361,24 +1361,24 @@ const PEOPLE = [
     certainty: 'Certain',
     dates: 'c. 1830 – ?1899/1900',
     occupation: 'Joiner & Cabinet Maker (1861); Journeyman Joiner (1867–1891)',
-    summary: 'Born in Wharton, Westmorland c. 1830 to joiner James Park; married Rachel Seed in Preston in 1856, worked in Ashton-under-Lyne and Preston, and passed the joiner’s bench to his son.',
-    parents: ['james_park'],
+    summary: 'Born in Warton / Holme on the Lancashire–Westmorland border c. 1830 to joiner James Fulton Park & Alice Holdsworth; married Rachel Seed in Preston in 1856, worked in Ashton-under-Lyne (right beside his parents in Dukinfield!) and Preston, and passed the joiner’s bench to his son.',
+    parents: ['james_park', 'alice_holdsworth'],
     spouses: ['rachel_seed'],
-    siblingsText: ['Son of joiner James Park (named on John’s 24 Dec 1887 remarriage at St Mark, Preston)'],
+    siblingsText: ['Elizabeth Park (b. 6 Aug 1821, Yealand/Warton)', 'Hannah Park (b. 30 Sep 1833, Warton — Dress Maker)', 'William Park (c. 1840, Holme, Westmorland — Engine Fitter)'],
     childrenText: ['Alice (1856, m. John Thomas Bannister)', 'Hannah (1858)', 'James (1861, Ashton-under-Lyne)', 'William (1866)', 'John Park Jr. (1869, Bird Cage Maker)', 'Ellen (1876–1876)'],
     vitals: {
-      born: 'c. 1830, Wharton (Kirkby Stephen), Westmorland (recorded "Cumberland, Wharton" age 30 in 1861; "Westmorland" age 62 in 1891)',
+      born: 'c. 1830, Warton (near Lancaster) / Holme, Westmorland (recorded "Wharton" age 30 in 1861; "Westmorland" age 62 in 1891)',
       married: '(1) Q1 1856, Preston Register Office (PRESTON/26/35; FreeBMD 8e/572) to Rachel Seed; (2) 24 December 1887, St Mark, Preston (Page 230, Entry 460) to widow Catherine Burgess (née Eastham)',
-      residences: 'Gordon St (1856) & Maudland Bank (1858), Preston; 4 Hibberts Court, Ashton-under-Lyne (1861); Brook St (1867–69), 3 Bloomfield St (1887) & 16 Poplar St (1891), Preston',
+      residences: 'Warton & Holme, Westmorland (childhood–1851); Gordon St (1856) & Maudland Bank (1858), Preston; 4 Hibberts Court, Ashton-under-Lyne (1861); Brook St (1867–69), 3 Bloomfield St (1887) & 16 Poplar St (1891), Preston',
       died: 'Likely 1899 (Preston TR/37/57, age 69) or 1900 (TR/40/30, age 71)'
     },
     story: [
-      'The woodworking craft behind John Park’s bird-cage workshop came straight from his father, <strong>John Park Sr.</strong> — himself the son of a joiner, <a href="#person:james_park" onclick="openPerson(\'james_park\');return false;">James Park</a>. Born around 1830 in the Eden Valley hamlet of <strong>Wharton</strong> (in Kirkby Stephen parish, Westmorland), John moved south into Lancashire and married Kirkham-born <a href="#person:rachel_seed" onclick="openPerson(\'rachel_seed\');return false;">Rachel Seed</a> at Preston Register Office in early 1856.',
-      'John followed carpentry work across industrial Lancashire. After baptising daughters Alice (1856, Gordon Street) and Hannah (1858, Maudland Bank) in Preston, the <strong>1861 Census</strong> catches him working as a <strong>Joiner &amp; Cabinet Maker</strong> at <strong>4 Hibberts Court, Ashton-under-Lyne</strong> alongside Rachel and two-month-old son James. By 1866 the family had returned to <strong>Brook Street, Preston</strong>, where sons William (1866) and <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Jr.</a> (1869) were baptised at St Peter’s — six children with Rachel in total (including infant Ellen in 1876).',
+      'The woodworking craft behind John Park’s bird-cage workshop came straight from his father, <strong>John Park Sr.</strong> — himself the son of border-country joiner <a href="#person:james_park" onclick="openPerson(\'james_park\');return false;">James Fulton Park</a> and Carnforth-born <a href="#person:alice_holdsworth" onclick="openPerson(\'alice_holdsworth\');return false;">Alice Holdsworth</a>. Born around 1830 in the border parish of <strong>Warton</strong> (just north of Carnforth, right beside <strong>Holme, Westmorland</strong> — explaining his “Wharton” and “Westmorland” census entries), John moved south into Lancashire and married Kirkham-born <a href="#person:rachel_seed" onclick="openPerson(\'rachel_seed\');return false;">Rachel Seed</a> at Preston Register Office in early 1856.',
+      'John followed carpentry work across industrial Lancashire. After baptising daughters <strong>Alice</strong> (1856, Gordon Street — named after his mother Alice Holdsworth) and <strong>Hannah</strong> (1858, Maudland Bank — named after his sister Hannah) in Preston, the <strong>1861 Census</strong> catches him working as a <strong>Joiner &amp; Cabinet Maker</strong> at <strong>4 Hibberts Court, Ashton-under-Lyne</strong> alongside Rachel and two-month-old son <strong>James</strong> — living in the exact same registration district as his own parents James &amp; Alice Park on Bass Street, Dukinfield that very night! By 1866 the family had returned to <strong>Brook Street, Preston</strong>, where sons <strong>William</strong> (1866 — matching his younger brother William) and <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Jr.</a> (1869) were baptised at St Peter’s — six children with Rachel in total (including infant Ellen in 1876).',
       'Following Rachel’s death in spring 1885, fifty-seven-year-old John — signing with his mark <code>(X)</code> as a journeyman joiner of 3 Bloomfield Street — remarried widow <strong>Catherine Burgess</strong> (née Eastham) at St Mark’s, Preston on Christmas Eve, <strong>24 December 1887</strong>, just three months before his son John Jr. married Margaret Marlow at St Thomas’s (where the clerk accidentally wrote John’s surname as “Porter”). In 1891, aged 62, John was still working as a joiner at <strong>16 Poplar Street</strong> with Catherine and her four Burgess daughters.'
     ],
     certaintyNotes: [
-      '<strong>Confirmed across 6 primary records:</strong> 1856 Preston marriage to Rachel Seed (<code>PRESTON/26/35</code>); 1861 Census at 4 Hibberts Court, Ashton-under-Lyne (<code>RG9/2982/83/24</code>); 1867 &amp; 1869 St Peter baptisms of William &amp; John (<code>Brook St, Joiner</code>); daughter Alice’s 10 Jun 1878 St Thomas marriage to John Thomas Bannister (<code>Father: John Park, Joiner</code>, linking straight to witness Bannister at John Jr.’s 1888 wedding); 24 Dec 1887 remarriage at St Mark’s (<code>Page 230, Entry 460</code>, naming father <strong>James Park, Joiner</strong>); and 1891 Census at 16 Poplar Street (<code>RG12/3442/63/32</code>).'
+      '<strong>Confirmed across 7 primary records:</strong> 1856 Preston marriage to Rachel Seed (<code>PRESTON/26/35</code>); 1861 Census at 4 Hibberts Court, Ashton-under-Lyne (<code>RG9/2982/83/24</code> — right beside his parents James &amp; Alice Park at Bass St, Dukinfield, <code>RG9/2993A/10/14</code>); 1867 &amp; 1869 St Peter baptisms of William &amp; John (<code>Brook St, Joiner</code>); daughter Alice’s 10 Jun 1878 St Thomas marriage to John Thomas Bannister (<code>Father: John Park, Joiner</code>, linking straight to witness Bannister at John Jr.’s 1888 wedding); 24 Dec 1887 remarriage at St Mark’s (<code>Page 230, Entry 460</code>, naming father <strong>James Park, Joiner</strong>); and 1891 Census at 16 Poplar Street (<code>RG12/3442/63/32</code>). His first four children (Alice, Hannah, James, William) echo his mother, sister, father, and brother in exact order!'
     ],
     records: [
       { type: 'First Marriage', date: 'Q1 1856', source: 'LancashireBMD & FreeBMD', ref: 'Preston Register Office PRESTON/26/35 (FreeBMD 8e/572)', text: 'John Park & Rachel Seed, Preston.', url: 'https://www.lancashirebmd.org.uk/' },
@@ -1433,9 +1433,9 @@ const PEOPLE = [
     relation: '3× Great-grandfather (John Henry’s father)',
     branch: 'stables',
     certainty: 'Certain',
-    dates: 'Bapt. 5 Jan 1834 – aft. 1891',
+    dates: 'Bapt. 5 Jan 1834 – Q2 1897',
     occupation: 'Agricultural Labourer (1855–1861); Railway Porter (1891)',
-    summary: 'Baptised at St Mary’s, Ulverston in 1834; lived at The Ellers and 7 Brewery Street; rose from farm labourer to Furness Railway porter.',
+    summary: 'Baptised at St Mary’s, Ulverston in 1834; lived at The Ellers and 7 Brewery Street; rose from farm labourer to Furness Railway porter and died in Ulverston in spring 1897 aged 64.',
     parents: ['john_stables_1806', 'mary_inman'],
     spouses: ['eleanor_higgin'],
     siblingsText: ['William Inman Stables (bapt. 1837, St Mary, Ulverston) & siblings'],
@@ -1444,20 +1444,21 @@ const PEOPLE = [
       born: 'Baptised 5 January 1834, St Mary, Ulverston (Page 387, Entry 3072)',
       married: '29 July 1855, St Mary, Ulverston (Page 193, Entry 385) to Eleanor Higgin',
       residences: 'The Ellers, Ulverston (1855); Ulverston (1861); 7 Brewery Street, Ulverston (1891)',
-      died: 'After April 1891 (Ulverston)'
+      died: 'Q2 1897, Ulverston district, Lancashire (FreeBMD Jun 1897 Ulverston 8e/549), aged 64'
     },
     story: [
       'John Stables’s life mirrors the Victorian transformation of the Furness peninsula. Baptised at <a href="https://en.wikipedia.org/wiki/St_Mary%27s_Church,_Ulverston" target="_blank" rel="noopener">St Mary’s Parish Church, Ulverston</a> on 5 January 1834 — the son of labourer <a href="#person:john_stables_1806" onclick="openPerson(\'john_stables_1806\');return false;">John Stables</a> and <a href="#person:mary_inman" onclick="openPerson(\'mary_inman\');return false;">Mary Inman</a> — he began adult life on the land as an agricultural labourer.',
-      'On 29 July 1855 he married eighteen-year-old <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a> at St Mary’s; both gave their address as <strong>The Ellers</strong>, the cluster of cottages tucked beside Town Beck in Ulverston, and his relative <strong>Eliza Inman</strong> stood as witness. In the 1861 Census, twenty-six-year-old John (Agricultural Labourer), Ellen (24), and their eldest son Robert (4, Scholar) were living in Ulverston. Together he and Ellen raised at least three sons in Ulverston — Robert (~1857), William (~1869), and John Henry (1875). By 1891, aged fifty-six and living at <strong>7 Brewery Street</strong>, John had left farm labour behind for a steady, uniformed job as a <strong>Railway Porter</strong> on the <strong>Furness Railway</strong> — whose rich Indian-red locomotives and ultramarine-blue-and-white passenger carriages ran through Ulverston hauling Lakeland passengers alongside thousands of tons of Furness hematite iron ore.'
+      'On 29 July 1855 he married eighteen-year-old <a href="#person:eleanor_higgin" onclick="openPerson(\'eleanor_higgin\');return false;">Eleanor ("Ellen") Higgin</a> at St Mary’s; both gave their address as <strong>The Ellers</strong>, the cluster of cottages tucked beside Town Beck in Ulverston, and his relative <strong>Eliza Inman</strong> stood as witness. In the 1861 Census, twenty-six-year-old John (Agricultural Labourer), Ellen (24), and their eldest son Robert (4, Scholar) were living in Ulverston. Together he and Ellen raised at least three sons in Ulverston — Robert (~1857), William (~1869), and John Henry (1875). By 1891, aged fifty-six and living at <strong>7 Brewery Street</strong>, John had left farm labour behind for a steady, uniformed job as a <strong>Railway Porter</strong> on the <strong>Furness Railway</strong> — whose rich Indian-red locomotives and ultramarine-blue-and-white passenger carriages ran through Ulverston hauling Lakeland passengers alongside thousands of tons of Furness hematite iron ore. Widowed just weeks after that April 1891 census, John lived to see his son John Henry marry Sarah Mary Whelpton (1895) and welcome his grandson George Edward Stables (1896) before dying in Ulverston in spring 1897, aged 64.'
     ],
     certaintyNotes: [
-      '<strong>100% locked across 4 primary sources:</strong> 1834 Ulverston baptism (`Entry 3072`), 1855 Ulverston marriage (`Entry 385`, witness Eliza Inman confirming mother Mary Inman), 1861 Census (`RG9/3167, ED 7, Folio 109, Page 8, Sched 38`), and 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) with son John H. Stables (16).'
+      '<strong>100% locked across 5 primary sources:</strong> 1834 Ulverston baptism (`Entry 3072`), 1855 Ulverston marriage (`Entry 385`, witness Eliza Inman confirming mother Mary Inman), 1861 Census (`RG9/3167, ED 7, Folio 109, Page 8, Sched 38`), 1891 Census at 7 Brewery Street (`RG12/3477/6/4`) with son John H. Stables (16), and verified FreeBMD death (`Q2 1897 Ulverston 8e/549, age 64`).'
     ],
     records: [
       { type: 'Baptism', date: '5 Jan 1834', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 387, Entry 3072 (LDS Film 1471900)', text: 'John Stables, son of John Stables (Labourer) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
       { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385 (LDS Film 1471901)', text: 'John Stables (X), Full Age, Labourer, Bachelor, The Ellers (Father: John Stables, Labourer) & Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver). Witnesses: Burns Heskett, Eliza Inman.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' },
       { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'John Stables, Head, 26, Agricultural Labourer, b. Ulverston; Ellen, Wife, 24, b. Ulverston; Robert, Son, 4, Scholar, b. Ulverston.', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' },
-      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 6, Page 4 · 7 Brewery Street, Ulverston', text: 'John Stables, Head, 56, Railway Porter; Ellen, Wife, 53; William, Son, 22; John H., Son, 16, General Labourer.', url: 'https://www.freecen.org.uk/search_records/608bf37af4040bda1ae85ec2/john-h-stables-1891-lancashire-ulverston-1875-' }
+      { type: '1891 Census', date: '5 Apr 1891', source: 'FreeCEN', ref: 'RG12/3477, Folio 6, Page 4 · 7 Brewery Street, Ulverston', text: 'John Stables, Head, 56, Railway Porter; Ellen, Wife, 53; William, Son, 22; John H., Son, 16, General Labourer.', url: 'https://www.freecen.org.uk/search_records/608bf37af4040bda1ae85ec2/john-h-stables-1891-lancashire-ulverston-1875-' },
+      { type: 'Death', date: 'Q2 1897', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 549', text: 'John Stables, age 64 (matches Jan 1834 baptism).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -1468,9 +1469,9 @@ const PEOPLE = [
     relation: '3× Great-grandmother (John Henry’s mother)',
     branch: 'stables',
     certainty: 'Certain',
-    dates: 'Bapt. 6 Nov 1836 – aft. 1891',
+    dates: 'Bapt. 6 Nov 1836 – Q2 1891',
     occupation: 'Wife of Railway Porter; Ulverston weaver’s daughter',
-    summary: 'Daughter of Ulverston weaver Matthew Higgin; married John Stables at age 18 in 1855 and spent her whole life in Ulverston.',
+    summary: 'Daughter of Ulverston weaver Matthew Higgin; married John Stables at age 18 in 1855, spent her whole life in Ulverston, and died just weeks after the April 1891 Census aged 52.',
     parents: ['matthew_higgin', 'mary_higgin'],
     spouses: ['john_stables_1834'],
     siblingsText: ['Children of Matthew Higgin, Weaver, & Mary of Ulverston'],
@@ -1479,19 +1480,20 @@ const PEOPLE = [
       born: 'Baptised 6 November 1836, St Mary, Ulverston (Page 441, Entry 3500)',
       married: '29 July 1855, St Mary, Ulverston (as Minor, age 18) to John Stables',
       residences: 'Ulverston; The Ellers (1855); 7 Brewery Street, Ulverston (1891)',
-      died: 'After April 1891 (Ulverston)'
+      died: 'Q2 1891, Ulverston district, Lancashire (FreeBMD Jun 1891 Ulverston 8e/721 as Ellen Stables), aged 52'
     },
     story: [
       'Eleanor Higgin — known throughout her married life as Ellen — was baptised at St Mary’s, Ulverston on 6 November 1836, daughter of handloom weaver <a href="#person:matthew_higgin" onclick="openPerson(\'matthew_higgin\');return false;">Matthew Higgin</a> and his wife Mary.',
-      'Still legally a minor at eighteen, she married neighbour <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> at St Mary’s on 29 July 1855, both living at The Ellers. Raising at least three sons — Robert (~1857), William (~1869), and John Henry (1875) — she anchored the Stables home in Ulverston across the 1861 and 1891 Censuses (at 7 Brewery Street).'
+      'Still legally a minor at eighteen, she married neighbour <a href="#person:john_stables_1834" onclick="openPerson(\'john_stables_1834\');return false;">John Stables</a> at St Mary’s on 29 July 1855, both living at The Ellers. Raising at least three sons — Robert (~1857), William (~1869), and John Henry (1875) — she anchored the Stables home in Ulverston across the 1861 and 1891 Censuses (at 7 Brewery Street), dying in Ulverston in the spring of 1891 just weeks after the census enumerator visited.'
     ],
     certaintyNotes: [
-      '<strong>100% verified:</strong> 1855 marriage entry (`Entry 385`) names her father as Matthew Higgin, Weaver, matching her exact 6 Nov 1836 St Mary, Ulverston baptism (`Entry 3500`) and her ages in the 1861 (24, `RG9/3167/109/8`) and 1891 (53) Censuses.'
+      '<strong>100% verified:</strong> 1855 marriage entry (`Entry 385`) names her father as Matthew Higgin, Weaver, matching her exact 6 Nov 1836 St Mary, Ulverston baptism (`Entry 3500`), her ages in the 1861 (24, `RG9/3167/109/8`) and 1891 (53) Censuses, and her FreeBMD death (`Q2 1891 Ulverston 8e/721, Ellen Stables, age 52`).'
     ],
     records: [
       { type: 'Baptism', date: '6 Nov 1836', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 441, Entry 3500 (LDS Film 1471900)', text: 'Eleanor Higgin, daughter of Matthew Higgin (Weaver) & Mary, abode Ulverston.', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/baptisms_1834-1838.html' },
       { type: 'Marriage', date: '29 Jul 1855', source: 'Lancashire OPC', ref: 'St Mary, Ulverston, Page 193, Entry 385', text: 'Eleanor Higgin (X), Minor, Spinster, The Ellers (Father: Matthew Higgin, Weaver) & John Stables (X).', url: 'https://www.lan-opc.org.uk/Ulverston/stmary/marriages_1848-1857.html' },
-      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'Ellen Stables, Wife, 24, b. Ulverston, with husband John (26, Ag Lab) and son Robert (4, Scholar).', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' }
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/3167, ED 7, Folio 109, Page 8, Sched 38 · Ulverston', text: 'Ellen Stables, Wife, 24, b. Ulverston, with husband John (26, Ag Lab) and son Robert (4, Scholar).', url: 'https://www.freecen.org.uk/search_records/590374dde9379091b1d91f7b/john-stables-1861-lancashire-ulverston-1835-' },
+      { type: 'Death', date: 'Q2 1891', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 721', text: 'Ellen Stables, age 52 (died weeks after the 5 Apr 1891 Census at 7 Brewery Street).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -1812,34 +1814,73 @@ const PEOPLE = [
   },
   {
     id: 'james_park',
-    name: 'James Park',
+    name: 'James Fulton Park',
     knownAs: 'James (Joiner)',
     gen: 7,
     relation: '4× Great-grandfather (John Park Sr.’s father)',
     branch: 'park',
     certainty: 'Certain',
-    dates: 'fl. 1830 – bef. 1887',
-    occupation: 'Joiner (Westmorland)',
-    summary: 'First of three consecutive generations of Park joiners; named on his son John Park Sr.’s 1887 Preston remarriage and linked to Wharton (Kirkby Stephen), Westmorland.',
+    dates: 'c. 1795 – Dec 1873',
+    occupation: 'Joiner (Warton, Holme & Bass Street, Dukinfield)',
+    summary: 'Cumberland-born joiner who started a three-generation Park woodworking dynasty; married Carnforth-born Alice Holdsworth at Bolton-le-Sands in 1821, raised at least four children in Warton & Holme, and moved to Dukinfield beside his son John Park Sr.',
     parents: [],
-    spouses: [],
+    spouses: ['alice_holdsworth'],
     siblingsText: [],
-    childrenText: ['John Park Sr. (b. ~1830, Wharton, Westmorland — Joiner & Cabinet Maker)'],
+    childrenText: ['Elizabeth Park (b. 6 Aug 1821, Yealand/Warton)', 'John Park Sr. (c. 1830, Warton/Holme — Joiner & Cabinet Maker)', 'Hannah Park (b. 30 Sep 1833, Warton — Dress Maker)', 'William Park (c. 1840, Holme, Westmorland — Engine Fitter)'],
     vitals: {
-      born: 'c. 1790s–1810, Westmorland / Upper Eden Valley',
-      married: 'Unknown (before 1830)',
-      residences: 'Wharton, Parish of Kirkby Stephen, Westmorland',
-      died: 'Unknown'
+      born: 'c. 1795, Bootle, Cumberland (1821 marriage: aged 26; 1861 Dukinfield Census: aged 66, b. Bootle, Cumberland)',
+      married: '2 July 1821, Holy Trinity, Bolton-le-Sands, Lancashire (Page 21, Entry 62) to Alice Holdsworth',
+      residences: 'Warton & Yealand, Lancs (1821–1833); Holme, Westmorland (1840–1851); Bass Street, Dukinfield, Ashton-under-Lyne (1861)',
+      died: 'December 1873 (family tree citation; aged ~78)'
     },
     story: [
-      '<strong>James Park</strong> starts a three-generation woodworking dynasty: <strong>James Park, Joiner</strong> → <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a>, Joiner &amp; Cabinet Maker → <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park Jr.</a>, Joiner &amp; Bird Cage Maker. James is named verbatim on the 24 December 1887 marriage register at St Mark’s, Preston for his son John Park Sr. — his only traced child so far (<em>“Groom’s Father: James Park, Joiner”</em>).',
-      'Because John Park Sr. gave his birthplace as <strong>Wharton</strong> in 1861 (and Westmorland in 1891), James was working in the Upper Eden Valley township of Wharton in Kirkby Stephen parish around 1830. Kirkby Stephen’s early parish registers and Westmorland 1841–51 censuses are not yet indexed on FreeREG/FreeCEN, making Kirkby Stephen parish transcripts the next jump further back.'
+      '<strong>James Fulton Park</strong> starts a three-generation woodworking dynasty: <strong>James Park, Joiner</strong> → <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a>, Joiner &amp; Cabinet Maker → <a href="#person:john_park" onclick="openPerson(\'john_park\');return false;">John Park Jr.</a>, Joiner &amp; Bird Cage Maker. Born around <strong>1795 in Bootle, Cumberland</strong>, James crossed into northern Lancashire and settled as a joiner in the border parish of <strong>Warton</strong> (just north of Carnforth).',
+      'On <strong>2 July 1821</strong> at Holy Trinity, <strong>Bolton-le-Sands</strong>, twenty-six-year-old joiner James Park married nineteen-year-old <a href="#person:alice_holdsworth" onclick="openPerson(\'alice_holdsworth\');return false;">Alice Holdsworth</a> (witnessed by Robert and Margaret Holdsworth). Together they raised <strong>at least four children</strong> across Warton, Yealand, and neighbouring <strong>Holme, Westmorland</strong>: Elizabeth (1821), <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a> (c. 1830), Hannah (1833), and William (c. 1840) — whose exact names John Park Sr. later echoed in his own first four children (Alice, Hannah, James, William).',
+      'By the <strong>1861 Census</strong>, sixty-six-year-old James was still working as a <strong>Joiner</strong> on <strong>Bass Street, Dukinfield</strong> (in the exact same <strong>Ashton-under-Lyne</strong> registration district where his son John Park Sr. and Rachel Seed were living at 4 Hibberts Court that very night!), alongside Alice (58), dressmaker daughter Hannah (27, b. Warton), and engine-fitter son William (21, b. Holme).'
     ],
     certaintyNotes: [
-      '<strong>Confirmed verbatim:</strong> St Mark, Preston Marriage Register, 24 Dec 1887 (<code>Page 230, Entry 460</code>, LDS Film <code>1471020</code>): Groom John Park (57, Journeyman Joiner, Widower) names father <strong>James Park, Joiner</strong>. Wharton, Westmorland origin comes from John Park Sr.’s 1861 &amp; 1891 census entries.'
+      '<strong>3-Way Primary Lock:</strong> (1) Exact trade <strong>Joiner</strong> across four independent primary records — 2 Jul 1821 Bolton-le-Sands marriage (<code>Page 21, Entry 62</code>), 2 Sep 1821 &amp; 3 Nov 1833 St Oswald, Warton baptisms (<code>Entries 501 &amp; 1180</code>), 1861 Dukinfield Census (<code>RG9/2993A/10/14</code>), and son John Park Sr.’s 24 Dec 1887 St Mark, Preston remarriage (<code>Father: James Park, Joiner</code>); (2) <strong>Warton / Holme</strong> explains John Park Sr.’s 1861/1891 “Wharton / Westmorland” birthplaces, and <strong>Bass Street, Dukinfield</strong> is in the exact same Ashton-under-Lyne district as John Park Sr. in 1861; (3) John Park Sr.’s first four children (<strong>Alice 1856, Hannah 1858, James 1861, William 1866</strong>) mirror mother Alice, sister Hannah, father James, and brother William!'
     ],
     records: [
+      { type: 'Marriage', date: '2 Jul 1821', source: 'Lancashire OPC', ref: 'Holy Trinity, Bolton-le-Sands, Page 21, Entry 62 (LDS Film 1849647)', text: 'James Parke, aged 26, Joiner, of the parish of Warton & Alice Holdsworth (X), aged 19, Spinster, of this parish. Witnesses: Robert Holdsworth, Margaret Houldsworth.', url: 'https://www.lan-opc.org.uk/Bolton-le-Sands/holytrinity/' },
+      { type: 'Children’s Baptisms', date: '1821 & 1833', source: 'Lancashire OPC', ref: 'St Oswald, Warton (nr Lancaster), Entries 501 & 1180 (LDS Film 1849662)', text: '2 Sep 1821: Elizabeth Park (b. 6 Aug 1821, Yealand) & 3 Nov 1833: Hannah Park (b. 30 Sep 1833, Warton) — both daughters of James Park (Joiner) & Alice.', url: 'https://www.lan-opc.org.uk/Warton/stoswald/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/2993A, Folio 10, Page 14, Dwelling 80, Sched 79 · Bass St, Dukinfield (Ashton-under-Lyne)', text: 'James Parks (Head, 66, Joiner, b. Bootle, Cumberland); Alice (Wife, 58, b. Carnforth, Lancs); Hannah (Dau, 27, Dress Maker, b. Warton, Lancs); William (Son, 21, Engine Fitter, b. Holme, Westmorland).', url: 'https://www.freecen.org.uk/' },
       { type: 'Son’s Second Marriage', date: '24 Dec 1887', source: 'Lancashire OPC', ref: 'St Mark, Preston, Page 230, Entry 460 (LDS Film 1471020)', text: 'Groom: John Park (57, Journeyman Joiner, Widower, 3 Bloomfield St). Groom’s Father: James Park, Joiner.', url: 'https://www.lan-opc.org.uk/Preston/Preston/stmark/' }
+    ]
+  },
+  {
+    id: 'alice_holdsworth',
+    name: 'Alice Holdsworth',
+    knownAs: 'Alice (Carnforth)',
+    gen: 7,
+    relation: '4× Great-grandmother (John Park Sr.’s mother)',
+    branch: 'park',
+    certainty: 'Certain',
+    dates: 'c. 1802 – Dec 1873',
+    occupation: 'Wife of joiner James Fulton Park',
+    summary: 'Born in Carnforth, Lancashire c. 1802; married Warton joiner James Fulton Park at Bolton-le-Sands aged 19 in 1821, raised at least four children across Warton & Holme, and moved with him to Dukinfield by 1861.',
+    parents: [],
+    spouses: ['james_park'],
+    siblingsText: ['Witnesses at her 1821 wedding: Robert Holdsworth & Margaret Houldsworth'],
+    childrenText: ['Elizabeth Park (1821, Yealand)', 'John Park Sr. (c. 1830, Warton/Holme)', 'Hannah Park (1833, Warton)', 'William Park (c. 1840, Holme, Westmorland)'],
+    vitals: {
+      born: 'c. 1802, Carnforth, Lancashire (1821 marriage: aged 19; 1861 Dukinfield Census: aged 58, b. Carnforth, Lancs)',
+      married: '2 July 1821, Holy Trinity, Bolton-le-Sands, Lancashire (Page 21, Entry 62) to James Fulton Park',
+      residences: 'Carnforth & Bolton-le-Sands (to 1821); Yealand & Warton (1821–1833); Holme, Westmorland (1840–1851); Bass Street, Dukinfield (1861)',
+      died: 'December 1873 (family tree citation; aged ~71)'
+    },
+    story: [
+      '<strong>Alice Holdsworth</strong> was born around <strong>1802 in Carnforth, Lancashire</strong> (a township within Warton parish, right next to Bolton-le-Sands). At nineteen years old, signing with her mark <code>(X)</code>, she married twenty-six-year-old Warton joiner <a href="#person:james_park" onclick="openPerson(\'james_park\');return false;">James Fulton Park</a> at Holy Trinity, <strong>Bolton-le-Sands</strong> on <strong>2 July 1821</strong>, with Robert and Margaret Holdsworth standing as witnesses.',
+      'Together Alice and James raised <strong>at least four children</strong> across Yealand, Warton, and neighbouring Holme, Westmorland — Elizabeth (born just five weeks after the wedding in August 1821), <a href="#person:john_park_sr" onclick="openPerson(\'john_park_sr\');return false;">John Park Sr.</a> (c. 1830), Hannah (1833), and William (c. 1840). Her son John Park Sr. honoured her immediately by naming his own eldest daughter <strong>Alice Park</strong> in 1856 (who married John Thomas Bannister at St Thomas’s, Preston in 1878). In the <strong>1861 Census</strong>, fifty-eight-year-old Alice was living with James, Hannah, and William on <strong>Bass Street, Dukinfield</strong> — just a mile from John Park Sr. in Ashton-under-Lyne.'
+    ],
+    certaintyNotes: [
+      '<strong>Confirmed verbatim across Lancashire OPC &amp; FreeCEN:</strong> 2 Jul 1821 Bolton-le-Sands marriage (<code>Page 21, Entry 62</code>: <em>Alice Holdsworth, 19, Spinster</em> to <em>James Parke, 26, Joiner</em>), 1821 &amp; 1833 St Oswald, Warton baptisms of daughters Elizabeth &amp; Hannah (mother <em>Alice</em>), and 1861 Dukinfield Census (<code>RG9/2993A/10/14</code>: <em>Alice Parks, 58, b. Carnforth, Lancs</em>).',
+      '<strong>Next research lead:</strong> Uncle’s GEDCOM traces Alice’s Holdsworth &amp; Armer ancestors five more generations back to 1672 Garstang — kept out of the main tree until independently verified against primary Lancashire OPC parish registers.'
+    ],
+    records: [
+      { type: 'Marriage', date: '2 Jul 1821', source: 'Lancashire OPC', ref: 'Holy Trinity, Bolton-le-Sands, Page 21, Entry 62 (LDS Film 1849647)', text: 'Alice Holdsworth (X), aged 19, Spinster, of Bolton-le-Sands & James Parke, aged 26, Joiner, of Warton. Witnesses: Robert Holdsworth, Margaret Houldsworth.', url: 'https://www.lan-opc.org.uk/Bolton-le-Sands/holytrinity/' },
+      { type: 'Children’s Baptisms', date: '1821 & 1833', source: 'Lancashire OPC', ref: 'St Oswald, Warton, Entries 501 & 1180 (LDS Film 1849662)', text: 'Mother of Elizabeth Park (b. 6 Aug 1821, Yealand) and Hannah Park (b. 30 Sep 1833, Warton), wife of James Park, Joiner.', url: 'https://www.lan-opc.org.uk/Warton/stoswald/' },
+      { type: '1861 Census', date: '7 Apr 1861', source: 'FreeCEN', ref: 'RG9/2993A, Folio 10, Page 14, Sched 79 · Bass St, Dukinfield', text: 'Alice Parks (Wife, 58, b. Carnforth, Lancs) with husband James (66, Joiner, b. Bootle, Cumberland), Hannah (27, b. Warton), and William (21, b. Holme, Westmorland).', url: 'https://www.freecen.org.uk/' }
     ]
   },
   {
@@ -2863,9 +2904,9 @@ const PEOPLE = [
     relation: '3× Great-grandfather (Sarah Mary Whelpton’s father)',
     branch: 'stables',
     certainty: 'Certain',
-    dates: 'Jan 1857 – aft. 1891',
+    dates: 'Jan 1857 – Q4 1946',
     occupation: 'Iron Works / Blast Furnace Labourer (Frodingham, Carnforth & Askam-in-Furness)',
-    summary: 'Lincolnshire-born blast furnace labourer who carried the Whelpton family across the Victorian iron-boom belt — from Blyton and Frodingham to Carnforth and Askam-in-Furness — raising eight children including Sarah Mary Whelpton.',
+    summary: 'Lincolnshire-born blast furnace labourer who carried the Whelpton family across the Victorian iron-boom belt — from Blyton and Frodingham to Carnforth and Askam-in-Furness — raising eight children and living to age 89.',
     parents: ['james_whelpton', 'mary_bowars'],
     spouses: ['elizabeth_beckitt'],
     siblingsText: ['James Whelpton (b. 1859)', 'William Whelpton (b. c. 1862)', 'Half-siblings: Elizabeth (~1849), John (~1851), Thomas (~1868), Walter (~1870)'],
@@ -2874,20 +2915,21 @@ const PEOPLE = [
       born: 'Q1 1857, Blyton, Gainsborough district, Lincolnshire (GRO Vol 7a, p. 634); bapt. 18 Jan 1857 St Martin, Blyton',
       married: '10 November 1875, St Oswald, Crowle, Lincolnshire (Entry 151; GRO Q4 1875 Thorne 9c/1057) to Elizabeth Beckitt',
       residences: 'Blyton (1857–1861); Wrawby, Brigg (1871); Frodingham (1875–1881); Carnforth (1879, 1883–1887); 4 Dale St, Askam-in-Furness (1891)',
-      died: 'After April 1891'
+      died: 'Q4 1946, Ulverston district, Lancashire (FreeBMD Dec 1946 Ulverston 10f/635), aged 89'
     },
     story: [
       '<strong>George Edward Whelpton</strong> was baptised at St Martin’s, Blyton, Lincolnshire on <strong>18 January 1857</strong>, the eldest son of shepherd <a href="#person:james_whelpton" onclick="openPerson(\'james_whelpton\');return false;">James Whelpton</a> and <a href="#person:mary_bowars" onclick="openPerson(\'mary_bowars\');return false;">Mary Bowars</a>. After starting out as a teenage farm servant in Wrawby (1871), he left agricultural labour for the booming Victorian ironworks.',
-      'On <strong>10 November 1875</strong> at St Oswald’s, Crowle, he married Selby-born <a href="#person:elizabeth_beckitt" onclick="openPerson(\'elizabeth_beckitt\');return false;">Elizabeth Beckitt</a>. Together they raised <strong>eight children</strong> while following blast-furnace work across northern England — from Frodingham (Scunthorpe’s ironworks, 1881) to Carnforth Ironworks in Lancashire (where four children were born between 1879 and 1887), and finally to <strong>4 Dale Street, Askam-in-Furness</strong> (1891). There George laboured beneath the four towering 75-to-90-foot blast furnaces of the <strong>Askam Ironworks</strong> (Millom &amp; Askam Hematite Iron Co.), which smelted local red hematite ore from the Mouzell and Roanhead pits with Durham coke brought in by the Furness Railway — just six miles across the peninsula from Ulverston, explaining how <a href="#person:sarah_whelpton" onclick="openPerson(\'sarah_whelpton\');return false;">Sarah Mary Whelpton</a> came to meet Furness railwayman John Henry Stables.'
+      'On <strong>10 November 1875</strong> at St Oswald’s, Crowle, he married Selby-born <a href="#person:elizabeth_beckitt" onclick="openPerson(\'elizabeth_beckitt\');return false;">Elizabeth Beckitt</a>. Together they raised <strong>eight children</strong> while following blast-furnace work across northern England — from Frodingham (Scunthorpe’s ironworks, 1881) to Carnforth Ironworks in Lancashire (where four children were born between 1879 and 1887), and finally to <strong>4 Dale Street, Askam-in-Furness</strong> (1891). There George laboured beneath the four towering 75-to-90-foot blast furnaces of the <strong>Askam Ironworks</strong> (Millom &amp; Askam Hematite Iron Co.), which smelted local red hematite ore from the Mouzell and Roanhead pits with Durham coke brought in by the Furness Railway — just six miles across the peninsula from Ulverston, explaining how <a href="#person:sarah_whelpton" onclick="openPerson(\'sarah_whelpton\');return false;">Sarah Mary Whelpton</a> came to meet Furness railwayman John Henry Stables. Outliving Elizabeth by thirty-two years, George lived to the remarkable age of <strong>89</strong>, dying in Ulverston district in late 1946 — twelve years after his great-granddaughter <a href="#person:joyce" onclick="openPerson(\'joyce\');return false;">Joyce</a> was born!'
     ],
     certaintyNotes: [
-      '<strong>Proven chain across parish & census records:</strong> Baptised 18 Jan 1857 Blyton (Entry 31, parents James Whelpton & Mary); 1861 Blyton (RG9/2406 f.78 p.3); 1871 Wrawby (RG10/3428 f.85 p.4); married 10 Nov 1875 Crowle (Entry 151, father James Whelpton, Lab); 1881 Frodingham (RG11/3287 f.125) with daughter Sarah M. age 4; 1891 Askam-in-Furness (RG12/3478 f.136 p.4) with seven younger children while Sarah worked nearby at Trinkelt Farm.'
+      '<strong>Proven chain across parish, census &amp; death records:</strong> Baptised 18 Jan 1857 Blyton (Entry 31, parents James Whelpton &amp; Mary); 1861 Blyton (RG9/2406 f.78 p.3); 1871 Wrawby (RG10/3428 f.85 p.4); married 10 Nov 1875 Crowle (Entry 151, father James Whelpton, Lab); 1881 Frodingham (RG11/3287 f.125) with daughter Sarah M. age 4; 1891 Askam-in-Furness (RG12/3478 f.136 p.4); and verified verbatim death on FreeBMD: <code>Q4 (Dec) 1946, Ulverston 10f/635, George E Whelpton, age 89</code> (exact match to Jan 1857 birth).'
     ],
     records: [
       { type: 'Baptism & GRO Birth', date: '18 Jan 1857', source: 'Lincolnshire Parish Registers / FreeBMD', ref: 'St Martin, Blyton, Entry 31; GRO Q1 1857 Gainsborough 7a/634', text: 'George Edward Whelpton, son of James Whelpton (Labourer) & Mary, of Blyton.' },
       { type: 'Marriage', date: '10 Nov 1875', source: 'Lincolnshire Parish Registers / FreeBMD', ref: 'St Oswald, Crowle, Entry 151; GRO Q4 1875 Thorne 9c/1057', text: 'George Edward Whelpton (20, Lab, Frodingham, father James Whelpton Lab) & Elisabeth Becket (23, Crowle, father William Becket Lab). Witnesses: Emily Dickman, John William Beckett.' },
       { type: '1881 Census', date: '3 Apr 1881', source: 'TNA / FamilySearch', ref: 'RG11/3287 f.125 (Frodingham, Lincs)', text: 'George Whelpton (24, Lab Iron Works, b. Blyton), wife Emily Elizabeth (26, b. Selby), Sarah M. (4, b. Crowle), George W. (2, b. Carnforth), Annie E. (4m, b. Frodingham).' },
-      { type: '1891 Census', date: '5 Apr 1891', source: 'TNA / FreeCEN', ref: 'RG12/3478 f.136 p.4 (4 Dale St, Askam-in-Furness, Ulverston)', text: 'George Whelpton (34, Blast Furnace Labourer, b. Blyton), Elizabeth (36, b. York), and 7 children born in Carnforth, Frodingham & Askam.' }
+      { type: '1891 Census', date: '5 Apr 1891', source: 'TNA / FreeCEN', ref: 'RG12/3478 f.136 p.4 (4 Dale St, Askam-in-Furness, Ulverston)', text: 'George Whelpton (34, Blast Furnace Labourer, b. Blyton), Elizabeth (36, b. York), and 7 children born in Carnforth, Frodingham & Askam.' },
+      { type: 'Death', date: 'Q4 1946', source: 'FreeBMD', ref: 'Ulverston Vol 10f, Page 635', text: 'George E Whelpton, age 89 (matches Jan 1857 birth exactly).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -2898,9 +2940,9 @@ const PEOPLE = [
     relation: '3× Great-grandmother (Sarah Mary Whelpton’s mother)',
     branch: 'stables',
     certainty: 'Certain',
-    dates: 'Q4 1852 – aft. 1891',
+    dates: 'Q4 1852 – Q4 1914',
     occupation: 'Wife of blast furnace labourer George Edward Whelpton',
-    summary: 'Selby-born daughter of Yorkshire waggoner William Beckitt; married George Edward Whelpton at Crowle in 1875 and raised eight children across Lincolnshire, Carnforth, and Askam-in-Furness.',
+    summary: 'Selby-born daughter of Yorkshire waggoner William Beckitt; married George Edward Whelpton at Crowle in 1875, raised eight children across Lincolnshire, Carnforth, and Askam-in-Furness, and died in Ulverston in late 1914 aged 60.',
     parents: ['william_beckitt', 'elizabeth_beckitt_sr'],
     spouses: ['george_edward_whelpton'],
     siblingsText: ['John William Beckitt (b. 1857, witness at her 1875 wedding)', 'Sarah Ann Beckitt (b. c. 1860)', 'Hannah Mary Beckitt (b. c. 1862)'],
@@ -2909,19 +2951,20 @@ const PEOPLE = [
       born: 'Q4 1852, Selby, Yorkshire (GRO Vol 9c, p. 446 as Elizabeth Beckett)',
       married: '10 November 1875, St Oswald, Crowle, Lincolnshire (Entry 151) to George Edward Whelpton',
       residences: 'Selby (1852); Fisher Gate, Ferry Fryston (1861); Crowle (1871–1875); Frodingham (1881); Carnforth (1883–1887); 4 Dale St, Askam-in-Furness (1891)',
-      died: 'After April 1891'
+      died: 'Q4 1914, Ulverston district, Lancashire (FreeBMD Dec 1914 Ulverston 8e/966 as Emma E Whelpton), aged 60'
     },
     story: [
-      '<strong>Elizabeth Beckitt</strong> (recorded as <em>Emily Elizabeth</em> in 1881) was born in <strong>Selby, Yorkshire</strong> in late 1852, the eldest child of Yorkshire waggoner <a href="#person:william_beckitt" onclick="openPerson(\'william_beckitt\');return false;">William Beckitt</a> and <a href="#person:elizabeth_beckitt_sr" onclick="openPerson(\'elizabeth_beckitt_sr\');return false;">Elizabeth</a>. By 1871 her mother had moved the family south across the county line to Crowle, Lincolnshire.',
-      'There Elizabeth married <a href="#person:george_edward_whelpton" onclick="openPerson(\'george_edward_whelpton\');return false;">George Edward Whelpton</a> at St Oswald’s on <strong>10 November 1875</strong>, with her younger brother John William Beckett standing as witness. Together Elizabeth and George raised <strong>eight children</strong> while moving between the ironworks towns of Frodingham, Carnforth, and Askam-in-Furness.'
+      '<strong>Elizabeth Beckitt</strong> (recorded as <em>Emily Elizabeth</em> in 1881 and <em>Emma E</em> at death) was born in <strong>Selby, Yorkshire</strong> in late 1852, the eldest child of Yorkshire waggoner <a href="#person:william_beckitt" onclick="openPerson(\'william_beckitt\');return false;">William Beckitt</a> and <a href="#person:elizabeth_beckitt_sr" onclick="openPerson(\'elizabeth_beckitt_sr\');return false;">Elizabeth</a>. By 1871 her mother had moved the family south across the county line to Crowle, Lincolnshire.',
+      'There Elizabeth married <a href="#person:george_edward_whelpton" onclick="openPerson(\'george_edward_whelpton\');return false;">George Edward Whelpton</a> at St Oswald’s on <strong>10 November 1875</strong>, with her younger brother John William Beckett standing as witness. Together Elizabeth and George raised <strong>eight children</strong> while moving between the ironworks towns of Frodingham, Carnforth, and Askam-in-Furness. She died in the Ulverston district in late 1914 (during the opening autumn of the First World War), recorded as <em>Emma E Whelpton</em>, aged 60.'
     ],
     certaintyNotes: [
-      '<strong>Proven via Crowle wedding witness & 3 censuses:</strong> GRO Q4 1852 Selby 9c/446; 1861 Ferry Fryston (RG9/3435 f.5 p.3, age 8, b. Selby); 1871 Crowle (RG10/4728A f.34 p.39, age 18, b. Selby, with brother John William age 14); 1875 Crowle marriage witnessed by brother John William Beckett; 1881 Frodingham (b. Selby); 1891 Askam-in-Furness (b. York).'
+      '<strong>Proven via Crowle wedding witness, 3 censuses &amp; death index:</strong> GRO Q4 1852 Selby 9c/446; 1861 Ferry Fryston (RG9/3435 f.5 p.3, age 8, b. Selby); 1871 Crowle (RG10/4728A f.34 p.39, age 18, b. Selby, with brother John William age 14); 1875 Crowle marriage witnessed by brother John William Beckett; 1881 Frodingham (Emily Elizabeth, b. Selby); 1891 Askam-in-Furness (b. York); and verified FreeBMD death <code>Q4 (Dec) 1914, Ulverston 8e/966, Emma E Whelpton, age 60</code>.'
     ],
     records: [
       { type: 'GRO Birth Index', date: 'Q4 1852', source: 'FreeBMD', ref: 'Dec 1852 Selby 9c/446', text: 'Elizabeth Beckett.' },
       { type: '1861 & 1871 Censuses', date: '1861 & 1871', source: 'TNA / FreeCEN', ref: 'RG9/3435 f.5 p.3 (Ferry Fryston); RG10/4728A f.34 p.39 (Crowle)', text: 'Age 8 (1861) and age 18 (1871), born Selby, Yorkshire, alongside younger brother John William.' },
-      { type: 'Marriage', date: '10 Nov 1875', source: 'Lincolnshire Parish Registers', ref: 'St Oswald, Crowle, Entry 151', text: 'Elisabeth Becket (23, Crowle, father William Becket Lab) to George Edward Whelpton. Witness: John William Beckett.' }
+      { type: 'Marriage', date: '10 Nov 1875', source: 'Lincolnshire Parish Registers', ref: 'St Oswald, Crowle, Entry 151', text: 'Elisabeth Becket (23, Crowle, father William Becket Lab) to George Edward Whelpton. Witness: John William Beckett.' },
+      { type: 'Death', date: 'Q4 1914', source: 'FreeBMD', ref: 'Ulverston Vol 8e, Page 966', text: 'Emma E Whelpton, age 60 (matches 1881 "Emily Elizabeth" and Furness residence).', url: 'https://www.freebmd.org.uk/' }
     ]
   },
   {
@@ -3296,7 +3339,8 @@ const PLACES = [
   { id: 'brook_poplar_preston', name: 'Brook St & 16 Poplar St, Preston', lat: 53.76520, lon: -2.71280, branch: 'park', dates: '1866–1891', address: 'Brook Street / Poplar Street, Preston, PR1', people: ['john_park_sr','rachel_seed','john_park'], desc: 'Preston homes of joiner John Park Sr. & Rachel Seed: Brook St when sons William (1866) & John Jr. (1869) were baptised at St Peter’s, and 16 Poplar St in the 1891 Census (RG12/3442/63/32).' },
   { id: 'hibberts_court_ashton', name: '4 Hibberts Court, Ashton-under-Lyne', lat: 53.48980, lon: -2.09420, branch: 'park', dates: '1861 Census', address: 'Ashton-under-Lyne, Lancashire (Greater Manchester), OL6', people: ['john_park_sr','rachel_seed'], desc: '1861 Census home of John Park Sr. (30, Joiner & Cabinet Maker, b. Wharton), Rachel (30, b. Kirkham), Alice (4), Hannah (2), and baby James (2m) (RG9/2982/83/24).' },
   { id: 'freckleton_kirkham', name: 'Freckleton & St Michael’s, Kirkham', lat: 53.75730, lon: -2.86860, branch: 'park', dates: '1831', address: 'Freckleton / St Michael’s Church, Kirkham, Fylde, PR4', people: ['ellen_seed','rachel_seed'], desc: 'Fylde marshside village of Ellen Seed, whose daughter Rachel Seed was baptised at St Michael’s, Kirkham on 29 November 1831 (Entry 1713).' },
-  { id: 'wharton_westmorland', name: 'Wharton (Kirkby Stephen), Westmorland', lat: 54.45550, lon: -2.35780, branch: 'park', dates: 'c. 1830', address: 'Wharton, Kirkby Stephen, Cumbria (Westmorland), CA17', people: ['james_park','john_park_sr'], desc: 'Upper Eden Valley hamlet recorded in the 1861 & 1891 Censuses as the birthplace of joiner John Park Sr. (c. 1830), son of joiner James Park.' },
+  { id: 'warton_lancs', name: 'Warton, Bolton-le-Sands & Holme (Lancs / Westmorland)', lat: 54.14260, lon: -2.76900, branch: 'park', dates: '1821–1851', address: 'St Oswald’s, Warton & Holy Trinity, Bolton-le-Sands, LA5 / Holme, LA6', people: ['james_park','alice_holdsworth','john_park_sr'], desc: 'Lancashire–Westmorland border parishes where joiner James Fulton Park married Carnforth-born Alice Holdsworth at Bolton-le-Sands (2 Jul 1821), baptised children at St Oswald’s, Warton (1821–33), and lived at neighbouring Holme, Westmorland — explaining John Park Sr.’s "Wharton / Westmorland" census entries.' },
+  { id: 'dukinfield', name: 'Bass Street, Dukinfield (Ashton-under-Lyne)', lat: 53.47440, lon: -2.08360, branch: 'park', dates: '1861 Census', address: 'Bass Street, Dukinfield, Ashton-under-Lyne, SK16', people: ['james_park','alice_holdsworth'], desc: '1861 Census home of joiner James Park (66, b. Bootle, Cumberland), wife Alice (58, b. Carnforth), dressmaker Hannah (27, b. Warton), and engine fitter William (21, b. Holme) (RG9/2993A/10/14) — in the exact same Ashton-under-Lyne district as son John Park Sr.!' },
   { id: 'hazel_ave', name: '12 Hazel Avenue, Bamber Bridge', lat: 53.72670, lon: -2.65840, branch: 'park', dates: 'Feb 1979', address: '12 Hazel Avenue, Bamber Bridge, PR5 6PJ', people: ['agnes'], desc: 'Final address of Agnes Aspinall (née Park) prior to her burial with Gerard at Penwortham Cemetery on 27 February 1979.' },
 
   // Stables / Higgin / Whelpton / Lewthwaite (14)
@@ -3345,7 +3389,8 @@ const MIGRATIONS = [
   { from: 'chipping', to: 'emmett_st', branch: 'aspinall' },
   { from: 'kirkham', to: 'ribbleton', branch: 'aspinall' },
   // Park / Seed / Marlow
-  { from: 'wharton_westmorland', to: 'hibberts_court_ashton', branch: 'park' },
+  { from: 'warton_lancs', to: 'dukinfield', branch: 'park' },
+  { from: 'warton_lancs', to: 'hibberts_court_ashton', branch: 'park' },
   { from: 'hibberts_court_ashton', to: 'brook_poplar_preston', branch: 'park' },
   { from: 'freckleton_kirkham', to: 'brook_poplar_preston', branch: 'park' },
   { from: 'brook_poplar_preston', to: 'sleddon', branch: 'park' },
@@ -3393,7 +3438,6 @@ const PLACE_PHOTOS = {
   st_thomas: { src: 'images/places/st_thomas.jpg', caption: 'St Thomas’ Church, Preston — 1888 wedding of John Park & Margaret Marlow (and Alice Park in 1878)', credit: 'Betty Longbottom (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Thomas%27_Church_-_St_Thomas%27_Place_-_geograph.org.uk_-_529640.jpg' },
   hibberts_court_ashton: { src: 'images/places/hibberts_court_ashton.jpg', caption: 'Ashton-under-Lyne — where joiner John Park Sr. & Rachel Seed lived in the 1861 Census', credit: 'G-Man at English Wikipedia (Public domain)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Ashton-under-Lyne_town_hall.jpg' },
   freckleton_kirkham: { src: 'images/places/freckleton_kirkham.jpg', caption: 'Holy Trinity Church, Freckleton — Fylde marshside village of Ellen & Rachel Seed', credit: 'Alexander P Kapp (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Holy_Trinity_Church,_Freckleton.jpg' },
-  wharton_westmorland: { src: 'images/places/wharton_westmorland.jpg', caption: 'Wharton Hall, near Kirkby Stephen, Westmorland — birthplace hamlet of joiner John Park Sr. (c. 1830)', credit: 'John Illingworth (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Wharton_Hall_-_geograph.org.uk_-_163881.jpg' },
   millom_hill: { src: 'images/places/millom_hill.jpg', caption: 'Millom Castle & 12th-century Holy Trinity Church — Mary Lewthwaite’s 1770 baptism & 1791 wedding (Strong Lead)', credit: 'Andrew Hill (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Millom_Castle_and_Holy_Trinity_Church_-_geograph.org.uk_-_540503.jpg' },
   great_urswick: { src: 'images/places/great_urswick.jpg', caption: 'Great Urswick, Furness — village of husbandman James Stable & Mary Lewthwaite (1791–94)', credit: 'Alexander P Kapp (CC BY-SA 2.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:General_Burgoyne_Inn,_Great_Urswick_-_geograph.org.uk_-_865587.jpg' },
   st_mary_ulv: { src: 'images/places/st_mary_ulv.jpg', caption: 'St Mary’s Parish Church, Ulverston — four generations of Stables & Higgins (1798–1875)', credit: 'Yohan euan o4 (CC BY-SA 3.0)', sourceUrl: 'https://commons.wikimedia.org/wiki/File:St_Mary%27s_COE_Ulverston.JPG' },
@@ -3726,6 +3770,7 @@ const SEG_NAMES = {
   william_croasdale: 'William',
   bradley_mother: 'Mary',
   james_park: 'James Park',
+  alice_holdsworth: 'Alice Holdsworth',
   ellen_seed: 'Ellen Seed',
   john_stables_1806: 'John (1806)',
   mary_inman: 'Mary Inman',
@@ -3773,7 +3818,7 @@ const SEG_NAMES = {
 const BIRTH_INFO = {
   jamie: { y: 1986, m: 12, d: 22 },
   colin_jr: { y: 1960, m: 9, d: 3 },
-  colin: { y: 1932, m: 2, d: 15, approx: false },
+  colin: { y: 1932, m: 3, d: 11, approx: false },
   joyce: { y: 1934, m: 11, d: 15, approx: false },
   gerard: { y: 1911, m: 10, d: 31 },
   agnes: { y: 1901, m: 3, d: 17 },
@@ -3804,7 +3849,8 @@ const BIRTH_INFO = {
   swarbrick_mother: { y: 1801, approx: true },
   william_croasdale: null,
   bradley_mother: { y: 1807, approx: true },
-  james_park: null,
+  james_park: { y: 1795, approx: true },
+  alice_holdsworth: { y: 1802, approx: true },
   ellen_seed: null,
   john_stables_1806: { y: 1806, m: 7, d: 12 },
   mary_inman: null,
